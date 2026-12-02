@@ -59,6 +59,38 @@
     ]
   },
   {
+    "id": "developer",
+    "title": "Developer tools",
+    "summary": "Code editors, databases and containers, next to Asima Dev",
+    "apps": [
+      {
+        "kind": "flatpak",
+        "id": "com.vscodium.codium",
+        "name": "VSCodium"
+      },
+      {
+        "kind": "flatpak",
+        "id": "io.podman_desktop.PodmanDesktop",
+        "name": "Podman Desktop"
+      },
+      {
+        "kind": "flatpak",
+        "id": "io.dbeaver.DBeaverCommunity",
+        "name": "DBeaver Community"
+      },
+      {
+        "kind": "flatpak",
+        "id": "io.github.shiftey.Desktop",
+        "name": "GitHub Desktop"
+      },
+      {
+        "kind": "flatpak",
+        "id": "org.gnome.meld",
+        "name": "Meld"
+      }
+    ]
+  },
+  {
     "id": "system",
     "title": "System tools",
     "summary": "App permissions, Flatpak data and what the computer is doing",

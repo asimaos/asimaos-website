@@ -10,9 +10,14 @@ whose signature its built-in public key verifies.
 Sources:
     src/content/news/*.md   the website's news posts: their title, date and description become the
                             feed's news, each linking to its page on the website
-    feed/releases.json      the published versions: version, channel, date, notes, and the update
-                            file and the ISO, each { url (https), size, sha256 }
-    feed/groups.json        the app groups Asima App Center offers on Asima OS (D56)
+    feed/releases.json      the published versions: version, channel (stable or beta), date, notes,
+                            and the update file and the ISO, each { url (https), size, sha256,
+                            mirrors (other https addresses of the same file, tried in turn) }
+    feed/groups.json        the app groups Asima Hub's Apps page shows as links into the software store
+    feed/look.json          "Reinvent Asima OS UI" (optional): the look Asima Hub offers, which Asima
+                            App Center puts into the person's home: { id, title, summary,
+                            files: [{ name, url (https), sha256 }], parts: [{ kind, id, file, path,
+                            name }], settings: [{ file, group, key, value }] }
     feed/settings.json      the links (guides, website) and the address for problem reports
 
 The feed key (FEED_KEY, default ../asimaos/build/keys/feed: feed.key and feed.pub, the same format as the
@@ -132,18 +137,60 @@ def news_items(site):
 def file_entry(entry, what):
     if not SHA_RX.match(str(entry.get("sha256", ""))) or not isinstance(entry.get("size"), int):
         die(f"{what}: needs a size and a lowercase SHA-256")
-    return {"url": https(entry.get("url"), what), "size": entry["size"], "sha256": entry["sha256"]}
+    out = {"url": https(entry.get("url"), what), "size": entry["size"], "sha256": entry["sha256"]}
+    mirrors = [https(m, f"{what} mirror") for m in entry.get("mirrors", [])]
+    if mirrors:
+        out["mirrors"] = mirrors
+    return out
 
 
 def release(entry):
     v = entry.get("version", "")
     if not VERSION_RX.match(v):
         die(f"releases.json: {v!r} is not a version (YYYY.MM.DD.N)")
-    out = {"version": v, "channel": entry.get("channel", "beta"), "date": entry["date"], "notes": entry.get("notes", [])}
+    channel = entry.get("channel")
+    if channel not in ("stable", "beta"):
+        die(f"releases.json: {v}: the channel is stable or beta ({channel!r})")
+    out = {"version": v, "channel": channel, "date": entry["date"], "notes": entry.get("notes", [])}
     for kind in ("update", "iso"):
         if kind in entry:
             out[kind] = file_entry(entry[kind], f"{v} {kind}")
     return out
+
+
+LOOK_KINDS = {"global-theme", "plasma-style", "color-scheme", "window-decoration", "icons", "cursors", "kwin-script"}
+LOOK_FILES = {"kdeglobals", "kwinrc", "plasmarc", "kcminputrc", "ksplashrc", "breezerc"}
+ID_RX = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
+PATH_RX = re.compile(r"^[A-Za-z0-9._+-]+(/[A-Za-z0-9._+-]+)*$")
+LINE_RX = re.compile(r"^[^\n\r\[\]=]{1,200}$")
+
+
+def look(entry):
+    """The same checks Asima App Center makes before it applies a look (src/look.cpp)."""
+    if not ID_RX.match(str(entry.get("id", ""))) or not str(entry.get("title", "")).strip():
+        die("look.json: needs an id and a title")
+    files = []
+    for f in entry.get("files", []):
+        if not ID_RX.match(str(f.get("name", ""))) or not SHA_RX.match(str(f.get("sha256", ""))):
+            die(f"look.json: file {f.get('name')!r} needs a plain name and a lowercase SHA-256")
+        files.append({"name": f["name"], "url": https(f.get("url"), f"look.json {f['name']}"), "sha256": f["sha256"]})
+    names = {f["name"] for f in files}
+    parts = []
+    for p in entry.get("parts", []):
+        path = str(p.get("path", ""))
+        if (p.get("kind") not in LOOK_KINDS or not ID_RX.match(str(p.get("id", ""))) or p.get("file") not in names
+                or not PATH_RX.match(path) or ".." in path.split("/") or not str(p.get("name", "")).strip()):
+            die(f"look.json: part {p.get('name')!r}: kind, id, file, path and name")
+        parts.append({k: p[k] for k in ("kind", "id", "file", "path", "name")})
+    settings = []
+    for s in entry.get("settings", []):
+        if s.get("file") not in LOOK_FILES or not all(LINE_RX.match(str(s.get(k, ""))) for k in ("group", "key", "value")):
+            die(f"look.json: setting {s.get('key')!r}: a KDE settings file it may change, and plain values")
+        settings.append({k: s[k] for k in ("file", "group", "key", "value")} | ({"title": s["title"]} if s.get("title") else {}))
+    if not files or len(files) > 10 or not parts or len(parts) > 20 or len(settings) > 30:
+        die("look.json: 1–10 files, 1–20 parts, at most 30 settings")
+    return {"id": entry["id"], "title": entry["title"].strip(), "summary": entry.get("summary", ""),
+            "files": files, "parts": parts, "settings": settings}
 
 
 def sign(path):
@@ -173,6 +220,8 @@ def main():
     news = news_items(site)
     feed = {"format": 2, "releases": releases, "news": news, "groups": groups,
             "links": {k: https(v, f"settings.json {k}") for k, v in settings.get("links", {}).items() if v}}
+    if (FEED / "look.json").exists():
+        feed["look"] = look(json.loads((FEED / "look.json").read_text(encoding="utf-8")))
     if settings.get("reports", {}).get("email"):
         feed["reports"] = {"email": settings["reports"]["email"]}
     OUT.parent.mkdir(parents=True, exist_ok=True)
