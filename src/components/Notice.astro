@@ -1,0 +1,42 @@
+---
+// A notice over every page (site.config.mjs → notice), opened once until the visitor closes it:
+// its id is remembered in the browser. Without JavaScript nothing opens; the page stays as it is.
+import Icon from './Icon.astro';
+import { notice } from '../../site.config.mjs';
+---
+{notice && (
+  <dialog class="notice" data-notice={notice.id} aria-labelledby="notice-title">
+    <form method="dialog" class="notice-body">
+      <h2 id="notice-title">{notice.title}</h2>
+      <p>{notice.text}</p>
+      <div class="btn-row">
+        {notice.link && <a class="btn btn-primary" href={notice.link[1]} data-notice-close><Icon name="download" />{notice.link[0]}</a>}
+        <button class="btn btn-secondary" value="close" data-notice-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+)}
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog[data-notice]');
+  const key = dialog ? `notice-closed:${dialog.dataset.notice}` : '';
+  let seen = false;
+  try { seen = !!key && localStorage.getItem(key) === '1'; } catch { /* private window: shown each visit */ }
+  if (dialog && !seen && typeof dialog.showModal === 'function') {
+    const remember = () => { try { localStorage.setItem(key, '1'); } catch { /* see above */ } };
+    dialog.addEventListener('close', remember);
+    dialog.querySelectorAll('[data-notice-close]').forEach((el) => el.addEventListener('click', remember));
+    dialog.showModal();
+  }
+</script>
+
+<style>
+  .notice {
+    max-width: min(34rem, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border);
+    border-radius: var(--radius-l); background: var(--surface); color: var(--text); box-shadow: var(--shadow-l);
+  }
+  .notice::backdrop { background: rgb(16 19 24 / 0.55); }
+  .notice-body { display: grid; gap: 14px; padding: clamp(22px, 1.25rem + 1vw, 32px); }
+  .notice h2 { margin: 0; font-size: 1.35rem; }
+  .notice p { margin: 0; color: var(--text-muted); }
+</style>

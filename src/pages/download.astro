@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { site, names, links, release, requirements } from '../../site.config.mjs';
+import Screenshot from '../components/Screenshot.astro';
+import { site, names, links, release, requirements, hubDownloads, cosmicLts } from '../../site.config.mjs';
 
 const date = release.date ? new Date(release.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 const steps = [
   ['Check the download', 'Make sure the file is genuine and complete.', '/guides/check-a-download/'],
-  ['Write the USB stick', 'With Fedora Media Writer, balenaEtcher, dd, or ' + names.hub + '.', '/guides/install/'],
+  ['Write the USB stick', 'With ' + names.hub + ', Fedora Media Writer, balenaEtcher or dd.', '/guides/install/'],
   ['Install', 'Start from the stick, try the live system, then install.', '/guides/install/'],
+  ['Get ' + names.hub, 'The first step after installing: it tells you about new versions and brings them.', '/guides/install/'],
 ];
 ---
 <Base title="Download" description={`Download ${site.longName}: what you need, how to check the download and how to install it.`}>
@@ -20,40 +22,69 @@ const steps = [
   </section>
 
   <section class="container dl-cards">
-    {release.public ? (
-      <div class="card dl-main">
+    <div class="card dl-hub" id="hub">
+      <div class="dl-hub-head">
+        <img src="/apps/hub.svg" alt="" width="44" height="44" />
         <div>
-          <span class="pill pill-ok pill-dot">Version {release.version}</span>
-          <h2>{site.longName} {release.version}</h2>
+          <h2>Get {names.hub}</h2>
+          <p class="muted">The easy way: it checks what {site.name} will do on your PC, downloads it and writes the USB stick. On {site.name}, it brings the updates.</p>
+        </div>
+      </div>
+      <ul class="hub-formats">
+        {hubDownloads.map(({ format, for: target, sources }) => (
+          <li>
+            <span><strong>{format}</strong> <span class="muted small">{target}</span></span>
+            {sources.length ? (
+              <span class="hub-links">
+                {sources.map(([label, href]) => <a class="btn btn-secondary btn-compact" href={href}>{label}</a>)}
+              </span>
+            ) : <span class="pill pill-info">Later</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {release.public ? (
+      <div class="card dl-banner">
+        <div class="dl-banner-text">
+          <span class="pill pill-ok pill-dot">{release.name} · {release.version}</span>
+          <h2>Download {site.name}</h2>
           <p class="muted">Released {date}. The ISO installs it on a PC, or tries it without installing.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={release.iso}><Icon name="download" />Download the ISO ({release.isoSize})</a>
+            <a class="btn btn-secondary" href={release.isoMirror}>From the Internet Archive</a>
+          </div>
+          <p class="muted small">From SourceForge, with a copy on the Internet Archive. Next to the ISO: <a href={release.folder}>the checksums, the signature and the update file</a> ({release.updateSize}), for PCs that already run {site.name}.</p>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href={links.downloads}><Icon name="download" />Download the ISO ({release.isoSize})</a>
-          <a class="btn btn-secondary" href={links.downloads}>Checksums and signature</a>
-        </div>
-        <p class="muted small">Files are hosted on SourceForge, with a copy on the Internet Archive. The update file ({release.updateSize}) is next to the ISO, for PCs that already run {site.name}.</p>
+        <Screenshot name="installer-welcome" alt={`${site.name}'s installer: the welcome page`} class="dl-shot" eager
+          sizes="(min-width: 960px) 560px, 100vw" />
       </div>
     ) : (
-      <div class="card dl-main">
-        <div>
+      <div class="card dl-banner">
+        <div class="dl-banner-text">
           <span class="pill pill-info pill-dot">In testing</span>
           <h2>The first public release is on its way</h2>
           <p class="muted">
             {site.name} is being tested on real PCs before anyone is asked to trust it with their files. The download
             will appear here as soon as it&rsquo;s ready, with its checksums and signature.
           </p>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/news/"><Icon name="rss" />Follow the news</a>
-          <a class="btn btn-secondary" href={links.status}>What works today <Icon name="external" /></a>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/news/"><Icon name="rss" />Follow the news</a>
+            <a class="btn btn-secondary" href={links.status}>What works today <Icon name="external" /></a>
+          </div>
         </div>
       </div>
     )}
-    <div class="card dl-hub">
-      <img src="/apps/hub.svg" alt="" width="48" height="48" />
-      <h3>{names.hub}</h3>
-      <p class="muted">Checks what {site.name} will do on your PC, downloads it and writes the USB stick for you. For Linux now; Windows later.</p>
-      <a href={links.hub}>Get {names.hub} <Icon name="external" size={16} class="inline-icon" /></a>
+
+    <div class="card dl-banner dl-lts">
+      <div class="dl-banner-text">
+        <span class="pill pill-info pill-dot">{cosmicLts.status}</span>
+        <h2>{names.cosmicLts}</h2>
+        <p class="muted">{cosmicLts.text}</p>
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="/news/"><Icon name="rss" />Follow the news</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -71,8 +102,8 @@ const steps = [
 
   <section class="section section-alt">
     <div class="container">
-      <div class="section-head"><h2>Three steps</h2></div>
-      <ol class="grid grid-3 step-cards">
+      <div class="section-head"><h2>Four steps</h2></div>
+      <ol class="grid grid-4 step-cards">
         {steps.map(([title, text, href], i) => (
           <li class="card">
             <span class="step-no">{i + 1}</span>
@@ -116,12 +147,24 @@ const steps = [
     margin-top: calc(-1 * clamp(64px, 4rem + 3vw, 120px));
     position: relative;
   }
-  @media (min-width: 960px) { .dl-cards { grid-template-columns: 2fr 1fr; } }
-  .dl-main { display: grid; gap: 20px; padding: clamp(24px, 1.5rem + 1vw, 40px); box-shadow: var(--shadow-l); }
-  .dl-main h2 { margin-top: 14px; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
-  .dl-main p { margin: 0; }
-  .dl-hub { box-shadow: var(--shadow-l); }
-  .dl-hub img { width: 48px; height: 48px; margin-bottom: 12px; }
+  .dl-hub { box-shadow: var(--shadow-l); display: grid; gap: 16px; }
+  .dl-hub-head { display: flex; gap: 16px; align-items: flex-start; }
+  .dl-hub-head img { width: 44px; height: 44px; flex: none; }
+  .dl-hub h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  .dl-hub p { margin: 0; }
+  .hub-formats { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 24px; }
+  @media (min-width: 720px) { .hub-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hub-formats li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-m); }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-compact { padding: 6px 12px; font-size: 0.875rem; }
+  .dl-banner { display: grid; gap: 24px; align-items: center; padding: clamp(24px, 1.5rem + 1vw, 40px); box-shadow: var(--shadow-l); }
+  @media (min-width: 960px) { .dl-banner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+  .dl-banner-text { display: grid; gap: 16px; justify-items: start; }
+  .dl-banner h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .dl-banner p { margin: 0; }
+  .dl-shot { margin: 0; }
+  .dl-lts { box-shadow: var(--shadow-m); }
   .small { font-size: 0.9375rem; }
   .reqs { margin: 0; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-l); overflow: hidden; }
   .reqs div { display: grid; gap: 4px 24px; padding: 18px 22px; background: var(--surface); }

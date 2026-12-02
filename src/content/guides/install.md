@@ -24,3 +24,10 @@ never shares a disk with Windows.
    %os% key: see [the blue screen](/guides/approve-the-key/).
 
 After the first start, %maintenance% → Overview shows that everything is in order.
+
+## First step after installing: get %hub%
+
+%hub% isn't part of the system, so get it first: %manager% → Home → **Get %hub%**, and
+Asima App Center installs it. It tells you when a new version of %os% is out and downloads it
+for %updater%, and it offers groups of apps that go well together and a new look for the
+desktop.

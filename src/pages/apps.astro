@@ -20,13 +20,13 @@ const apps = [
   {
     id: 'manager', icon: '/apps/manager.svg', name: names.manager,
     job: 'This computer’s settings, in one place.',
-    points: ['Power modes and battery care', 'Fingerprint and face sign-in, with a blink check for webcams', 'The brightness of every screen, external monitors too, and the keyboard light', `${names.shield}: the firewall, with a zone for each network and a VPN kill-switch`],
+    points: ['Power modes, and the battery’s health over the months', 'Fingerprint and face sign-in, with a blink check for webcams', 'The brightness of every screen, external monitors too, and the keyboard light', `${names.shield}: the firewall, with a zone for each network and a VPN kill-switch`],
     shots: [['manager-home', 'Home, on a handheld'], ['manager-power', 'Power and battery']],
   },
   {
     id: 'gaming', icon: '/apps/gaming.svg', name: names.gaming,
     job: 'Everything for games, without hunting through settings.',
-    points: ['Power mode and the CPU scheduler for games', 'Controllers of every kind, XInput and DirectInput, wired, over Bluetooth or a wireless receiver: test them, set the rumble, use one as a mouse', 'A handheld’s power limit, refresh rate, frame limit, fan, back buttons and gyro', 'RGB lighting, and game mode with Steam in gamescope, as on SteamOS'],
+    points: ['Power mode and the CPU scheduler for games', 'Controllers of every kind, XInput and DirectInput, wired, over Bluetooth or a wireless receiver: test them, set the rumble, use one as a mouse', 'A handheld’s power limit, refresh rate, fan, back buttons and gyro', 'RGB lighting, and game mode with Steam in gamescope, as on SteamOS'],
     shots: [['gaming-gaming', 'Gaming'], ['gaming-controllers', 'Controllers']],
   },
   {
@@ -56,7 +56,7 @@ const apps = [
   {
     id: 'hub', icon: '/apps/hub.svg', name: names.hub,
     job: 'News, downloads and updates online, and it’s optional.',
-    points: ['News, and a check of what ' + site.name + ' will do on your PC', 'Downloads the system and writes the USB stick: on Linux now, on Windows later', 'On ' + site.name + ', downloads updates and hands them to ' + names.updater, 'Never part of the system: install it only if you want it'],
+    points: ['News, and a check of what ' + site.name + ' will do on your PC', 'Downloads the system and writes the USB stick: on Linux now, on Windows later', 'On ' + site.name + ', downloads updates and hands them to ' + names.updater, 'On ' + site.name + ', app groups and a new look for the desktop, made by ' + names.appcenter + ' after asking', 'Never part of the system: install it only if you want it'],
     shots: [['hub-get', 'Getting ' + site.name], ['hub-updates', 'Updates']],
   },
 ];

@@ -34,6 +34,7 @@ export const names = {
   dev: 'Asima Dev',
   appcenter: 'Asima App Center',
   hub: 'Asima Hub',
+  cosmicLts: `${os} Cosmic LTS`,
   rescue: 'Asima Rescue',
   installer: 'the installer',
   shield: 'Asima Shield',
@@ -61,26 +62,37 @@ export const links = {
   building: `${code}/blob/main/docs/building.md`,
   roadmap: `${code}/blob/main/docs/roadmap.md`,
   license: `${code}/blob/main/LICENSE`,
-  hub: `${hubCode}/releases/latest`,
+  hub: '/download/#hub',
   hubCode,
   // The ISO and update files go to SourceForge (free for open-source projects), with a copy on the
   // Internet Archive (https://archive.org/details/@asima_os_official).
   downloads: 'https://sourceforge.net/projects/asima-os/files/',
 };
 
+// SourceForge and the Internet Archive: where a release's files are. Stable releases are in
+// main/stable/VERSION on SourceForge and in the item asimaos-stable-VERSION on the archive.
+const sourceforge = 'https://sourceforge.net/projects/asima-os/files';
+const archive = 'https://archive.org/download';
+
 // The release the Download page offers. While `public` is false the page says the first public
 // release is being tested and shows no download buttons.
+const version = '2026.12.02.1';
+const isoFile = `asimaos-${version}-x86_64.iso`;
 export const release = {
-  public: false,
-  version: null,
-  date: null,
-  isoFile: null,
-  isoSize: null,
-  updateFile: null,
-  updateSize: null,
-  // The release key's SHA-256 fingerprint (asimaos-release-key.txt of the build). Asima OS's first
-  // build makes a new key; until then the pages say it comes with the first release.
-  keyFingerprint: null,
+  public: true,
+  version,
+  name: 'Stable 1.12',
+  date: '2026-12-02',
+  isoFile,
+  isoSize: '4.5 GB',
+  updateFile: `asimaos-${version}-x86_64.aosupd`,
+  updateSize: '3.4 GB',
+  // The folder with the checksums and signature, the ISO, and its copy on the archive.
+  folder: `${sourceforge}/main/stable/${version}/`,
+  iso: `${sourceforge}/main/stable/${version}/${isoFile}/download`,
+  isoMirror: `${archive}/asimaos-stable-${version}/${isoFile}`,
+  // The release key's SHA-256 fingerprint (asimaos-release-key.txt of the build).
+  keyFingerprint: '1707 b8ed 6dda 14e9 c8f9 6478 e138 bf20 23dd 0b9a 3e9c 7128 9a4c 6de4 d7c0 25a7',
   base: {
     snapshot: '14 November 2026',
     systemd: '262',
@@ -88,6 +100,35 @@ export const release = {
     plasma: '6.8',
     gear: '26.08',
   },
+};
+
+// Asima Hub's downloads, a row each on the Download page: each format with its sources. A format
+// without sources shows as "Later". The Hub's builds are on its GitHub Releases and on SourceForge
+// (applications/Asima OS Hub/VERSION).
+export const hubDownloads = [
+  { format: 'Flatpak', for: 'Linux, Asima OS included', sources: [
+    ['GitHub', `${hubCode}/releases/latest`],
+    ['SourceForge', `${sourceforge}/applications/Asima%20OS%20Hub/`],
+  ] },
+  { format: 'AppImage', for: 'Any Linux', sources: [] },
+  { format: 'Windows (.exe)', for: 'Windows 10 and 11', sources: [] },
+  { format: 'Snap', for: 'Linux with the Snap Store', sources: [] },
+];
+
+// The long-term support release, announced under the ISO's banner until it is out.
+export const cosmicLts = {
+  status: 'Coming soon',
+  text: `The long-term support release of ${os}: built on Pop!_OS, with the COSMIC desktop.`,
+};
+
+// A notice that opens once over every page until the visitor closes it (null: none). Its id is
+// remembered in the browser, so a new notice needs a new id.
+export const notice = {
+  id: 'beta-2026.11.25.1',
+  title: 'Did you download the beta, 2026.11.25.1?',
+  text: `Please download the latest version and update to it. This is the only time we ask: ${os} ` +
+    'will never force an update on you.',
+  link: ['Download the latest version', '/download/'],
 };
 
 export const requirements = [

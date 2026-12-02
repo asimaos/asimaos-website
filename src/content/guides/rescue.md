@@ -29,7 +29,8 @@ passphrase or recovery key), then what the repair does:
 - **Put back the start-up** (always): the boot partition is checked, and the boot loader, each
   version's boot image, %rescue% and the start menu are written again.
 - **Install the USB stick's version**: use it when updates stopped working, for example after the
-  project changed its release key, or when the computer is more than a year behind.
+  update file is damaged or the computer can't start the update. Rescue also installs a version
+  someone else built and signed with their own key, once you confirm that key.
 - **Bring back the settings and accounts** from the newest snapshot; the ones there now are kept
   aside on the disk, not deleted.
 

@@ -19,18 +19,19 @@ never touches your files, apps or settings, and the version you had stays as the
 
 ## If something goes wrong
 
-- **It doesn't start**: after three failed starts the computer starts the backup by itself and
-  makes it the current version again.
-- **The desktop keeps failing** after the login screen: %updater% opens by itself and offers
-  going back to the backup.
+- **It doesn't start**: after five failed starts the computer starts the backup by itself. The
+  start menu doesn't change: %maintenance% → Versions says what happened and offers **Try it
+  again** or **Keep this one**. Switching the computer off while it asks for the disk passphrase
+  doesn't count as a failed start.
+- **The desktop keeps failing** after the login screen: %maintenance% opens by itself on its
+  Versions page and offers going back to the backup.
 - **You just prefer the old one**: %updater% → Versions → Make it the current version, or
   "Start it once" to try it first.
 
 ## Tips
 
 - Updates need about 10 GB free. %maintenance% → Overview shows the space.
-- An update file has an end date (about four months). After it, download a current one.
-- Updates jump straight to the newest version from any version of the past year: no need to
-  install every version in between. A computer more than a year behind updates with %rescue%
-  (Reinstall %os%) or with "Repair an installed %os%" on the USB stick; both keep your
-  files, apps and settings.
+- Updates jump straight to the newest version from any earlier version, however old: no need to
+  install every version in between, and a change of the project's key doesn't stop them. Asima
+  Rescue (Reinstall %os%) and "Repair an installed %os%" on the USB stick install a version
+  too; both keep your files, apps and settings.
