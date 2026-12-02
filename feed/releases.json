@@ -9,20 +9,21 @@
       "Asima App Center: a new look, real progress, and work that goes on after its window closes",
       "Game mode starts from Asima Gaming; the login screen shows only Plasma",
       "Every Asima app has an About page",
-      "Update files no longer have an end date"
+      "Update files no longer have an end date",
+      "Old snapshots are cleaned up in one step, and the disk guard covers more tools"
     ],
     "update": {
       "url": "https://downloads.sourceforge.net/project/asima-os/main/stable/2026.12.02.1/asimaos-2026.12.02.1-x86_64.aosupd",
-      "size": 3628478536,
-      "sha256": "9124d970642076c533d65595730f88b43fc62e93cbbec65431c59c2aa9f26c55",
+      "size": 3628642376,
+      "sha256": "e06a605e228482b495588afb8e6de13182e8b4cd54439373988e128f708e473c",
       "mirrors": [
         "https://archive.org/download/asimaos-stable-2026.12.02.1/asimaos-2026.12.02.1-x86_64.aosupd"
       ]
     },
     "iso": {
       "url": "https://downloads.sourceforge.net/project/asima-os/main/stable/2026.12.02.1/asimaos-2026.12.02.1-x86_64.iso",
-      "size": 4787247104,
-      "sha256": "85037e211894d29a8448842b0607192ea8c01cdc8ecfca488d18e615837c80ab",
+      "size": 4787363840,
+      "sha256": "7fcca460d1ad72a57ac9e6000e918d5618602dd3163809417469ee9da186976e",
       "mirrors": [
         "https://archive.org/download/asimaos-stable-2026.12.02.1/asimaos-2026.12.02.1-x86_64.iso"
       ]

@@ -13,7 +13,9 @@ Sources:
     feed/releases.json      the published versions: version, channel (stable or beta), date, notes,
                             and the update file and the ISO, each { url (https), size, sha256,
                             mirrors (other https addresses of the same file, tried in turn) }
-    feed/groups.json        the app groups Asima Hub's Apps page shows as links into the software store
+    feed/groups.json        the app groups on Asima Hub's Apps page: { id, title, summary, apps: [{ kind,
+                            id, name }] }; on Asima OS the person ticks them and Asima App Center
+                            installs them, elsewhere each opens in the software store
     feed/look.json          "Reinvent Asima OS UI" (optional): the look Asima Hub offers, which Asima
                             App Center puts into the person's home: { id, title, summary,
                             files: [{ name, url (https), sha256 }], parts: [{ kind, id, file, path,

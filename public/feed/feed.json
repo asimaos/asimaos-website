@@ -1,7 +1,44 @@
 {
  "format": 2,
- "releases": [],
+ "releases": [
+  {
+   "version": "2026.12.02.1",
+   "channel": "stable",
+   "date": "2026-12-02",
+   "notes": [
+    "More hardware works from the start: printers and scanners, sensors, SIM-card laptops and handhelds",
+    "A new version gets five tries to start, and you set the start menu's order in Asima Maintenance",
+    "Asima App Center: a new look, real progress, and work that goes on after its window closes",
+    "Game mode starts from Asima Gaming; the login screen shows only Plasma",
+    "Every Asima app has an About page",
+    "Update files no longer have an end date",
+    "Old snapshots are cleaned up in one step, and the disk guard covers more tools"
+   ],
+   "update": {
+    "url": "https://downloads.sourceforge.net/project/asima-os/main/stable/2026.12.02.1/asimaos-2026.12.02.1-x86_64.aosupd",
+    "size": 3628642376,
+    "sha256": "e06a605e228482b495588afb8e6de13182e8b4cd54439373988e128f708e473c",
+    "mirrors": [
+     "https://archive.org/download/asimaos-stable-2026.12.02.1/asimaos-2026.12.02.1-x86_64.aosupd"
+    ]
+   },
+   "iso": {
+    "url": "https://downloads.sourceforge.net/project/asima-os/main/stable/2026.12.02.1/asimaos-2026.12.02.1-x86_64.iso",
+    "size": 4787363840,
+    "sha256": "7fcca460d1ad72a57ac9e6000e918d5618602dd3163809417469ee9da186976e",
+    "mirrors": [
+     "https://archive.org/download/asimaos-stable-2026.12.02.1/asimaos-2026.12.02.1-x86_64.iso"
+    ]
+   }
+  }
+ ],
  "news": [
+  {
+   "date": "2026-12-02",
+   "title": "Asima OS Stable 1.12 is out",
+   "text": "The first stable release, 2026.12.02.1: more hardware from the start, a start menu in your order, and a new Asima App Center.",
+   "link": "https://asimaos.pages.dev/news/2026-12-02-stable-1-12/"
+  },
   {
    "date": "2026-11-25",
    "title": "What the next test version adds",
@@ -72,6 +109,38 @@
      "kind": "flatpak",
      "id": "org.kde.calligra",
      "name": "Calligra"
+    }
+   ]
+  },
+  {
+   "id": "developer",
+   "title": "Developer tools",
+   "summary": "Code editors, databases and containers, next to Asima Dev",
+   "apps": [
+    {
+     "kind": "flatpak",
+     "id": "com.vscodium.codium",
+     "name": "VSCodium"
+    },
+    {
+     "kind": "flatpak",
+     "id": "io.podman_desktop.PodmanDesktop",
+     "name": "Podman Desktop"
+    },
+    {
+     "kind": "flatpak",
+     "id": "io.dbeaver.DBeaverCommunity",
+     "name": "DBeaver Community"
+    },
+    {
+     "kind": "flatpak",
+     "id": "io.github.shiftey.Desktop",
+     "name": "GitHub Desktop"
+    },
+    {
+     "kind": "flatpak",
+     "id": "org.gnome.meld",
+     "name": "Meld"
     }
    ]
   },

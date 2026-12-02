@@ -110,7 +110,10 @@ export const hubDownloads = [
     ['GitHub', `${hubCode}/releases/latest`],
     ['SourceForge', `${sourceforge}/applications/Asima%20OS%20Hub/`],
   ] },
-  { format: 'AppImage', for: 'Any Linux', sources: [] },
+  { format: 'AppImage', for: 'Any Linux from 2022 on', sources: [
+    ['GitHub', `${hubCode}/releases/latest`],
+    ['SourceForge', `${sourceforge}/applications/Asima%20OS%20Hub/`],
+  ] },
   { format: 'Windows (.exe)', for: 'Windows 10 and 11', sources: [] },
   { format: 'Snap', for: 'Linux with the Snap Store', sources: [] },
 ];

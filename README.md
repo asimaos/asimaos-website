@@ -18,6 +18,7 @@ third-party scripts.
 | Look | `src/styles/global.css`: the apps' Asima UI colours, light and dark |
 | Security headers | `src/lib/headers.mjs` writes `dist/_headers` (Content-Security-Policy and the rest) |
 | Preview picture and PNG icons | `public/og.png`, `public/*.png`, made by `scripts/make-images.mjs` |
+| A notice over every page | `notice` in `site.config.mjs` (`null` for none): shown once, until the visitor closes it; a new `id` shows it again |
 
 In Markdown, write names as tokens: `%os%` (Asima OS), `%oslinux%` (Asima OS Linux), `%updater%`,
 `%maintenance%`, `%manager%`, `%gaming%`, `%dev%`, `%appcenter%`, `%hub%`, `%rescue%`, `%shield%`. They are filled in from
@@ -69,11 +70,13 @@ Optional, all free: Cloudflare Web Analytics (no cookies; then set `analytics: t
 redirect `asimaos.pages.dev` to it). Register the site in Google Search Console and Bing Webmaster
 Tools; the sitemap is `/sitemap-index.xml`.
 
-## The first public release
+## A new release
 
-`release.public` in `site.config.mjs` is `false`: the Download page says the release is being
-tested and shows no download buttons. When the ISO is on SourceForge, fill in the release's
-details there and set it to `true`.
+`release` in `site.config.mjs` is the release the Download page offers: its name and version, the
+date, the sizes, the SourceForge folder, the Internet Archive copy and the release key's
+fingerprint. When a new one is on SourceForge and the Internet Archive, change it there, add it to
+`feed/releases.json` (with its channel, stable or beta) and run `scripts/make-feed`. With
+`public: false` the Download page says a release is being tested and shows no download buttons.
 
 ## License
 
