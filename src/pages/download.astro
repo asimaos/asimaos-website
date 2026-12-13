@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Screenshot from '../components/Screenshot.astro';
+import { site, names, links, requirements, hubDownloads, cosmicLts } from '../../site.config.mjs';
+import { main, lts } from '../lib/releases.mjs';
+
+// Both editions, drawn from feed/releases.json (src/lib/releases.mjs): an edition with a release
+// gets its download buttons, one without says it is in testing. Nothing here changes per release.
+const editions = [
+  { id: 'asimaos', ed: main, title: `Download ${site.name}`, name: site.name, shot: true,
+    pitch: 'KDE Plasma and the newest Linux kernel.' },
+  { id: 'asimaos-lts', ed: lts, title: `Download ${names.cosmiclts}`, name: names.cosmiclts, shot: false,
+    pitch: cosmicLts.text },
+];
+const keys = editions.map(({ name, ed }) => [name, ed.current?.keyFingerprint]).filter(([, k]) => k);
+const steps = [
+  ['Check the download', 'Make sure the file is genuine and complete.', '/guides/check-a-download/'],
+  ['Write the USB stick', 'With ' + names.hub + ', Fedora Media Writer, balenaEtcher, Rufus or dd.', '/guides/usb-stick/'],
+  ['Install', 'Start from the stick, try the live system, then install.', '/guides/install/'],
+  ['Set it up', 'Your account, then apps, a look and more in ' + names.setup + '.', '/guides/first-start/'],
+];
+---
+<Base title="Download" description={`Download ${site.longName}: the editions, what you need, how to check the download and how to install it.`}>
+  <section class="hero-band">
+    <div class="container page-head dl-head">
+      <p class="eyebrow">Download</p>
+      <h1>Get {site.name}</h1>
+      <p class="lead">Free to download and use, now and always. One ISO installs it, or lets you try it first; after that, updates are one file each. Not sure which edition? <a href="/editions/">Compare them</a>.</p>
+    </div>
+  </section>
+
+  <section class="container dl-cards">
+    <div class="card dl-hub" id="hub">
+      <div class="dl-hub-head">
+        <img src="/apps/hub.svg" alt="" width="44" height="44" />
+        <div>
+          <h2>Get {names.hub}</h2>
+          <p class="muted">The easy way, on any computer: it checks what {site.name} will do there, downloads either edition, writes the USB stick and checks it, and downloads updates. Optional, and the same everywhere.</p>
+        </div>
+      </div>
+      <ul class="hub-formats">
+        {hubDownloads.map(({ format, for: target, sources }) => (
+          <li>
+            <span><strong>{format}</strong> <span class="muted small">{target}</span></span>
+            {sources.length ? (
+              <span class="hub-links">
+                {sources.map(([label, href]) => <a class="btn btn-secondary btn-compact" href={href}>{label}</a>)}
+              </span>
+            ) : <span class="pill pill-info">Later</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {editions.map(({ id, ed, title, name, shot, pitch }) => ed.current ? (
+      <div class:list={['card', 'dl-banner', { 'dl-lts': !shot }]} id={id}>
+        <div class="dl-banner-text">
+          <span class:list={['pill', 'pill-dot', ed.stable ? 'pill-ok' : 'pill-info']}>{ed.current.title}</span>
+          <h2>{title}</h2>
+          <p class="muted">
+            {pitch} Released {ed.current.date}. The ISO installs it on a computer, or tries it without installing.
+            {!ed.stable && ' This is a test version: try it, and tell us what you find.'}
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href={ed.current.iso}><Icon name="download" />Download the ISO{ed.current.isoSize && ` (${ed.current.isoSize})`}</a>
+            {ed.current.isoMirror && <a class="btn btn-secondary" href={ed.current.isoMirror}>From the Internet Archive</a>}
+          </div>
+          <p class="muted small">From SourceForge{ed.current.isoMirror && ', with a copy on the Internet Archive'}. Next to the ISO: <a href={ed.current.folder}>the checksums, the signature and the update file</a>{ed.current.updateSize && ` (${ed.current.updateSize})`}, for PCs that already run {name}.</p>
+          {ed.beta && (
+            <p class="muted small dl-beta"><strong>Want to help test?</strong> {ed.beta.title} is out: <a href={ed.beta.iso}>its ISO</a>{ed.beta.isoSize && ` (${ed.beta.isoSize})`}, or <a href={ed.beta.folder}>all its files</a>. <a href="/guides/test-updates/">About test versions</a>.</p>
+          )}
+        </div>
+        {shot && <Screenshot name="installer-welcome" alt={`${site.name}'s installer: the welcome page`} class="dl-shot" eager
+          sizes="(min-width: 960px) 560px, 100vw" />}
+      </div>
+    ) : (
+      <div class:list={['card', 'dl-banner', { 'dl-lts': !shot }]} id={id}>
+        <div class="dl-banner-text">
+          <span class="pill pill-info pill-dot">In testing</span>
+          <h2>{name}</h2>
+          <p class="muted">
+            {pitch} It is being tested on real PCs before anyone is asked to trust it with their files. The download
+            will appear here as soon as it&rsquo;s ready, with its checksums and signature.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-secondary" href="/editions/">Compare the editions</a>
+            <a class="btn btn-secondary" href="/news/"><Icon name="rss" />Follow the news</a>
+            {shot && <a class="btn btn-secondary" href={links.status}>What works today <Icon name="external" /></a>}
+          </div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>What you need</h2>
+        <p class="lead">Most 64-bit PCs with UEFI will do. {site.name} uses a whole disk of its own.</p>
+      </div>
+      <dl class="reqs">
+        {requirements.map(([term, detail]) => <div><dt>{term}</dt><dd>{detail}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><h2>Four steps</h2><p class="lead">Each has a guide in the <a href="/guides/">documentation</a>.</p></div>
+      <ol class="grid grid-4 step-cards">
+        {steps.map(([title, text, href], i) => (
+          <li class="card">
+            <span class="step-no">{i + 1}</span>
+            <h3>{title}</h3>
+            <p class="muted">{text}</p>
+            <a href={href}>Read the guide <Icon name="arrow" size={16} class="inline-icon" /></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Check before you install</p>
+        <h2>Every release is signed</h2>
+        <p class="lead">Each release comes with a list of checksums signed with the release key. If a file was changed or damaged on the way, it won&rsquo;t match.</p>
+        <p><a href="/guides/check-a-download/">How to check a download <Icon name="arrow" size={18} class="inline-icon" /></a></p>
+      </div>
+      <div class="card">
+        <h3>The release keys&rsquo; fingerprints (SHA-256)</h3>
+        {keys.length ? (
+          <>
+          {keys.map(([edition, key]) => <><p class="key-name">{edition}</p><code class="fingerprint">{key}</code></>)}
+          <p class="muted small">Compare it with the <code>release-key.txt</code> file next to the download. It is also published in the source code&rsquo;s repository, so you never have to trust a single place.</p>
+          </>
+        ) : (
+          <p class="muted small">It is published here, in the release notes and in the source code&rsquo;s repository with the first release, so you never have to trust a single place.</p>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dl-head { padding-bottom: clamp(96px, 6rem + 4vw, 160px); }
+  .dl-head h1 { color: #fff; }
+  .dl-cards {
+    display: grid; gap: 20px;
+    margin-top: calc(-1 * clamp(64px, 4rem + 3vw, 120px));
+    position: relative;
+  }
+  .dl-hub { box-shadow: var(--shadow-l); display: grid; gap: 16px; }
+  .dl-hub-head { display: flex; gap: 16px; align-items: flex-start; }
+  .dl-hub-head img { width: 44px; height: 44px; flex: none; }
+  .dl-hub h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  .dl-hub p { margin: 0; }
+  .hub-formats { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 24px; }
+  @media (min-width: 720px) { .hub-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hub-formats li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-m); }
+  .hub-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-compact { padding: 6px 12px; font-size: 0.875rem; }
+  .dl-banner { display: grid; gap: 24px; align-items: center; padding: clamp(24px, 1.5rem + 1vw, 40px); box-shadow: var(--shadow-l); }
+  @media (min-width: 960px) { .dl-banner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
+  .dl-banner-text { display: grid; gap: 16px; justify-items: start; }
+  .dl-banner h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .dl-banner p { margin: 0; }
+  .dl-shot { margin: 0; }
+  .dl-lts { box-shadow: var(--shadow-m); }
+  .dl-beta { padding-top: 12px; border-top: 1px solid var(--border); }
+  .key-name { margin: 12px 0 4px; font-weight: 700; }
+  .small { font-size: 0.9375rem; }
+  .reqs { margin: 0; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-l); overflow: hidden; }
+  .reqs div { display: grid; gap: 4px 24px; padding: 18px 22px; background: var(--surface); }
+  @media (min-width: 720px) { .reqs div { grid-template-columns: 180px 1fr; } }
+  .reqs dt { font-weight: 700; }
+  .reqs dd { margin: 0; color: var(--text-muted); }
+  .step-cards { margin: 0; padding: 0; list-style: none; }
+  .step-no { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 14px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; }
+  :global(.inline-icon) { display: inline-block; vertical-align: -3px; }
+</style>

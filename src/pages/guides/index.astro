@@ -1,0 +1,117 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site, names } from '../../../site.config.mjs';
+
+// The guides by section, in the order of the OS repository's docs/guides/README.md.
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const sections: { title: string; guides: typeof guides }[] = [];
+for (const g of guides) {
+  const last = sections.at(-1);
+  if (last && last.title === g.data.section) last.guides.push(g);
+  else sections.push({ title: g.data.section, guides: [g] });
+}
+const about: Record<string, [string, string]> = {
+  'Getting started': ['book', `From choosing an edition to your first sign-in.`],
+  'Everyday use': ['zap', `Apps, updates, snapshots, games and development.`],
+  'Security and privacy': ['shield', `Encryption, the TPM chip, the recovery key, the firewall and the disk guard.`],
+  'When something goes wrong': ['rescue', `The automatic fallback, ${names.rescue}, resets and getting help.`],
+  'For testers': ['tool', `Trying test versions and the safety net yourself.`],
+};
+const icons: Record<string, string> = {
+  'how-it-works': 'layers', editions: 'monitor', requirements: 'chip', 'check-a-download': 'check',
+  'usb-stick': 'disk', install: 'download', 'approve-the-key': 'key', 'first-start': 'zap',
+  apps: 'box', updates: 'update', 'offline-updates': 'disk', snapshots: 'back', gaming: 'gamepad',
+  development: 'code', 'face-and-fingerprint': 'face', encryption: 'lock', 'recovery-key': 'key',
+  shield: 'shield', 'disk-guard': 'shield', 'wont-start': 'back', rescue: 'rescue', reset: 'tool',
+  'report-a-problem': 'bug', 'test-updates': 'tool',
+};
+const start = [
+  ['how-it-works', 'New here?', 'How it works, in a few minutes'],
+  ['install', 'Installing?', 'From the USB stick to your first sign-in'],
+  ['wont-start', 'Stuck?', 'When it doesn’t start, and the way back'],
+];
+---
+<Base title="Documentation" description={`The ${site.name} documentation: installing, apps, updates, snapshots, gaming, development, security, and what to do when something goes wrong.`}>
+  <section class="container page-head">
+    <p class="eyebrow">Documentation</p>
+    <h1>Everything about {site.name}, explained</h1>
+    <p class="lead">
+      Guides for both editions, {site.name} and {names.cosmiclts}: how it works, how to install it, how to use it
+      every day, how it keeps you safe, and what to do when something goes wrong. Plain words, step by step.
+    </p>
+    <p><a class="btn btn-secondary" href="/search/"><Icon name="search" />Search the documentation</a></p>
+  </section>
+
+  <section class="container doc-start">
+    <div class="grid grid-3">
+      {start.map(([id, eyebrow, text]) => {
+        const g = guides.find((x) => x.id === id);
+        return g && (
+          <a class="card card-link start-card" href={`/guides/${id}/`}>
+            <p class="eyebrow">{eyebrow}</p>
+            <h2>{g.data.title}</h2>
+            <p class="muted">{text} <Icon name="arrow" size={16} class="inline-icon" /></p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  {sections.map((s) => (
+    <section class="container doc-section" id={s.title.toLowerCase().replace(/[^a-z]+/g, '-')}>
+      <div class="doc-section-head">
+        <span class="icon-tile"><Icon name={about[s.title]?.[0] ?? 'book'} /></span>
+        <div>
+          <h2>{s.title}</h2>
+          {about[s.title] && <p class="muted">{about[s.title][1]}</p>}
+        </div>
+      </div>
+      <div class="grid grid-2">
+        {s.guides.map((g) => (
+          <a class="card card-link guide" href={`/guides/${g.id}/`}>
+            <span class="icon-tile"><Icon name={icons[g.id] ?? 'book'} /></span>
+            <div>
+              <h3>{g.data.title}</h3>
+              <p class="muted">{g.data.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="container doc-help">
+    <div class="card help-card">
+      <div>
+        <h2>Didn&rsquo;t find it?</h2>
+        <p class="muted">Ask the community, or tell us what is missing: a guide that doesn&rsquo;t help is a problem too.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/community/"><Icon name="message" />Ask the community</a>
+        <a class="btn btn-secondary" href="/guides/report-a-problem/"><Icon name="bug" />Report a problem</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .doc-start { padding-bottom: 24px; }
+  .start-card h2 { font-size: 1.25rem; margin: 4px 0 6px; }
+  .start-card p { margin: 0; }
+  .doc-section { padding-block: 40px 8px; }
+  .doc-section-head { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
+  .doc-section-head .icon-tile { flex: none; margin: 0; }
+  .doc-section-head h2 { margin: 0 0 2px; font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); }
+  .doc-section-head p { margin: 0; }
+  .guide { display: flex; gap: 18px; align-items: flex-start; }
+  .guide .icon-tile { flex: none; margin: 0; }
+  .guide h3 { font-size: 1.125rem; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .guide p { margin: 0; }
+  .doc-help { padding-block: 48px 96px; }
+  .help-card { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .help-card h2 { margin: 0 0 4px; font-size: 1.375rem; }
+  .help-card p { margin: 0; }
+  :global(.inline-icon) { display: inline-block; vertical-align: -3px; }
+</style>

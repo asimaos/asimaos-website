@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Screenshot from '../components/Screenshot.astro';
+import { site, names } from '../../site.config.mjs';
+import { main, lts, named, snapshotDate } from '../lib/releases.mjs';
+
+const sections = [
+  {
+    id: 'updates', icon: 'update', eyebrow: 'Updates and versions',
+    title: 'Updates that can’t leave you stuck',
+    lead: 'Every update is the whole system in one signed file. It is checked before anything is written, installed next to the version you use, and your current version stays as the backup.',
+    points: [
+      'One file with the whole system: checked for its signature, its edition, that it’s newer and that there’s room',
+      'Installs in the background; an interruption, even a power cut, leaves the version you had starting as before',
+      'Any version jumps straight to the newest, however old: each update carries every step the versions before it needed',
+      'The start menu keeps two versions. Go back with one click, or start the old one just once to compare',
+      'A snapshot of your files and settings before every update',
+      'From ' + names.hub + ', the website, a USB stick, or another ' + site.name + ' computer on your network',
+    ],
+    shot: 'updater-updates-ready', alt: `${names.updater}: an update file checked and ready to install`,
+  },
+  {
+    id: 'safety-net', icon: 'rescue', eyebrow: 'The safety net',
+    title: 'When something goes wrong, it fixes itself',
+    lead: 'A new version counts as good only after its health checks pass and the login screen stays up. Until then, your computer is ready to go back.',
+    points: [
+      'A version that fails to start five times is replaced by the backup, automatically, and ' + names.osmanager + ' says what happened',
+      'If the desktop keeps failing after you sign in, ' + names.osmanager + ' opens by itself and offers to go back',
+      `${names.rescue} starts from the start menu and runs in memory: check and repair the disk, restore your files, bring back the settings, reinstall`,
+      'The USB stick puts back the start-up, or installs its own version while keeping your files',
+      'A disk guard: the running system never changes its own disk, and no command can make it',
+    ],
+    shot: 'rescue-home', alt: `${names.rescue}: the repair tools`,
+  },
+  {
+    id: 'security', icon: 'shield', eyebrow: 'Security',
+    title: 'Locked down from the first start',
+    lead: 'Everything that starts the computer is signed, the system checks itself while it runs, and your disk is encrypted unless you choose otherwise.',
+    points: [
+      'Secure Boot with the shim Microsoft signs and the build’s own key, approved once on a blue screen. Or put your own keys in the firmware',
+      'The kernel is locked down: only drivers signed for ' + site.name + ' load, NVIDIA’s included',
+      'An encrypted disk, with a recovery key made when you install',
+      'The TPM chip opens the disk for you, by itself or after a short PIN, only for a genuine ' + site.name + '; key changes happen at the next start, never under the running system',
+      'Fingerprint and face for the lock screen and for admin tasks, never right after a restart',
+      `${names.shield}, the firewall: a zone for each network (Public, Home, Developer), a VPN kill-switch, and what listens on which port`,
+    ],
+    shot: 'manager-security-pin', alt: `${names.osmanager}: unlocking the disk with the TPM chip and a PIN`,
+  },
+  {
+    id: 'your-data', icon: 'data', eyebrow: 'Your data',
+    title: 'Your files are kept apart and kept safe',
+    lead: 'Your files, apps and settings live apart from the system. Updates, going back and repairs never touch them.',
+    points: [
+      'Snapshots of your files and settings: daily, weekly or monthly, your choice, and before every update',
+      'A file or a folder back from a snapshot in a few clicks, without overwriting what is there now',
+      'Your whole home folder, or the settings and accounts, back from a snapshot in ' + names.rescue,
+      '“Reset settings” brings back the standard settings and keeps your files',
+      'A factory reset starts fresh, after proof that the computer is yours',
+      'Backups to another drive or a server with Pika Backup, one click away in ' + names.setup,
+    ],
+    shot: 'manager-snapshots', alt: `${names.osmanager}: snapshots of your files and settings`,
+  },
+  {
+    id: 'apps', icon: 'box', eyebrow: 'Apps',
+    title: 'Every kind of app, without risking the system',
+    lead: 'Apps are added next to the system, never into it: in ' + names.appcenter + ', which has every kind, or in your desktop’s own store.',
+    points: [
+      'Flathub, the Snap Store and AppImages side by side, in one search',
+      'Android apps from F-Droid, and Windows programs with Proton',
+      'Developer tools from Nix, Homebrew, PyPI, npm, crates.io, Go and Conda, in your home folder',
+      'Each app’s details, ratings and permissions in plain words',
+      names.setup + ' lists well-known apps by kind: gaming, development, AI, office and kids',
+      'Updates for every kind with one click, and a notification when there are some',
+    ],
+    shot: 'appcenter-store', alt: `${names.appcenter}`,
+  },
+  {
+    id: 'gaming', icon: 'gamepad', eyebrow: 'Gaming',
+    title: 'Set up for games out of the box',
+    lead: 'The plumbing games need is in the system and switched on for everyone. ' + names.gaming + ' puts the controls in one place.',
+    points: [
+      'A gaming CPU scheduler (sched-ext LAVD) from the first start, and a power mode and scheduler per game',
+      'NTSYNC for Windows games, and GameMode',
+      'Game mode with Steam on the whole screen, in gamescope as on SteamOS',
+      'Controllers of every kind: XInput and DirectInput, wired, Bluetooth, receivers and the Xbox Wireless Adapter',
+      'A handheld’s power limit, refresh rate, FSR, fan, back buttons and gyro',
+      'NVIDIA’s driver, signed for Secure Boot; AMD and Intel through Mesa',
+    ],
+    shot: 'gaming-gaming', alt: `${names.gaming}: performance and game mode`,
+  },
+  {
+    id: 'developers', icon: 'code', eyebrow: 'Developers',
+    title: 'A workstation that stays clean',
+    lead: 'Experiment in containers, virtual machines and your home folder, never in the system itself.',
+    points: [
+      'Podman (with the docker command), Distrobox and Toolbx; Nix for command-line tools',
+      'Python, Node.js, Rust, Go, Conda and Homebrew in one click each, in your home folder',
+      'Ready-made containers, and virtual machines with a graphics card of their own',
+      'Disk use and limits for containers, virtual machines and tools',
+      'git, OpenSSH, gdb, strace, perf and Python already there',
+      `The ${names.command} command does the apps’ jobs in a terminal`,
+    ],
+    shot: 'setup-asima-development', alt: `${names.setup}: development apps and set-ups`,
+  },
+  {
+    id: 'hardware', icon: 'chip', eyebrow: 'Your device',
+    title: 'Made for laptops, desktops and handhelds',
+    lead: names.osmanager + ' brings the settings of your particular device together.',
+    points: [
+      'Power modes, and the battery’s health over the months, on laptops that report it',
+      'Fingerprint readers, infrared cameras, and webcams with a blink check',
+      'The brightness of every screen, external monitors included, and the keyboard light',
+      'Temperatures, fans and water coolers (through CoolerControl), and a system report to copy',
+      'Laptops with two graphics cards: games on the powerful one, the desktop on the efficient one',
+      'Runs in virtual machines too: QEMU/KVM, VirtualBox, VMware and Hyper-V',
+    ],
+    shot: 'manager-biometrics', alt: `${names.osmanager}: fingerprint and face`,
+  },
+  {
+    id: 'look', icon: 'eye', eyebrow: 'Your look',
+    title: 'Plain by default, yours in one click',
+    lead: 'Each edition’s desktop as its makers designed it, KDE Plasma or COSMIC. On ' + site.name + ', ' + names.setup + ' offers three finished looks.',
+    points: [
+      'Asima UI General: the Layan theme with a floating panel',
+      'Asima UI Pro: the Nordic theme with a slim bar, window titles and four desktops',
+      'Asima UI Gamer: the Sweet theme with a centred dock',
+      'Each from the KDE Store, with its parts, panels and window settings, and undone in one step',
+      'On ' + names.cosmiclts + ', COSMIC’s own design, changed in COSMIC Settings',
+    ],
+    shot: 'setup-asima-design', alt: `${names.setup}: three looks for the desktop`,
+  },
+];
+---
+<Base title="Features" description={`What ${site.longName} does: safe updates with automatic fallback, Asima Rescue, Secure Boot and encryption, every kind of app, gaming and development.`}>
+  <section class="container page-head">
+    <p class="eyebrow">Features</p>
+    <h1>Everything {site.name} does for you</h1>
+    <p class="lead">An operating system that updates safely, repairs itself and protects your data, built from standard parts that are tested together.</p>
+    <nav class="jump" aria-label="On this page">
+      {sections.map((s) => <a class="pill pill-accent" href={`#${s.id}`}>{s.eyebrow}</a>)}
+    </nav>
+  </section>
+
+  {sections.map((s, i) => (
+    <section id={s.id} class:list={['section', { 'section-alt': i % 2 === 0 }]}>
+      <div class:list={['container', 'split', { reverse: i % 2 === 1 }]}>
+        <div>
+          <span class="icon-tile"><Icon name={s.icon} /></span>
+          <p class="eyebrow">{s.eyebrow}</p>
+          <h2>{s.title}</h2>
+          <p class="lead">{s.lead}</p>
+          <ul class="checks">{s.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <Screenshot name={s.shot} alt={s.alt} />
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="container center">
+      <h2>See it for yourself</h2>
+      <p class="lead">Built on Arch Linux packages{snapshotDate(main.base) && ` from ${snapshotDate(main.base)}`} and {named('systemd', main.base.systemd)}: {named('Linux', main.base.kernel)} and {named('KDE Plasma', main.base.plasma)} for {site.name}, the long-term {named('Linux', lts.base.kernel)} and {named('COSMIC', lts.base.cosmic)} for {names.cosmiclts}.</p>
+      <div class="btn-row center-row">
+        <a class="btn btn-primary" href="/download/"><Icon name="download" />Download</a>
+        <a class="btn btn-secondary" href="/editions/">Compare the editions</a>
+        <a class="btn btn-secondary" href="/apps/">Meet the apps</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .jump a { text-decoration: none; }
+  .jump a:hover { filter: brightness(0.96); }
+  .center-row { justify-content: center; }
+</style>

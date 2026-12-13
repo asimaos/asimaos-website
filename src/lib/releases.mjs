@@ -1,0 +1,82 @@
+// Every release fact the pages show, taken from feed/releases.json at build time: the same list
+// Asima Hub and Asima Updater read through the signed feed. The uploaders
+// (asimaos-internal/tools/upload-sourceforge, upload-internet-archive) write it, so a release never
+// needs a page edited: the website only has to be built and deployed again, which publishing the
+// new feed does anyway.
+//
+// Each entry: version, productId (asimaos or asimaos-lts), channel (stable or beta), date, an
+// optional name ("Stable 1.12"), notes, base (snapshot, kernel, systemd, plasma, gear, cosmic),
+// keyFingerprint, and the update file and the ISO ({ url, size, sha256, mirrors }).
+import entries from '../../feed/releases.json';
+
+const SOURCEFORGE = 'https://sourceforge.net/projects/asima-os/files';
+const SF_DIRECT = /^https:\/\/downloads\.sourceforge\.net\/project\/asima-os\/(.+)\/([^/]+)$/;
+
+// 2026.12.10.1 → [2026, 12, 10, 1], so 2026.12.10.10 sorts after 2026.12.10.9.
+const parts = (version) => version.split('.').map(Number);
+const newer = (a, b) => {
+  const [x, y] = [parts(a.version), parts(b.version)];
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    if ((x[i] ?? 0) !== (y[i] ?? 0)) return (y[i] ?? 0) - (x[i] ?? 0);
+  }
+  return 0;
+};
+
+// Counted as SourceForge and file managers count them (1 GB = 1024³ bytes).
+const gb = (bytes) => `${(bytes / 1024 ** 3).toFixed(1)} GB`;
+export const longDate = (iso) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// A SourceForge file's page (which picks a mirror and starts the download), and its folder.
+function sourceforge(url) {
+  const m = SF_DIRECT.exec(url ?? '');
+  return m
+    ? { download: `${SOURCEFORGE}/${m[1]}/${m[2]}/download`, folder: `${SOURCEFORGE}/${m[1]}/` }
+    : { download: url, folder: `${SOURCEFORGE}/` };
+}
+
+function shape(entry) {
+  if (!entry) return null;
+  const iso = entry.iso ?? {};
+  const sf = sourceforge(iso.url);
+  const label = entry.channel === 'beta' ? 'Beta' : 'Stable';
+  return {
+    version: entry.version,
+    channel: entry.channel,
+    name: entry.name || label,
+    title: `${entry.name || label} · ${entry.version}`,
+    date: entry.date ? longDate(entry.date) : '',
+    iso: sf.download,
+    isoMirror: iso.mirrors?.[0] ?? '',
+    isoSize: iso.size ? gb(iso.size) : '',
+    folder: sf.folder,
+    updateSize: entry.update?.size ? gb(entry.update.size) : '',
+    keyFingerprint: entry.keyFingerprint ?? '',
+    base: entry.base ?? {},
+  };
+}
+
+function edition(productId) {
+  const mine = entries.filter((e) => (e.productId ?? 'asimaos') === productId).sort(newer);
+  const stable = shape(mine.find((e) => e.channel === 'stable'));
+  const beta = shape(mine.find((e) => e.channel === 'beta'));
+  const current = stable ?? beta;
+  return {
+    stable,
+    // A beta is offered next to the stable release only while it is the newer of the two.
+    beta: beta && (!stable || newer({ version: beta.version }, { version: stable.version }) < 0) ? beta : null,
+    current,
+    public: Boolean(current),
+    status: stable ? stable.title : beta ? beta.title : 'In testing',
+    base: current?.base ?? {},
+  };
+}
+
+export const main = edition('asimaos');
+export const lts = edition('asimaos-lts');
+
+// "KDE Plasma 6.8", or "KDE Plasma" when no release says which: a page never shows a stale number.
+export const named = (what, version) => (version ? `${what} ${version}` : what);
+
+// The Arch snapshot the base comes from, as "14 November 2026" ('' when unknown).
+export const snapshotDate = (base) => (base?.snapshot ? longDate(base.snapshot) : '');
