@@ -61,7 +61,7 @@
   {
     "id": "developer",
     "title": "Developer tools",
-    "summary": "Code editors, databases and containers, next to Asima Dev",
+    "summary": "Code editors, databases and containers, with set-up in Setup Asima",
     "apps": [
       {
         "kind": "flatpak",

@@ -23,9 +23,10 @@ Sources:
                             name }], settings: [{ file, group, key, value }] }
     feed/settings.json      the links (guides, website) and the address for problem reports
 
-The feed key (FEED_KEY, default ../asimaos/asimaos-main/build/keys/feed: feed.key and feed.pub, the same format as the
-OS's update keys) never goes into a repository. Signing uses OpenSSL (Ed25519); the secret is
-handed to it on stdin, never on a command line.
+The feed key never goes into a repository. Set FEED_KEY to its base path (without .key or .pub);
+the standard project checkout finds the preserved Main key automatically, while a standalone
+checkout needs an explicit path. The key uses the same format as the OS's update keys. Signing uses
+OpenSSL (Ed25519); the secret is handed to it on stdin, never on a command line.
 """
 import hashlib
 import json
@@ -40,7 +41,14 @@ ROOT = Path(__file__).resolve().parent.parent
 FEED = ROOT / "feed"
 NEWS = ROOT / "src" / "content" / "news"
 OUT = ROOT / "public" / "feed" / "feed.json"
-KEY = Path(os.environ.get("FEED_KEY", ROOT.parent / "asimaos" / "build" / "keys" / "feed"))
+if os.environ.get("FEED_KEY"):
+    # An explicit key is authoritative: never silently fall back to another key if it is wrong.
+    KEY_CANDIDATES = [Path(os.environ["FEED_KEY"]).expanduser()]
+else:
+    KEY_CANDIDATES = [
+        ROOT.parent / "asimaos" / "asimaos-main" / "build" / "keys" / "feed",
+        ROOT.parent / "asimaos" / "build" / "keys" / "feed",
+    ]
 SHA_RX = re.compile(r"^[0-9a-f]{64}$")
 VERSION_RX = re.compile(r"^\d{4}\.\d{2}\.\d{2}\.\d+$")
 # DER prefixes of an Ed25519 private key (PKCS#8) and public key (SubjectPublicKeyInfo).
@@ -64,8 +72,19 @@ def read_hex(path):
     return bytes.fromhex(lines[0])
 
 
+def key_base(require_existing: bool = False) -> Path:
+    for candidate in KEY_CANDIDATES:
+        if candidate.with_suffix(".key").is_file() and candidate.with_suffix(".pub").is_file():
+            return candidate
+    if require_existing:
+        wanted = ", ".join(str(candidate) for candidate in KEY_CANDIDATES)
+        die(f"no feed key found (looked for {wanted}); set FEED_KEY to its base path")
+    return KEY_CANDIDATES[0]
+
+
 def new_key():
-    secret, public = KEY.with_suffix(".key"), KEY.with_suffix(".pub")
+    key = key_base()
+    secret, public = key.with_suffix(".key"), key.with_suffix(".pub")
     if secret.exists():
         die(f"{secret} exists already; a new feed key also needs a new Asima Hub, so remove it by hand first")
     der = openssl(["genpkey", "-algorithm", "ed25519", "-outform", "DER"], b"")
@@ -201,14 +220,13 @@ def look(entry):
 
 
 def sign(path):
-    secret = KEY.with_suffix(".key")
-    if not secret.is_file():
-        die(f"no feed key at {secret} (restore it from the encrypted archive, or make one: --new-key)")
+    key = key_base(require_existing=True)
+    secret = key.with_suffix(".key")
     seed = read_hex(secret)
     sig = openssl(["pkeyutl", "-sign", "-rawin", "-keyform", "DER", "-inkey", "/dev/stdin", "-in", str(path)],
                   PKCS8 + seed)
     Path(f"{path}.sig").write_bytes(sig)
-    public = read_hex(KEY.with_suffix(".pub"))
+    public = read_hex(key.with_suffix(".pub"))
     try:
         openssl(["pkeyutl", "-verify", "-rawin", "-pubin", "-keyform", "DER", "-inkey", "/dev/stdin",
                  "-in", str(path), "-sigfile", f"{path}.sig"], SPKI + public)

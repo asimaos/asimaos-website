@@ -1,8 +1,7 @@
 // Every release fact the pages show, taken from feed/releases.json at build time: the same list
-// Asima Hub and Asima Updater read through the signed feed. The uploaders
-// (asimaos-internal/tools/upload-sourceforge, upload-internet-archive) write it, so a release never
-// needs a page edited: the website only has to be built and deployed again, which publishing the
-// new feed does anyway.
+// Asima Hub and Asima Updater read through the signed feed. The project's release tools write it,
+// so a release never needs a page edited: the website only has to be built and deployed again,
+// which publishing the new feed does anyway.
 //
 // Each entry: version, productId (asimaos or asimaos-lts), channel (stable or beta), date, an
 // optional name ("Stable 1.12"), notes, base (snapshot, kernel, systemd, plasma, gear, cosmic),

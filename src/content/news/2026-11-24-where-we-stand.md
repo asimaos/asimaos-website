@@ -1,6 +1,6 @@
 ---
-title: "%os%: where it stands"
-description: "What %os% is, what is being tested now, and what comes before the first public release."
+title: "%os%: where it stood in November"
+description: "What %os% was, what was being tested in November 2026, and what led to the first public release."
 date: 2026-11-24
 ---
 
@@ -9,9 +9,9 @@ read-only image that checks itself while it runs; every update is a complete new
 start menu keeps the one before it, so a version that doesn't start is replaced by the backup
 automatically.
 
-## What is being tested now
+## What was being tested then
 
-The newest test version adds, among other things:
+The test version of 24 November 2026 added, among other things:
 
 - **Unlocking the disk with the TPM chip, automatically or with a PIN.** The chip opens the disk
   only when the PC starts %os%'s own signed start-up chain. If you prefer, it asks for a short PIN
@@ -29,8 +29,7 @@ tools), then on real PCs.
 
 ## Before the first public release
 
-The first public release comes when the tests on real PCs say it's ready. Then the download appears
-on the [download page](/download/), with its checksums and signature, and %hub% tells you about new
-versions.
+The plan then was to release only when the tests on real PCs said it was ready. The download
+appeared on the [download page](/download/) on 2 December 2026, with its checksums and signature.
 
 Follow along here, or with the [RSS feed](/news/rss.xml).

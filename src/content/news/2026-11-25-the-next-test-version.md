@@ -1,12 +1,12 @@
 ---
-title: "What the next test version adds"
+title: "What the November test version added"
 description: "%appcenter%, game mode in gamescope, controllers of every kind, a repair with screens, and updates that skip versions."
 date: 2026-11-25
 ---
 
-Everything planned for %os% before its first release is now in the next test version, apart from
-what would cost money. It is built, has passed every test in virtual machines, and is being tested
-on real PCs next.
+Everything planned for %os% before its first release went into that test version, apart from what
+would cost money. It was built and the available virtual-machine checks passed; the update chain
+and Flathub checks were not run. It later went to asimaos-official's PCs.
 
 ## %appcenter%
 
@@ -41,5 +41,5 @@ The brightness of every screen, external monitors included; disk limits for cont
 machines; Flatpak repair; and the two versions on the disk sharing what they have in common, so
 they take less room.
 
-The first public release comes when the tests on real PCs say it's ready. Follow along here, or
-with the [RSS feed](/news/rss.xml).
+The public release followed on 2 December 2026. The [RSS feed](/news/rss.xml) kept the progress
+and later news.

@@ -56,9 +56,10 @@ Asima Hub reads one signed feed from this site. After a news post or a release, 
 `scripts/make-feed`: it writes `public/feed/feed.json` from the news posts and `feed/` (add a
 published version is in `feed/releases.json`: version, channel, date, notes, productId (`asimaos` or
 `asimaos-lts`; absent means Main), and the update file and the ISO, each with its https address,
-size and SHA-256), signs it with the feed key
-(`FEED_KEY`, default `../asimaos/asimaos-main/build/keys/feed`) and checks the signature. Commit both files. The
-feed key never goes into a repository; its public half is built into Asima Hub.
+size and SHA-256), signs it with the feed key and checks the signature. Set `FEED_KEY` to the key's
+base path (without `.key` or `.pub`) when it is outside the standard project checkout. Commit the
+feed and its signature. The feed key never goes into a repository; its public half is built into
+Asima Hub.
 
 ## Publishing on Cloudflare Pages
 
@@ -82,11 +83,10 @@ newer; an edition with neither shows as "In testing". The release's files are on
 fixed folders, `main/stable/latest`, `main/beta/latest`, `lts/stable/latest` and `lts/beta/latest`
 (each upload replaces the folder's files), with a copy of every version on the Internet Archive.
 
-1. `asimaos-internal/tools/upload-sourceforge main|lts stable|beta --upload`, then
-   `upload-internet-archive` with the same words. Each writes the release into
-   `feed/releases.json`, in place of the edition's previous one in that channel: the address, sizes
-   and checksums, the base's versions (from the build's package list) and the release key's
-   fingerprint.
+1. The project's release tools upload the chosen edition and channel to SourceForge and the
+   Internet Archive. Each writes the release into `feed/releases.json`, in place of the edition's
+   previous one in that channel: the address, sizes and checksums, the base's versions (from the
+   build's package list) and the release key's fingerprint.
 2. Write its `notes` there (a short line each); an optional `name` such as `"Stable 1.12"` is shown
    instead of "Stable" or "Beta".
 3. A news post, if the release deserves one; `scripts/make-feed`; commit; publish the website.
