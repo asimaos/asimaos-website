@@ -53,13 +53,13 @@ scripts/import-credits.py [OS [HUB]]       # the three CREDITS.md → src/credit
 ## Asima Hub's feed
 
 Asima Hub reads one signed feed from this site. After a news post or a release, run
-`scripts/make-feed`: it writes `public/feed/feed.json` from the news posts and `feed/` (add a
-published version is in `feed/releases.json`: version, channel, date, notes, productId (`asimaos` or
-`asimaos-lts`; absent means Main), and the update file and the ISO, each with its https address,
-size and SHA-256), signs it with the feed key and checks the signature. Set `FEED_KEY` to the key's
-base path (without `.key` or `.pub`) when it is outside the standard project checkout. Commit the
-feed and its signature. The feed key never goes into a repository; its public half is built into
-Asima Hub.
+`scripts/make-feed`: it writes `public/feed/feed.json` from the news posts and `feed/` (a
+published version is in `feed/releases.json`: version, channel, date, release name, notes, productId
+(`asimaos` or `asimaos-lts`; absent means Main), and the update file and the ISO, each with its https
+address, size and SHA-256), signs it with the feed key and checks the signature. Set `FEED_KEY` to
+the key's base path (without `.key` or `.pub`) when it is outside the standard project checkout.
+Commit the feed and its signature. The feed key never goes into a repository; its public half is
+built into Asima Hub.
 
 ## Publishing on Cloudflare Pages
 
@@ -79,16 +79,17 @@ Tools; the sitemap is `/sitemap-index.xml`.
 
 No page is edited for a release. The pages take every release fact from `feed/releases.json`
 (through `src/lib/releases.mjs`): for each edition the newest stable release, and a beta while it is
-newer; an edition with neither shows as "In testing". The release's files are on SourceForge in
-fixed folders, `main/stable/latest`, `main/beta/latest`, `lts/stable/latest` and `lts/beta/latest`
-(each upload replaces the folder's files), with a copy of every version on the Internet Archive.
+newer; an edition with neither shows as "In testing". The release's files have fixed names and
+fixed places: SourceForge has `main/stable/latest`, `main/beta/latest`, `lts/stable/latest` and
+`lts/beta/latest`, and the Internet Archive has one item for each edition and channel. Each upload
+replaces the files there; the Internet Archive keeps their earlier versions in its file history.
 
 1. The project's release tools upload the chosen edition and channel to SourceForge and the
    Internet Archive. Each writes the release into `feed/releases.json`, in place of the edition's
-   previous one in that channel: the address, sizes and checksums, the base's versions (from the
-   build's package list) and the release key's fingerprint.
-2. Write its `notes` there (a short line each); an optional `name` such as `"Stable 1.12"` is shown
-   instead of "Stable" or "Beta".
+   previous one in that channel: the version, sizes and checksums, the base's versions (from the
+   build's package list) and the release key's fingerprint. The addresses do not change.
+2. Write its release `name` there (such as `"Stable 1.12"`) and its `notes` (a short line each).
+   The signed feed carries both.
 3. A news post, if the release deserves one; `scripts/make-feed`; commit; publish the website.
 
 ## License

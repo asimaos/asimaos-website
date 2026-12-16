@@ -178,6 +178,8 @@ def release(entry):
         die(f"releases.json: {v}: productId is asimaos or asimaos-lts ({product!r})")
     out = {"version": v, "productId": product, "channel": channel, "date": entry["date"],
            "notes": entry.get("notes", [])}
+    if entry.get("name"):
+        out["name"] = entry["name"]
     for kind in ("update", "iso"):
         if kind in entry:
             out[kind] = file_entry(entry[kind], f"{v} {kind}")
