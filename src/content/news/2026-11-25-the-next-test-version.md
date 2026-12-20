@@ -6,7 +6,7 @@ date: 2026-11-25
 
 Everything planned for %os% before its first release went into that test version, apart from what
 would cost money. It was built and the available virtual-machine checks passed; the update chain
-and Flathub checks were not run. It later went to asimaos-official's PCs.
+and Flathub checks were not run. It later went to the team's test PCs.
 
 ## %appcenter%
 
