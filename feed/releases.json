@@ -1,1 +1,78 @@
-[]
+[
+  {
+    "version": "2026.12.20.1",
+    "productId": "asimaos",
+    "channel": "stable",
+    "date": "2026-12-20",
+    "name": "Stable 1.12",
+    "notes": [
+      "Asima OS Manager: health, versions, security, sign-in, snapshots, power, display, hardware, disk use, ports and reset in one app",
+      "Setup Asima: apps by kind, developer tools, containers, virtual machines, Windows and Android apps, and three desktop looks",
+      "The disk guard: the running system never changes its own disk, its start-up or its sign-in",
+      "Face and fingerprint never right after a restart, and shown only when set up",
+      "Asima Rescue restores settings and accounts; reset and erase ask for proof first",
+      "Asima App Center installs and removes with Cancel and groups apps by kind",
+      "Security: this update locks root again on computers installed from 2026.12.02.1 or Beta 12"
+    ],
+    "base": {
+      "snapshot": "2026-11-14",
+      "kernel": "7.3",
+      "systemd": "262",
+      "plasma": "6.8",
+      "gear": "26.08"
+    },
+    "keyFingerprint": "1707 b8ed 6dda 14e9 c8f9 6478 e138 bf20 23dd 0b9a 3e9c 7128 9a4c 6de4 d7c0 25a7",
+    "update": {
+      "url": "https://downloads.sourceforge.net/project/asima-os/main/stable/latest/asimaos-x86_64.aosupd",
+      "size": 3463950408,
+      "sha256": "03c1a061c0c13b662396714f600c248d3a0cdf3fa0ecc5ea9455bb886a8a9296",
+      "mirrors": [
+        "https://archive.org/download/asimaos-main-stable/asimaos-x86_64.aosupd"
+      ]
+    },
+    "iso": {
+      "url": "https://downloads.sourceforge.net/project/asima-os/main/stable/latest/asimaos-x86_64.iso",
+      "size": 4621869056,
+      "sha256": "5d5c91f0824ac45ea4d3e2cab28fa0bf650b3346e1e9fb39fc04f10cb5b0dc3d",
+      "mirrors": [
+        "https://archive.org/download/asimaos-main-stable/asimaos-x86_64.iso"
+      ]
+    }
+  },
+  {
+    "version": "2026.12.20.1",
+    "productId": "asimaos-lts",
+    "channel": "stable",
+    "date": "2026-12-20",
+    "name": "Stable 1.12.1",
+    "notes": [
+      "Stable 1.12.1: COSMIC and Linux's long-term kernel on Arch, built by the same shared builder",
+      "Asima OS Manager, Setup Asima, App Center, Gaming, Updater and Rescue in their 1.12 forms",
+      "The disk guard, the lock-screen biometric rules and the Rescue fixes",
+      "Security: this update locks root again on computers installed with earlier builds"
+    ],
+    "base": {
+      "snapshot": "2026-11-14",
+      "kernel": "6.18",
+      "systemd": "262",
+      "cosmic": "1.11"
+    },
+    "keyFingerprint": "d862 b15c c644 14d2 729a 6a10 2969 f698 192d 2122 c820 ba6e 2dc5 b2f8 b0da e994",
+    "update": {
+      "url": "https://downloads.sourceforge.net/project/asima-os/lts/stable/latest/asimaos-lts-x86_64.aosupd",
+      "size": 3339345992,
+      "sha256": "aa866b39ded098fec2ca65e8ab93642b062f20421dfaffa7a950059ecf761885",
+      "mirrors": [
+        "https://archive.org/download/asimaos-lts-stable/asimaos-lts-x86_64.aosupd"
+      ]
+    },
+    "iso": {
+      "url": "https://downloads.sourceforge.net/project/asima-os/lts/stable/latest/asimaos-lts-x86_64.iso",
+      "size": 4501358592,
+      "sha256": "69bd3649ee892c840b81e93650f7e5915588b2b2587f575975316f0236863843",
+      "mirrors": [
+        "https://archive.org/download/asimaos-lts-stable/asimaos-lts-x86_64.iso"
+      ]
+    }
+  }
+]
