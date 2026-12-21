@@ -67,30 +67,29 @@ export const links = {
   license: `${code}/blob/main/LICENSE`,
   hub: '/download/#hub',
   hubCode,
-  // The ISO and update files go to SourceForge (free for open-source projects), with a copy on the
-  // Internet Archive (https://archive.org/details/@asima_os_official).
-  downloads: 'https://sourceforge.net/projects/asima-os/files/',
+  // The release files are on the Internet Archive (one fixed item for each edition and channel:
+  // https://archive.org/details/@asima_os_official); the SourceForge mirror waits for SourceForge's
+  // upload service. The pages take every release fact from feed/releases.json.
+  downloads: 'https://archive.org/details/@asima_os_official',
 };
 
-// SourceForge: the OS's files are in fixed folders, EDITION/CHANNEL/latest (main/stable/latest,
-// lts/beta/latest, ...), with a copy of each version on the Internet Archive. Every release fact the
-// pages show (version, date, sizes, links, the base's versions, the release key) comes from
-// feed/releases.json through src/lib/releases.mjs, so a release needs no change here.
-const sourceforge = 'https://sourceforge.net/projects/asima-os/files';
-
 // Asima Hub's downloads, a row each on the Download page: each format with its sources. A format
-// without sources shows as "Later". The Hub's builds are on its GitHub Releases and on SourceForge
-// (applications/Asima OS Hub/VERSION).
+// without sources shows as "Later". The Hub's builds are attached to its GitHub Releases; the
+// SourceForge mirror is added once SourceForge's File Release System is back.
+const hubLatest = `${hubCode}/releases/latest/download`;
 export const hubDownloads = [
   { format: 'Flatpak', for: 'Linux, Asima OS included', sources: [
-    ['GitHub', `${hubCode}/releases/latest`],
-    ['SourceForge', `${sourceforge}/applications/Asima%20OS%20Hub/`],
+    ['GitHub', `${hubLatest}/AsimaHub-x86_64.flatpak`],
   ] },
   { format: 'AppImage', for: 'Any Linux from 2022 on', sources: [
-    ['GitHub', `${hubCode}/releases/latest`],
-    ['SourceForge', `${sourceforge}/applications/Asima%20OS%20Hub/`],
+    ['GitHub', `${hubLatest}/AsimaHub-x86_64.AppImage`],
   ] },
-  { format: 'Windows (.exe)', for: 'Windows 10 and 11', sources: [] },
+  { format: 'Windows (.exe)', for: 'Windows 10 and 11', sources: [
+    ['GitHub', `${hubLatest}/AsimaHub-Setup-x86_64.exe`],
+  ] },
+  { format: 'Windows (.zip)', for: 'Windows 10 and 11, portable', sources: [
+    ['GitHub', `${hubLatest}/AsimaHub-windows-x86_64.zip`],
+  ] },
   { format: 'Snap', for: 'Linux with the Snap Store', sources: [] },
 ];
 

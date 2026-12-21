@@ -66,7 +66,7 @@ const steps = [
             <a class="btn btn-primary" href={ed.current.iso}><Icon name="download" />Download the ISO{ed.current.isoSize && ` (${ed.current.isoSize})`}</a>
             {ed.current.isoMirror && <a class="btn btn-secondary" href={ed.current.isoMirror}>From the Internet Archive</a>}
           </div>
-          <p class="muted small">From SourceForge{ed.current.isoMirror && ', with a copy on the Internet Archive'}. Next to the ISO: <a href={ed.current.folder}>the checksums, the signature and the update file</a>{ed.current.updateSize && ` (${ed.current.updateSize})`}, for PCs that already run {name}.</p>
+          <p class="muted small">{ed.current.fromArchive ? 'From the Internet Archive.' : `From SourceForge${ed.current.isoMirror && ', with a copy on the Internet Archive'}.`} Next to the ISO: <a href={ed.current.folder}>the checksums, the signature and the update file</a>{ed.current.updateSize && ` (${ed.current.updateSize})`}, for PCs that already run {name}.</p>
           {ed.beta && (
             <p class="muted small dl-beta"><strong>Want to help test?</strong> {ed.beta.title} is out: <a href={ed.beta.iso}>its ISO</a>{ed.beta.isoSize && ` (${ed.beta.isoSize})`}, or <a href={ed.beta.folder}>all its files</a>. <a href="/guides/test-updates/">About test versions</a>.</p>
           )}

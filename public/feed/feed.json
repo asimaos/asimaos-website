@@ -65,9 +65,15 @@
  ],
  "news": [
   {
+   "date": "2026-12-21",
+   "title": "Asima Hub 1.12.2 is out",
+   "text": "A small update to Asima Hub with corrected release metadata; downloads are on GitHub Releases, with a SourceForge copy to follow.",
+   "link": "https://asimaos.pages.dev/news/2026-12-21-hub-1-12-2/"
+  },
+  {
    "date": "2026-12-20",
    "title": "Asima OS 2026.12.20.1 is out: Stable 1.12 and Cosmic LTS Stable 1.12.1",
-   "text": "The new %osmanager%, Setup Asima, the disk guard, Rescue fixes and Cosmic LTS's first stable release. Updating from Stable 1.12 or Beta 12 also locks root again.",
+   "text": "The new Asima OS Manager, Setup Asima, the disk guard, Rescue fixes and Cosmic LTS's first stable release. Updating from Stable 1.12 or Beta 12 also locks root again.",
    "link": "https://asimaos.pages.dev/news/2026-12-20-stable-1-12-1/"
   },
   {

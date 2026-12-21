@@ -10,6 +10,8 @@ import entries from '../../feed/releases.json';
 
 const SOURCEFORGE = 'https://sourceforge.net/projects/asima-os/files';
 const SF_DIRECT = /^https:\/\/downloads\.sourceforge\.net\/project\/asima-os\/(.+)\/([^/]+)$/;
+const ARCHIVE_DIRECT = /^https:\/\/archive\.org\/download\/([^/]+)\/([^/]+)$/;
+const ARCHIVE_DETAILS = 'https://archive.org/details';
 
 // 2026.12.10.1 → [2026, 12, 10, 1], so 2026.12.10.10 sorts after 2026.12.10.9.
 const parts = (version) => version.split('.').map(Number);
@@ -34,10 +36,19 @@ function sourceforge(url) {
     : { download: url, folder: `${SOURCEFORGE}/` };
 }
 
+// An Internet Archive file's direct URL, and its item's detail page (which lists the checksums,
+// signature, keys, package list and update file beside the ISO).
+function internetArchive(url) {
+  const m = ARCHIVE_DIRECT.exec(url ?? '');
+  return m ? { download: url, folder: `${ARCHIVE_DETAILS}/${m[1]}` } : null;
+}
+
 function shape(entry) {
   if (!entry) return null;
   const iso = entry.iso ?? {};
   const sf = sourceforge(iso.url);
+  const archive = internetArchive([iso.url, ...(iso.mirrors ?? [])].find((url) => ARCHIVE_DIRECT.test(url ?? '')));
+  const primary = archive ?? sf;
   const label = entry.channel === 'beta' ? 'Beta' : 'Stable';
   return {
     version: entry.version,
@@ -45,10 +56,11 @@ function shape(entry) {
     name: entry.name || label,
     title: `${entry.name || label} · ${entry.version}`,
     date: entry.date ? longDate(entry.date) : '',
-    iso: sf.download,
-    isoMirror: iso.mirrors?.[0] ?? '',
+    iso: primary.download,
+    isoMirror: archive ? '' : (iso.mirrors?.[0] ?? ''),
     isoSize: iso.size ? gb(iso.size) : '',
-    folder: sf.folder,
+    fromArchive: Boolean(archive),
+    folder: primary.folder,
     updateSize: entry.update?.size ? gb(entry.update.size) : '',
     keyFingerprint: entry.keyFingerprint ?? '',
     base: entry.base ?? {},

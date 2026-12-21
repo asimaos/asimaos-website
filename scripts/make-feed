@@ -153,11 +153,26 @@ def front_matter(path):
 def site_names():
     """The names site.config.mjs gives the %tokens%, so the feed's text matches the website's."""
     text = (ROOT / "site.config.mjs").read_text(encoding="utf-8")
-    names = dict(re.findall(r"^\s+(\w+): '([^']*)',", text, re.M))
     match = re.search(r"^const os = '([^']+)';", text, re.M)
     if not match:
         die("site.config.mjs: no `const os = '...'`")
-    names.update(os=match.group(1), oslinux=f"{match.group(1)} Linux")
+    os_name = match.group(1)
+    os_linux = f"{os_name} Linux"
+    block = re.search(r"^export const names = \{(.*?)^\};", text, re.M | re.S)
+    if not block:
+        die("site.config.mjs: no `export const names = { ... }`")
+    names = {"os": os_name, "oslinux": os_linux}
+    for line in block.group(1).splitlines():
+        line = line.strip()
+        if not line or line.startswith("//"):
+            continue
+        m = re.match(r"^(\w+):\s*'([^']*)',?$", line)
+        if m:
+            names[m.group(1)] = m.group(2)
+            continue
+        m = re.match(r"^(\w+):\s*`([^`]*)`,?$", line)
+        if m:
+            names[m.group(1)] = m.group(2).replace("${os}", os_name).replace("${osLinux}", os_linux)
     return names
 
 
