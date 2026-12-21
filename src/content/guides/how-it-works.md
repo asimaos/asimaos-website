@@ -3,7 +3,7 @@ title: "How %os% works"
 description: "Before you start: what makes it different, in a few minutes."
 order: 1
 section: "Getting started"
-source: "docs/guides/how-it-works.md"
+source: "asimaos-main/docs/guides/how-it-works.md"
 ---
 
 %os% is a free Linux operating system for everyday use, gaming and development. It looks and

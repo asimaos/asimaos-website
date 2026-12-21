@@ -3,7 +3,7 @@ title: "When %os% doesn't start"
 description: "The automatic fallback, the start menu and the backup version."
 order: 20
 section: "When something goes wrong"
-source: "docs/guides/wont-start.md"
+source: "asimaos-main/docs/guides/wont-start.md"
 ---
 
 %os% keeps a way back from almost everything, and most of it works by itself. Go down this page

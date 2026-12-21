@@ -3,7 +3,7 @@ title: "Installing apps"
 description: "Finding and installing software of every kind."
 order: 9
 section: "Everyday use"
-source: "docs/guides/apps.md"
+source: "asimaos-main/docs/guides/apps.md"
 ---
 
 On %os%, apps are added **next to** the system, never into it: the system itself is a read-only

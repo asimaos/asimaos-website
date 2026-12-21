@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Copies the guides from the OS repository (docs/guides, their one home) into src/content/guides.
+"""Copies the guides from the OS tree (asimaos-main/docs/guides, their one home) into src/content/guides.
 
-The guides' sections, order and one-line descriptions come from docs/guides/README.md (a "## Section"
+The guides' sections, order and one-line descriptions come from asimaos-main/docs/guides/README.md (a "## Section"
 heading, then a table of its guides). Product names become %tokens% (filled in from site.config.mjs
 at build time), links between guides become website links, and links to the other documents point
 at the code on GitHub. Run it after the guides change:
 
     scripts/import-guides.py [path/to/asimaos]
 
-The OS repository is either the published one (docs/guides at its top) or the folder holding both
-editions (asimaos-main/docs/guides), as next to this website in the project's own repository.
+The OS source is either the published repository (asimaos-main/docs/guides inside it) or the
+private workspace's asimaos/ folder next to this website.
 """
 import os
 import re
@@ -22,7 +22,7 @@ GUIDES = OS_REPO / "docs" / "guides"
 if not GUIDES.is_dir() and (OS_REPO / "asimaos-main" / "docs" / "guides").is_dir():
     GUIDES = OS_REPO / "asimaos-main" / "docs" / "guides"
 OUT = SITE / "src" / "content" / "guides"
-CODE = "https://github.com/asimaos/asimaos/blob/main/docs/"
+CODE = "https://github.com/asimaos/asimaos/blob/main/asimaos-main/docs/"
 
 # Longest first, so "Asima OS Manager" is replaced before "Asima OS" could match inside it.
 NAMES = [
@@ -94,7 +94,7 @@ def main() -> None:
             f"description: {yaml(names(when.rstrip('.')) + '.')}",
             f"order: {order}",
             f"section: {yaml(names(section))}",
-            f"source: {yaml('docs/guides/' + file)}",
+            f"source: {yaml('asimaos-main/docs/guides/' + file)}",
             "---",
             "",
             "",

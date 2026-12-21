@@ -3,7 +3,7 @@ title: "Gaming"
 description: "Steam, game mode, controllers and handhelds."
 order: 13
 section: "Everyday use"
-source: "docs/guides/gaming.md"
+source: "asimaos-main/docs/guides/gaming.md"
 ---
 
 %os% has what games need already in the system, switched on for everyone: the graphics drivers

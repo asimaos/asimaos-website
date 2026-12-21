@@ -3,7 +3,7 @@ title: "Reset settings or start fresh"
 description: "Undoing your changes, a little or completely."
 order: 22
 section: "When something goes wrong"
-source: "docs/guides/reset.md"
+source: "asimaos-main/docs/guides/reset.md"
 ---
 
 Three ways back, from a small one to a complete one.

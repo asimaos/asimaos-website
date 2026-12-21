@@ -3,7 +3,7 @@ title: "%rescue%"
 description: "Repairing %os% without starting it."
 order: 21
 section: "When something goes wrong"
-source: "docs/guides/rescue.md"
+source: "asimaos-main/docs/guides/rescue.md"
 ---
 
 %rescue% is a small repair system in the start menu. It runs entirely in memory, so it can

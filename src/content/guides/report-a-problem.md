@@ -3,7 +3,7 @@ title: "Getting help and reporting a problem"
 description: "Asking for help, and telling us what went wrong."
 order: 23
 section: "When something goes wrong"
-source: "docs/guides/report-a-problem.md"
+source: "asimaos-main/docs/guides/report-a-problem.md"
 ---
 
 ## Look here first

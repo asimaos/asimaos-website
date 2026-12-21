@@ -5,8 +5,8 @@ short, `scripts/run.sh npm ci` and `scripts/run.sh npm run build` in a rootless 
 
 - **Names and facts** live in `site.config.mjs` only; Markdown writes names as tokens (`%os%`).
 - **The guides and the credits have their home elsewhere**: the guides in the
-  [asimaos](https://github.com/asimaos/asimaos) repository's `docs/guides`, the credits in each
-  repository's `CREDITS.md`. Change them there; `scripts/import-guides.py` and
+  [asimaos](https://github.com/asimaos/asimaos) repository's `asimaos-main/docs/guides`, the
+  credits in each repository's `CREDITS.md`. Change them there; `scripts/import-guides.py` and
   `scripts/import-credits.py` bring them here.
 - **The rules** are Asima OS's: plain words, British spelling, honest about limits. See its
   [CONTRIBUTING.md](https://github.com/asimaos/asimaos/blob/main/CONTRIBUTING.md).

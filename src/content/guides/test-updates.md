@@ -3,7 +3,7 @@ title: "Testing updates yourself"
 description: "Trying updates, going back and the automatic fallback with a test kit."
 order: 24
 section: "For testers"
-source: "docs/guides/test-updates.md"
+source: "asimaos-main/docs/guides/test-updates.md"
 ---
 
 Each test round comes with the installer ISO and two update files, so you can try updating, going
@@ -16,7 +16,8 @@ as the ISO, so a PC installed from that ISO accepts them.
 | `asimaos-V2-x86_64.aosupd` | The same system as a newer version (`…2`): a good update |
 | `asimaos-V3-x86_64.aosupd` | A newer version again (`…3`) whose login screen never starts, made broken on purpose |
 
-The automated test does the same in a virtual machine: `../asimaos-testbed/main/boot-test.py --iso --update V2 V3`.
+The automated test does the same in a virtual machine. From the repository root:
+`python3 asimaos/asimaos-testbed/main/boot-test.py --iso --update V2 V3`.
 
 ## 1. Install
 

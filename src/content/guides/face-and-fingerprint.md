@@ -3,7 +3,7 @@ title: "Face and fingerprint"
 description: "Unlocking and approving with your face or a finger."
 order: 15
 section: "Everyday use"
-source: "docs/guides/face-and-fingerprint.md"
+source: "asimaos-main/docs/guides/face-and-fingerprint.md"
 ---
 
 A fingerprint reader or a camera can unlock the screen and approve administrator tasks for you.

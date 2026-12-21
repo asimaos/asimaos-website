@@ -3,7 +3,7 @@ title: "The first start and %setup%"
 description: "Your account, then your apps and the look."
 order: 8
 section: "Getting started"
-source: "docs/guides/first-start.md"
+source: "asimaos-main/docs/guides/first-start.md"
 ---
 
 ## The set-up

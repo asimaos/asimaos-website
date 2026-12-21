@@ -3,7 +3,7 @@ title: "Disk encryption and the TPM chip"
 description: "The passphrase, unlocking by itself, a PIN."
 order: 16
 section: "Security and privacy"
-source: "docs/guides/encryption.md"
+source: "asimaos-main/docs/guides/encryption.md"
 ---
 
 When the disk is encrypted (the installer's default), everything on it is unreadable without its

@@ -3,7 +3,7 @@ title: "Asima Shield: network protection"
 description: "Who can reach this computer on each network."
 order: 18
 section: "Security and privacy"
-source: "docs/guides/shield.md"
+source: "asimaos-main/docs/guides/shield.md"
 ---
 
 Asima Shield is %os%'s firewall. It decides which other devices on a network may connect to

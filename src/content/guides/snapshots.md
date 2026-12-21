@@ -3,7 +3,7 @@ title: "Snapshots"
 description: "Getting files and settings back."
 order: 12
 section: "Everyday use"
-source: "docs/guides/snapshots.md"
+source: "asimaos-main/docs/guides/snapshots.md"
 ---
 
 A snapshot is a picture of your files and the system's settings at one moment, kept on the disk.

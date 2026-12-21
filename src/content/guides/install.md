@@ -3,7 +3,7 @@ title: "Install %os%"
 description: "Putting %os% on a computer."
 order: 6
 section: "Getting started"
-source: "docs/guides/install.md"
+source: "asimaos-main/docs/guides/install.md"
 ---
 
 You need the USB stick ([how to make it](/guides/usb-stick/)) and a computer that meets

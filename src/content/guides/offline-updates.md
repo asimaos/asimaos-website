@@ -3,7 +3,7 @@ title: "Updating without internet"
 description: "A computer that can't go online, or several computers at once."
 order: 11
 section: "Everyday use"
-source: "docs/guides/offline-updates.md"
+source: "asimaos-main/docs/guides/offline-updates.md"
 ---
 
 An update is one file, so a computer that can't go online updates just as well: the file comes to

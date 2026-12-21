@@ -3,7 +3,7 @@ title: "Check a download"
 description: "Before you write the ISO to a USB stick."
 order: 4
 section: "Getting started"
-source: "docs/guides/check-a-download.md"
+source: "asimaos-main/docs/guides/check-a-download.md"
 ---
 
 A check takes a minute and tells you two things: that the file is complete, and that it really

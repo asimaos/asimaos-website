@@ -3,7 +3,7 @@ title: "Choose an edition"
 description: "Deciding between %os% and %cosmiclts%."
 order: 2
 section: "Getting started"
-source: "docs/guides/editions.md"
+source: "asimaos-main/docs/guides/editions.md"
 ---
 
 %os% comes in two editions. They share everything that keeps a computer safe and working, and

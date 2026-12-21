@@ -3,7 +3,7 @@ title: "Development"
 description: "Containers, virtual machines and developer tools."
 order: 14
 section: "Everyday use"
-source: "docs/guides/development.md"
+source: "asimaos-main/docs/guides/development.md"
 ---
 
 %os% is a workstation that stays clean: you experiment in containers, virtual machines and your

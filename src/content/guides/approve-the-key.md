@@ -3,7 +3,7 @@ title: "The blue screen: approving the %os% key"
 description: "The first start with Secure Boot, or after a new key."
 order: 7
 section: "Getting started"
-source: "docs/guides/approve-the-key.md"
+source: "asimaos-main/docs/guides/approve-the-key.md"
 ---
 
 Secure Boot starts only what the computer trusts. Microsoft's certificate is in almost every

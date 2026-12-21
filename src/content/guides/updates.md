@@ -3,7 +3,7 @@ title: "Updates"
 description: "Getting a new version, and going back."
 order: 10
 section: "Everyday use"
-source: "docs/guides/updates.md"
+source: "asimaos-main/docs/guides/updates.md"
 ---
 
 Every %os% update is **the whole system in one signed file** (`.aosupd`, about 3 GB). It installs

@@ -11,7 +11,7 @@ third-party scripts.
 | **Every name and address** | `site.config.mjs`: the only place to change them |
 | **Every release fact** (versions, dates, sizes, download links, the base's versions, the release keys) | `feed/releases.json`, read by `src/lib/releases.mjs`; written by the uploaders, never by hand |
 | Pages | `src/pages/` (start page, features, editions, apps, download, about, credits, community, security, privacy, search, 404) |
-| Documentation | `src/content/guides/`, **imported** from the OS's `docs/guides` (their one home, with their sections and order in its `README.md`): `scripts/import-guides.py`; shown under Docs (`/guides/`) |
+| Documentation | `src/content/guides/`, **imported** from the OS's `asimaos-main/docs/guides` (their one home, with their sections and order in its `README.md`): `scripts/import-guides.py`; shown under Docs (`/guides/`) |
 | Credits | `src/credits/credits.md`, **imported** from the `CREDITS.md` of the OS, of Asima Hub and of this website (each its own list's home): `scripts/import-credits.py` |
 | News | `src/content/news/` (Markdown; the RSS feed and Asima Hub's news are made from it) |
 | Asima Hub's feed | `public/feed/feed.json` and its signature, made by `scripts/make-feed` from the news and `feed/` (releases, app groups, links) |
@@ -50,16 +50,22 @@ scripts/import-screenshots.sh [OS [HUB]]   # asimaos/asimaos-shared/apps/screens
 scripts/import-credits.py [OS [HUB]]       # the three CREDITS.md → src/credits/credits.md
 ```
 
-## Asima Hub's feed
+## The website, the feed and download links
 
-Asima Hub reads one signed feed from this site. After a news post or a release, run
-`scripts/make-feed`: it writes `public/feed/feed.json` from the news posts and `feed/` (a
-published version is in `feed/releases.json`: version, channel, date, release name, notes, productId
-(`asimaos` or `asimaos-lts`; absent means Main), and the update file and the ISO, each with its https
-address, size and SHA-256), signs it with the feed key and checks the signature. Set `FEED_KEY` to
-the key's base path (without `.key` or `.pub`) when it is outside the standard project checkout.
-Commit the feed and its signature. The feed key never goes into a repository; its public half is
-built into Asima Hub.
+Asima Hub reads one signed feed from this site (`https://asimaos.pages.dev/feed/feed.json`). After a
+news post or a release, run `scripts/make-feed`: it writes `public/feed/feed.json` from the news
+posts and `feed/` (a published version is in `feed/releases.json`: version, channel, date, release
+name, notes, productId (`asimaos` or `asimaos-lts`; absent means Main), and the update file and the
+ISO, each with its https address, size and SHA-256), signs it with the feed key and checks the
+signature. Set `FEED_KEY` to the key's base path (without `.key` or `.pub`) when it is outside the
+standard project checkout. Commit the feed and its signature. The feed key never goes into a
+repository; its public half is built into Asima Hub.
+
+The website's Download page prefers the Internet Archive copy for the ISO and links the Hub's four
+formats to the latest GitHub release. The feed keeps SourceForge as the primary address and the
+Internet Archive as its mirror; Asima Hub accepts either, so releases work while the SourceForge
+mirror is pending. When SourceForge's File Release System returns, upload the release files with the
+release uploader; the feed's SourceForge addresses and the website need no edits.
 
 ## Publishing on Cloudflare Pages
 
