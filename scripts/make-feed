@@ -83,17 +83,40 @@ def key_base(require_existing: bool = False) -> Path:
     return KEY_CANDIDATES[0]
 
 
+NODE_GEN = """
+const crypto = require('node:crypto');
+const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+console.log(privateKey.export({ format: 'der', type: 'pkcs8' }).subarray(-32).toString('hex'));
+console.log(publicKey.export({ format: 'der', type: 'spki' }).subarray(-32).toString('hex'));
+"""
+
+
 def new_key():
     key = key_base()
     secret, public = key.with_suffix(".key"), key.with_suffix(".pub")
     if secret.exists():
         die(f"{secret} exists already; a new feed key also needs a new Asima Hub, so remove it by hand first")
-    der = openssl(["genpkey", "-algorithm", "ed25519", "-outform", "DER"], b"")
-    pub = openssl(["pkey", "-inform", "DER", "-pubout", "-outform", "DER"], der)[-32:]
+    if shutil.which("openssl"):
+        der = openssl(["genpkey", "-algorithm", "ed25519", "-outform", "DER"], b"")
+        seed = der[-32:]
+        pub = openssl(["pkey", "-inform", "DER", "-pubout", "-outform", "DER"], der)[-32:]
+    else:
+        node = shutil.which("node")
+        if not node:
+            die("making a key needs openssl or node (neither was found)")
+        out = subprocess.run([node, "-e", NODE_GEN], capture_output=True, text=True)
+        if out.returncode != 0:
+            die(f"the Node key generator failed: {out.stderr.strip()}")
+        lines = [line.strip() for line in out.stdout.splitlines() if line.strip()]
+        if len(lines) != 2:
+            die("the Node key generator returned no key")
+        seed, pub = bytes.fromhex(lines[0]), bytes.fromhex(lines[1])
+        if len(seed) != 32 or len(pub) != 32:
+            die("the Node key generator returned a wrong-size key")
     secret.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     fd = os.open(secret, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w") as f:
-        f.write(f"{SECRET_HEADER}\n{der[-32:].hex()}\n")
+        f.write(f"{SECRET_HEADER}\n{seed.hex()}\n")
     public.write_text(f"{PUBLIC_HEADER}\n{pub.hex()}\n", encoding="utf-8")
     print(f"make-feed: new feed key in {secret} and {public}")
     print(f"make-feed: its public half, for Asima Hub (src/feedcheck.h): {pub.hex()}")
