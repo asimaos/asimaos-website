@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { site, names, links } from '../../site.config.mjs';
+import { main, lts, named, snapshotDate } from '../lib/releases.mjs';
+
+const ready = (edition) => edition.stable ? 'released' : edition.public ? 'in beta' : 'in testing';
+
+const principles = [
+  ['layers', 'Standard parts, put together carefully', `Arch Linux packages from a fixed snapshot, Arch’s standard kernels, and each edition’s desktop as its makers designed it: KDE Plasma or COSMIC. ${site.name} adds the glue and the safety net, not another flavour to learn.`],
+  ['back', 'Always a way back', 'Every change can be undone: updates keep the previous version, snapshots keep your files and settings, and the repair tools work even when the system doesn’t start.'],
+  ['eye', 'Honest and plain', 'Apps say what they do in plain words, show real information or say they can’t, and explain exactly what a reset or a wipe will remove.'],
+  ['lock', 'Private by default', `No telemetry and no account. The system never looks for its own updates online; ${names.appcenter} goes online for apps, and ${names.hub} is optional.`],
+];
+
+const faq = [
+  ['Is it free?', `Yes. ${site.name} is free to download and use, and its code is open under the GPL-3.0-or-later.`],
+  ['Is it ready to use?', `${site.name} (KDE Plasma) is ${ready(main)}, and ${names.cosmiclts} is ${ready(lts)}. <a href="/download/">The Download page</a> has the current versions, and <a href="/news/">the news</a> says what each brings.`],
+  ['Which edition should I choose?', `${site.name} has KDE Plasma and the newest kernel; ${names.cosmiclts} has COSMIC and the long-term kernel, with fewer changes. Underneath they are the same. <a href="/editions/">Compare them</a>.`],
+  ['Is it Arch Linux?', `It is built from Arch Linux packages, pinned to one snapshot and tested together, but it works differently: the system is one read-only image updated as a whole, and there is no package manager to install into it. Apps are added next to it, with ${names.appcenter}.`],
+  ['Can I install it next to Windows?', `On another disk, yes. ${site.name} uses the whole disk you choose and never shares a disk with Windows, so neither can break the other. The computer’s start menu picks between them, and its firmware settings choose which starts by itself.`],
+  ['Do I need Secure Boot or a TPM chip?', 'No. Both make it safer, and are used when the computer has them. Without a TPM chip, you type the disk’s passphrase at every start.'],
+  ['How do I install programs?', `With ${names.appcenter}: Flatpak apps from Flathub, Snaps, AppImages, Android apps, Windows programs (with Proton), and developer tools from Nix, Homebrew, pipx, npm, cargo, Go and Conda, all in one place. Containers (Distrobox, Toolbx) give you any distribution’s packages. ${names.setup} lists well-known apps by kind. <a href="/guides/apps/">More</a>.`],
+  ['Is there a web browser?', `You choose your own: Firefox, Chromium, Brave, Vivaldi and others are one search away in ${names.appcenter}.`],
+  ['Does it work with NVIDIA graphics?', 'Yes: GTX 16xx, RTX 20xx and newer use NVIDIA’s own driver, signed so it loads with Secure Boot. Older NVIDIA cards use the open drivers, which are fine for the desktop but weak for games.'],
+  ['What if an update goes wrong?', `If the new version doesn’t start five times, the computer goes back to the previous one by itself. You can also go back by hand in ${names.osmanager}, or repair everything from ${names.rescue}. <a href="/guides/wont-start/">More</a>.`],
+  ['Where do updates come from?', `Each update is one file signed by the project, for one edition; ${site.name} refuses any other. ${names.hub} downloads them, or you bring the file yourself, from the website, a USB stick or another computer on your network.`],
+  ['Does it collect data about me?', `No. There is no telemetry, and no account to make. A problem report is made on your computer, by you, and shared only if you choose to.`],
+  ['Who makes it?', `${site.name} is an independent project, built in the open. It is not affiliated with Arch Linux, KDE or System76, whose work it builds on: <a href="/credits/">the credits</a> name everyone whose work it uses.`],
+];
+
+const faqJson = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })),
+};
+---
+<Base title="About" description={`What ${site.longName} is, the ideas behind it, and answers to common questions.`}>
+  <JsonLd data={faqJson} />
+  <section class="container page-head">
+    <p class="eyebrow">About</p>
+    <h1>A computer that just keeps working</h1>
+    <p class="lead">
+      {site.name} started from a simple wish: an operating system you install once and then stop worrying about. Updates
+      should be safe to install whenever you like, repairs should be within everyone&rsquo;s reach, and your files should always stay safe.
+    </p>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><h2>What guides every decision</h2></div>
+      <div class="grid grid-2">
+        {principles.map(([icon, title, text]) => (
+          <div class="card">
+            <span class="icon-tile"><Icon name={icon} /></span>
+            <h3>{title}</h3>
+            <p class="muted">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Built in the open</h2>
+        <p class="lead">The code, the design of every app, the decisions and the test results are public.</p>
+      </div>
+      <ul class="doc-links">
+        <li><a href="/why/"><strong>What and why</strong><span>The name, the two desktops, offline updates, the disk guard and Asima Rescue: the reasons</span></a></li>
+        <li><a href="/compare/"><strong>Compare</strong><span>Asima OS next to Fedora Atomic desktops, SteamOS, Ubuntu Desktop and Windows 11</span></a></li>
+        <li><a href={links.architecture}><strong>How it works</strong><span>Disk layout, start-up, signing keys, updates and going back</span></a></li>
+        <li><a href={links.decisions}><strong>Goals and decisions</strong><span>Every decision and why it was made</span></a></li>
+        <li><a href={links.status}><strong>What works today</strong><span>Each capability and test, with its result</span></a></li>
+        <li><a href={links.roadmap}><strong>Roadmap</strong><span>What comes next</span></a></li>
+        <li><a href={links.code}><strong>Source code</strong><span>GPL-3.0-or-later, on GitHub</span></a></li>
+        <li><a href="/credits/"><strong>Credits</strong><span>The projects it is built from, and the help it had</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="questions" class="section section-alt">
+    <div class="container faq-wrap">
+      <div class="section-head"><h2>Questions</h2></div>
+      <div class="faq">
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p set:html={a} />
+          </details>
+        ))}
+      </div>
+      {main.public && <p class="muted">The base of {main.status}: Arch Linux packages{snapshotDate(main.base) && ` from ${snapshotDate(main.base)}`}, {named('systemd', main.base.systemd)}, {named('Linux', main.base.kernel)}, {named('KDE Plasma', main.base.plasma)}.</p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .doc-links { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .doc-links a {
+    display: grid; gap: 2px; padding: 16px 20px;
+    border: 1px solid var(--border); border-radius: var(--radius-m);
+    background: var(--surface); color: var(--text); text-decoration: none;
+  }
+  .doc-links a:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+  .doc-links span { color: var(--text-muted); font-size: 0.9375rem; }
+  .faq-wrap { max-width: 56rem; }
+  .faq { display: grid; gap: 12px; margin-bottom: 32px; }
+  .faq details { border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
+  .faq summary {
+    cursor: pointer; padding: 18px 52px 18px 20px; position: relative;
+    font-weight: 650; list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: '+'; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    font-size: 1.5rem; font-weight: 400; color: var(--text-muted);
+  }
+  .faq details[open] summary::after { content: '\2212'; }
+  .faq details p { margin: 0; padding: 0 20px 20px; color: var(--text-muted); }
+</style>

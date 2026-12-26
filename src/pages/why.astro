@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, names } from '../../site.config.mjs';
+
+// The reasons behind Asima OS's choices, in the project's own words.
+const reasons = [
+  {
+    id: 'name', icon: 'globe', title: `Why the name ${site.name}`,
+    text: [
+      `<em>Asima</em> (असीम) is a Sanskrit word: limitless, without bounds, infinite.`,
+      `It is what we want the system to be for the people who use it: no limit on what they can run, how they set it up, or how long one installation keeps working.`,
+    ],
+  },
+  {
+    id: 'desktops', icon: 'monitor', title: 'Why KDE Plasma and COSMIC, and not GNOME or other desktops',
+    text: [
+      `Every desktop we support is work for as long as the project lives: its look, its settings, its login and lock screens, and each Asima OS app tested on it. Two desktops keep that work small enough to do well.`,
+      `<strong>KDE Plasma</strong> (${site.name}) lets you change nearly everything, which suits people who like to set their desktop up their own way.`,
+      `<strong>COSMIC</strong> (${names.cosmiclts}) is independent of the other desktops and designed as one whole: it comes configured, and needs nothing added to look and work well.`,
+      `GNOME and the other desktops are fine choices, made well by their own projects; we would rather support two desktops well than many less well. Their apps run on ${site.name} too, from Flathub.`,
+    ],
+  },
+  {
+    id: 'apps', icon: 'box', title: 'Why no Flatpak or Snap apps come preinstalled',
+    text: [
+      `${site.name} supports Flatpak, Snap and every other kind of app from the first start, but the ISO and the update files carry none of these apps: an app in the ISO would make every download and every update bigger, for an app many people never use.`,
+      `So you choose your own, in ${names.appcenter} or ${names.setup}, and they update on their own, from their own sources, without waiting for a system update.`,
+    ],
+  },
+  {
+    id: 'offline', icon: 'update', title: 'Why updates work fully offline',
+    text: [
+      `An ${site.name} update is one signed file with the whole system. Nothing in the system needs to reach our servers to update, which gives three things:`,
+      `<strong>Freedom to build your own flavour.</strong> Anyone can build ${site.name} from its source and sign their own update files with their own key; ${names.rescue} and the USB stick's repair install them once you confirm that key.`,
+      `<strong>Less dependence on servers.</strong> A file works from anywhere: a download, a USB stick, a mirror, or another ${site.name} computer on your network. If a server goes away, updating doesn't.`,
+      `<strong>Repairing yourself.</strong> The same file reinstalls the system from ${names.rescue} or the USB stick, keeping your files, with no internet at all.`,
+    ],
+  },
+  {
+    id: 'guard', icon: 'shield', title: 'Why the Asima OS disk guard',
+    text: [
+      `A read-only system image protects the system's files, but the computer's administrator could still repartition or wipe the disk, change its encryption keys or break the start-up, by mistake or through a program, while the system runs from that disk.`,
+      `The disk guard closes that gap, so the system is properly immutable: the running ${site.name} never changes its own disk, its start-up or its sign-in. Those changes happen where they are safe: in ${names.rescue}, from the USB stick, or in the start-up phase at the next start. ${site.name}'s own updates and apps are never in its way, and it has no off switch: a protection any program could switch off would protect nothing.`,
+    ],
+  },
+  {
+    id: 'rescue', icon: 'rescue', title: `Why ${names.rescue}`,
+    text: [
+      `${names.rescue} is a small repair system in the start menu that runs entirely in memory. It repairs, restores and reinstalls without starting the system on the disk.`,
+      `It is also about freedom: it installs any signed build, ours or a flavour of your own, once you confirm its key. Anyone who flashed a custom ROM from a custom recovery in Android's best years will feel at home: a recovery of your own, always there, that puts any system you choose on your device.`,
+    ],
+  },
+];
+---
+<Base title="What and why" description={`Why ${site.name} is called that, why it has KDE Plasma and COSMIC, why its updates work offline, and why it has a disk guard and ${names.rescue}.`}>
+  <section class="container page-head">
+    <p class="eyebrow">What and why</p>
+    <h1>The reasons behind {site.name}</h1>
+    <p class="lead">Every choice in {site.name} has a reason. Here they are, in plain words.</p>
+    <nav class="jump" aria-label="On this page">
+      {reasons.map((r) => <a class="pill pill-accent" href={`#${r.id}`}>{r.title.replace(/^Why (the )?/, '')}</a>)}
+    </nav>
+  </section>
+
+  <section class="container why-list">
+    {reasons.map((r) => (
+      <article class="card why" id={r.id}>
+        <span class="icon-tile"><Icon name={r.icon} /></span>
+        <div>
+          <h2>{r.title}</h2>
+          {r.text.map((p) => <p set:html={p} />)}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="section section-alt">
+    <div class="container center">
+      <h2>See how it compares</h2>
+      <p class="lead">Fedora Atomic desktops, SteamOS, Ubuntu Desktop, Windows 11 and {site.name}, side by side.</p>
+      <div class="btn-row center-row">
+        <a class="btn btn-primary" href="/compare/">Compare <Icon name="arrow" /></a>
+        <a class="btn btn-secondary" href="/editions/">The two editions</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .jump a { text-decoration: none; }
+  .why-list { display: grid; gap: 20px; padding-bottom: 72px; max-width: 60rem; }
+  .why { display: flex; gap: 20px; align-items: flex-start; }
+  .why .icon-tile { flex: none; margin: 0; }
+  .why h2 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); margin: 0 0 10px; }
+  .why p { color: var(--text-muted); }
+  .why p:last-child { margin-bottom: 0; }
+  .center-row { justify-content: center; }
+</style>

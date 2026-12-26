@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, names, links } from '../../site.config.mjs';
+
+// A fair comparison: what each system does by default, from its makers' own documentation. Every
+// one of them is good at what it was made for; this only shows where Asima OS sits among them.
+const systems = [site.name, 'Fedora Atomic desktops', 'SteamOS', 'Ubuntu Desktop', 'Windows 11'];
+const rows = [
+  ['Made by', ['An independent open-source project', 'The Fedora Project (Silverblue, Kinoite and others)', 'Valve', 'Canonical', 'Microsoft']],
+  ['Built from', ['Arch Linux packages, one fixed snapshot per release', 'Fedora', 'Arch Linux, through Valve’s own repositories', 'Debian, through Ubuntu’s own packages', 'Windows']],
+  ['Desktop', ['KDE Plasma, or COSMIC in Cosmic LTS', 'GNOME (Silverblue), KDE Plasma (Kinoite) and others', 'Steam’s game mode, and KDE Plasma as the desktop', 'GNOME, with Ubuntu’s own look', 'The Windows desktop']],
+  ['The system while it runs', ['A read-only image, checked as it is read', 'A read-only image', 'A read-only image', 'Changeable, package by package', 'Changeable by administrators']],
+  ['How the system updates', ['One signed file with the whole system, from anywhere: online, a USB stick or the local network', 'A whole new image, downloaded by the system', 'A whole new image, downloaded from Valve', 'Package by package (APT), and Snaps', 'Windows Update']],
+  ['Going back after an update', ['The previous version in the start menu, and on its own after five failed starts', 'The previous version in the boot menu', 'The other image, on its own when the new one fails', 'Not built in; tools such as Timeshift can add it', 'Uninstalling an update, or System Restore']],
+  ['Disk encryption', ['On by default, with a TPM chip unlock and a recovery key', 'A choice when installing', 'Not set up by default', 'A choice when installing', 'On by default on many new computers (Device Encryption, BitLocker)']],
+  ['Repairing a system that won’t start', ['Asima Rescue in the start menu, and the USB stick', 'The previous version, or the installation media', 'A recovery image on a USB stick', 'A live USB stick', 'The Windows Recovery Environment']],
+  ['Installing apps', ['Flatpak, Snap, AppImage, Android and Windows programs, Nix and containers, in one App Center', 'Flatpak, and containers with Toolbx', 'Flatpak, through Discover', 'APT, Snaps, and Flatpak once added', 'The Microsoft Store and programs’ own installers']],
+  ['Cost and licence', ['Free; open source (GPL-3.0-or-later)', 'Free; open source', 'Free with Steam hardware; open source and Valve’s own parts', 'Free; open source', 'A paid licence; closed source']],
+];
+
+const choose = [
+  ['Fedora Atomic desktops', 'You want Fedora’s community, GNOME or KDE as Fedora ships them, and its fast, well-tested releases.'],
+  ['SteamOS', 'You have a Steam Deck or another device Valve supports, and play mostly through Steam.'],
+  ['Ubuntu Desktop', 'You want the widest choice of certified hardware, long support from one company, and the most guides on the web.'],
+  ['Windows 11', 'You need programs or games that run only on Windows, or your work runs on Microsoft’s tools.'],
+  [site.name, 'You want a computer you install once and stop looking after: whole-system updates that can always be undone, a repair system in the start menu, encryption by default, and every kind of app without touching the system.'],
+];
+---
+<Base title="Compare" description={`How ${site.name} compares with Fedora Atomic desktops, SteamOS, Ubuntu Desktop and Windows 11: updates, going back, encryption, repairs and apps.`}>
+  <section class="container page-head">
+    <p class="eyebrow">Compare</p>
+    <h1>How {site.name} compares</h1>
+    <p class="lead">
+      Every system here is good at what it was made for, and {site.name} owes a lot to the projects it is built from.
+      This page shows, side by side, the choices each one makes by default, so you can pick the one that suits you.
+    </p>
+  </section>
+
+  <section class="container">
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"></th>{systems.map((s, i) => <th scope="col" class:list={{ ours: i === 0 }}>{s}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map(([what, cells]) => (
+            <tr><th scope="row">{what}</th>{(cells as string[]).map((c, i) => <td class:list={{ ours: i === 0 }}>{c}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small note">
+      What each system does by default, as their makers describe it in December 2026; every one of them changes over
+      time, and most can be set up differently. Their own websites are the reference. Found something out of date or
+      unfair? <a href={links.newIssue}>Tell us</a> and we&rsquo;ll correct it.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Which one is for you?</p>
+        <h2>A good choice when&hellip;</h2>
+      </div>
+      <div class="grid grid-2">
+        {choose.map(([name, text]) => (
+          <div class:list={['card', { 'ours-card': name === site.name }]}>
+            <h3>{name}</h3>
+            <p class="muted">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container split">
+      <div>
+        <h2>Why {site.name} works the way it does</h2>
+        <p class="lead">The name, the two desktops, offline updates, the disk guard and {names.rescue}: the reasons behind each choice.</p>
+        <p><a class="btn btn-secondary" href="/why/">What and why <Icon name="arrow" /></a></p>
+      </div>
+      <div class="card">
+        <h3>Try it without installing</h3>
+        <p class="muted">The USB stick starts a live system: look around, check your Wi-Fi and sound, then decide. Nothing is written to the computer.</p>
+        <a href="/download/">Download <Icon name="arrow" size={16} class="inline-icon" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .compare-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-l); background: var(--surface); }
+  .compare { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 0.95rem; }
+  .compare th, .compare td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+  .compare thead th { font-size: 0.98rem; }
+  .compare tbody th { font-weight: 700; width: 15%; }
+  .compare td { color: var(--text-muted); }
+  .compare .ours { background: var(--accent-soft); color: var(--text); }
+  .note { margin: 16px 0 0; max-width: 60rem; }
+  .small { font-size: 0.9375rem; }
+  .ours-card { border-color: var(--accent-text); }
+  :global(.inline-icon) { display: inline-block; vertical-align: -3px; }
+</style>

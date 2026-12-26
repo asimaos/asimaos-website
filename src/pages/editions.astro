@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, names } from '../../site.config.mjs';
+import { main, lts, named } from '../lib/releases.mjs';
+
+// The two editions (D71): the same system underneath, a different desktop and pace.
+const editions = [
+  {
+    id: 'asimaos', name: site.name, desktop: 'KDE Plasma', icon: 'monitor',
+    status: main.status, ready: main.public,
+    pitch: 'Full-featured, and you can change nearly everything. The newest kernel, drivers and features arrive here first.',
+    facts: [
+      ['Desktop', `${named('KDE Plasma', main.base.plasma)}, with ${named('KDE Gear', main.base.gear)} apps`],
+      ['Linux kernel', main.base.kernel ? `${main.base.kernel}, the newest stable kernel` : 'The newest stable kernel'],
+      ['Changes', 'New features and drivers first'],
+      ['The look', 'Plasma’s standard look, or one of Setup Asima’s three Asima UI looks'],
+    ],
+    for: ['You want the newest features and hardware support', 'You game on new hardware', 'You like to set your desktop up your way'],
+  },
+  {
+    id: 'asimaos-lts', name: names.cosmiclts, desktop: 'COSMIC', icon: 'layers',
+    status: lts.status, ready: lts.public,
+    pitch: 'Calm and simple, designed as one whole. Linux’s long-term kernel, and a base that moves every six months, to one Asima OS has already run.',
+    facts: [
+      ['Desktop', `${named('COSMIC', lts.base.cosmic)}, with COSMIC’s own apps`],
+      ['Linux kernel', lts.base.kernel ? `${lts.base.kernel}, a long-term kernel` : 'A long-term kernel'],
+      ['Changes', 'Fewer and slower: tested on Asima OS first'],
+      ['The look', 'COSMIC’s own design, set in COSMIC Settings'],
+    ],
+    for: ['You want a computer that changes little', 'Home, school or work computers that others rely on', 'You like a simple desktop that stays out of the way'],
+  },
+];
+
+const same = [
+  ['layers', 'The same system underneath', 'A read-only system image checked while it runs, updates as whole versions, two versions in the start menu and the automatic fallback.'],
+  ['shield', 'The same protection', 'Secure Boot, the encrypted disk with the TPM chip and a recovery key, the disk guard and Asima Shield.'],
+  ['box', 'The same apps', `${names.osmanager}, ${names.setup}, ${names.appcenter}, ${names.updater}, ${names.gaming}, ${names.rescue} and the installer.`],
+  ['gamepad', 'The same gaming and development', 'Game mode, controllers and handhelds; containers, virtual machines and every developer tool.'],
+];
+
+const differs = [
+  ['The desktop', 'KDE Plasma', 'COSMIC'],
+  ['Linux kernel', 'The newest stable kernel', 'The long-term kernel'],
+  ['How fast it changes', 'New features first', 'A base that moves every six months'],
+  ['Looks in Setup Asima', 'Asima UI General, Pro and Gamer', 'None: COSMIC’s look is designed as a whole'],
+  ['Unlocking with face or finger', 'Face and Fingerprint buttons on the lock screen', 'Press Enter at the lock screen’s password question'],
+  ['Approving admin tasks', 'The Asima OS dialog, with Face and Fingerprint buttons', 'COSMIC’s dialog, with the password'],
+  ['The desktop’s own store', 'KDE Discover', 'COSMIC Store'],
+];
+---
+<Base title="Editions" description={`${site.name} comes in two editions: ${site.name} with KDE Plasma and the newest kernel, and ${names.cosmiclts} with COSMIC and the long-term kernel. The same system underneath.`}>
+  <section class="container page-head">
+    <p class="eyebrow">Editions</p>
+    <h1>Two editions, one system</h1>
+    <p class="lead">
+      Both editions are {site.name} underneath: the same safe updates, the same protection, the same apps. They differ in
+      the desktop you see and in how fast they change. Choose the one that fits you; the rest is the same.
+    </p>
+  </section>
+
+  <section class="container">
+    <div class="grid grid-2 editions">
+      {editions.map((e) => (
+        <article class="card edition" id={e.id}>
+          <div class="edition-head">
+            <span class="icon-tile"><Icon name={e.icon} /></span>
+            <div>
+              <h2>{e.name}</h2>
+              <p class="muted">{e.desktop}</p>
+            </div>
+            <span class:list={['pill', 'pill-dot', e.ready ? 'pill-ok' : 'pill-info']}>{e.status}</span>
+          </div>
+          <p class="lead">{e.pitch}</p>
+          <dl class="edition-facts">
+            {e.facts.map(([term, detail]) => <div><dt>{term}</dt><dd>{detail}</dd></div>)}
+          </dl>
+          <h3>A good choice when</h3>
+          <ul class="checks">{e.for.map((f) => <li>{f}</li>)}</ul>
+          <div class="btn-row">
+            {e.ready
+              ? <a class="btn btn-primary" href="/download/"><Icon name="download" />Download</a>
+              : <a class="btn btn-secondary" href="/news/"><Icon name="rss" />Follow the news</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">What is the same</p>
+        <h2>Everything that keeps a computer working</h2>
+      </div>
+      <div class="grid grid-4">
+        {same.map(([icon, title, text]) => (
+          <div class="feature">
+            <span class="icon-tile"><Icon name={icon} /></span>
+            <h3>{title}</h3>
+            <p class="muted">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What differs</p>
+        <h2>Side by side</h2>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead><tr><th scope="col"></th><th scope="col">{site.name}</th><th scope="col">{names.cosmiclts}</th></tr></thead>
+          <tbody>
+            {differs.map(([what, main, lts]) => <tr><th scope="row">{what}</th><td>{main}</td><td>{lts}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Can I switch later?</h2>
+        <p class="lead">
+          Yes, by installing the other edition: an update installs only on its own edition. Your files and your apps&rsquo;
+          settings live in your home folder, so with a copy of it on another drive, nothing is lost.
+        </p>
+        <p><a href="/guides/editions/">More about choosing an edition <Icon name="arrow" size={18} class="inline-icon" /></a></p>
+      </div>
+      <div class="card">
+        <h3>Not sure?</h3>
+        <p class="muted">
+          Start the live system from the USB stick and look around before installing: nothing is written to the computer.
+          Still unsure? Start with {site.name}: it is released today, and you can switch later.
+        </p>
+        <a href="/guides/usb-stick/">Make a USB stick <Icon name="arrow" size={16} class="inline-icon" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .editions { align-items: stretch; padding-bottom: 24px; }
+  .edition { display: grid; gap: 14px; align-content: start; box-shadow: var(--shadow-m); }
+  .edition-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .edition-head .icon-tile { flex: none; margin: 0; }
+  .edition-head h2 { margin: 0; font-size: 1.5rem; }
+  .edition-head p { margin: 0; }
+  .edition-head .pill { margin-left: auto; }
+  .edition .lead { margin: 0; font-size: 1.0625rem; }
+  .edition h3 { margin: 6px 0 0; font-size: 1rem; }
+  .edition .checks { margin: 0; }
+  .edition-facts { margin: 0; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-m); overflow: hidden; }
+  .edition-facts div { display: grid; gap: 2px 16px; padding: 10px 14px; background: var(--surface); }
+  @media (min-width: 560px) { .edition-facts div { grid-template-columns: 130px 1fr; } }
+  .edition-facts dt { font-weight: 700; }
+  .edition-facts dd { margin: 0; color: var(--text-muted); }
+  .feature h3 { font-size: 1.125rem; }
+  .feature p { font-size: 0.98rem; margin: 0; }
+  .compare-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-l); background: var(--surface); }
+  .compare { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  .compare th, .compare td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+  .compare thead th { font-size: 1rem; }
+  .compare tbody th { font-weight: 700; width: 26%; }
+  .compare td { color: var(--text-muted); }
+  :global(.inline-icon) { display: inline-block; vertical-align: -3px; }
+</style>

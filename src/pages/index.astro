@@ -1,0 +1,352 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Screenshot from '../components/Screenshot.astro';
+import { site, names, links } from '../../site.config.mjs';
+import { main, lts, named, snapshotDate } from '../lib/releases.mjs';
+
+const pillars = [
+  {
+    icon: 'layers',
+    title: 'It can’t break by accident',
+    text: 'The system is one read-only image, checked block by block while it runs. Updates never change it in place: they arrive as a complete new version next to it.',
+  },
+  {
+    icon: 'back',
+    title: 'Back on its feet by itself',
+    text: 'If a new version fails to start five times, your computer starts the one before it, and says what happened. You don’t have to do anything.',
+  },
+  {
+    icon: 'shield',
+    title: 'Safe from the first start',
+    text: 'Secure Boot, an encrypted disk, and a TPM chip that opens it only for a genuine Asima OS. A recovery key is made when you install.',
+  },
+];
+
+// How Asima OS keeps a computer working, one situation at a time.
+const compare = [
+  ['An update', 'A whole new version, installed next to the one you use and used after a restart'],
+  ['If a new version doesn’t start', 'The version before it starts by itself, and you choose what happens next'],
+  ['Installing an app', 'It goes next to the system, never into it, and removes completely'],
+  ['If the computer won’t start', 'A repair system in the start menu, and a way back from snapshots'],
+  ['Your disk', 'Encrypted by default, opened by your passphrase or the TPM chip'],
+];
+
+const features = [
+  { icon: 'update', title: 'Updates are one file', text: 'The whole system in one signed file, checked before anything is written. It survives a power cut, and any version jumps straight to the newest.' },
+  { icon: 'back', title: 'Two versions to choose from', text: 'The start menu keeps the current version and the one before it. Going back takes one click and never touches your files.' },
+  { icon: 'rescue', title: names.rescue, text: 'A repair system in the start menu that runs entirely in memory: check the disk, restore files, reinstall, without a USB stick.' },
+  { icon: 'data', title: 'Your files stay yours', text: 'Snapshots of your files and settings every day and before every update, and a disk guard that never lets the running system change its own disk.' },
+  { icon: 'box', title: 'Every kind of app', text: 'One App Center for Flatpak, Snap, AppImage, Android and Windows apps, and developer tools from Nix to Conda.' },
+  { icon: 'gamepad', title: 'Ready for games', text: 'A gaming CPU scheduler, NTSYNC and GameMode, controllers of every kind, handhelds, and game mode with Steam on the whole screen.' },
+  { icon: 'code', title: 'Ready for developers', text: 'Podman and Distrobox, Nix, virtual machines with a graphics card of their own, and the developer tools in one click.' },
+  { icon: 'lock', title: 'Private by default', text: 'No telemetry, no account needed. The system never looks for its own updates online; you decide when to fetch them.' },
+];
+
+const apps = [
+  { id: 'osmanager', icon: '/apps/manager.svg', name: names.osmanager, shot: 'manager-overview',
+    text: 'The system and this computer in one place: health, versions, snapshots, security, power, display, the firewall and resets.' },
+  { id: 'setup', icon: '/apps/setupasima.svg', name: names.setup, shot: 'setup-asima-start',
+    text: 'Everything that comes in from outside: apps by kind, developer set-ups, Windows and Android apps, a new look and maintenance tools.' },
+  { id: 'appcenter', icon: '/apps/appcenter.svg', name: names.appcenter, shot: 'appcenter-store',
+    text: 'Every kind of software for Linux in one window: one search, each app’s details and permissions, and updates with one click.' },
+  { id: 'gaming', icon: '/apps/gaming.svg', name: names.gaming, shot: 'gaming-gaming',
+    text: 'Power mode and CPU scheduler for games, game mode, controllers with a live test, and a handheld’s own controls.' },
+];
+
+const facts = [
+  ['Arch Linux packages', snapshotDate(main.base) ? `From a fixed snapshot (${snapshotDate(main.base)}), tested together` : 'From a fixed snapshot, tested together'],
+  [named('systemd', main.base.systemd), `${named('Linux', main.base.kernel)}, or the long-term ${named('Linux', lts.base.kernel)} on Cosmic LTS`],
+  [`${named('KDE Plasma', main.base.plasma)} or ${named('COSMIC', lts.base.cosmic)}`, 'Each edition’s desktop as its makers designed it'],
+  ['Read-only system', 'EROFS image verified by dm-verity'],
+  ['Encrypted Btrfs', 'LUKS2, snapshots, room to grow'],
+  ['Signed start-up', 'Secure Boot, signed boot images, TPM 2.0'],
+  ['Qt 6 apps, Rust services', 'One small service for each app'],
+  ['No package manager to break', 'Apps come from Flatpak, Snap, Nix and containers'],
+];
+
+const start = [
+  ['Choose an edition', 'KDE Plasma and the newest kernel, or COSMIC and the long-term one.', '/editions/'],
+  ['Make a USB stick', 'With Asima Hub, Fedora Media Writer, balenaEtcher, Rufus or dd.', '/guides/usb-stick/'],
+  ['Install', 'Try the live system, then install: the disk and its encryption, nothing else.', '/guides/install/'],
+  ['Set it up', 'Your account, then apps, a look and more in Setup Asima.', '/guides/first-start/'],
+];
+
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: site.longName, url: site.url },
+  {
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: site.longName,
+    applicationCategory: 'Operating system', operatingSystem: 'x86_64 PCs with UEFI',
+    description: site.description, url: site.url, image: new URL('/og.png', site.url).href,
+    license: 'https://spdx.org/licenses/GPL-3.0-or-later.html',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+<Base title={`${site.longName}: install once, it keeps working`} fullTitle jsonld={jsonld}>
+  <section class="hero-band hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        {main.public
+          ? <a class="pill pill-glass" href="/download/">{main.status} is out <Icon name="arrow" size={16} /></a>
+          : <span class="pill pill-glass pill-dot">In testing: the first public release is on its way</span>}
+        <h1>Install once.<br /><span class="soft">It keeps working.</span></h1>
+        <p class="lead">
+          {site.longName} is a free operating system for everyday use, gaming and development. Every update is a
+          complete, checked system; if a new version doesn&rsquo;t start, your computer goes back to the one before it by
+          itself. Your files stay yours, encrypted and kept apart from the system.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="/download/"><Icon name="download" />Download</a>
+          <a class="btn btn-outline-light" href="/features/">Take the tour <Icon name="arrow" /></a>
+        </div>
+        <p class="hero-meta">Free and open source &middot; Built from Arch Linux &middot; KDE Plasma or COSMIC</p>
+      </div>
+      <div class="hero-shot">
+        <Screenshot name="manager-overview" eager
+          alt={`${names.osmanager} showing the system at a glance: health, storage, security and the latest snapshots`}
+          sizes="(min-width: 1200px) 680px, (min-width: 960px) 55vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Why {site.name}</p>
+        <h2>An operating system you don&rsquo;t have to look after</h2>
+        <p class="lead">{site.name} changes the whole system at once, checks everything first, and always keeps a way back, so looking after it is something you rarely have to think about.</p>
+      </div>
+      <div class="grid grid-3">
+        {pillars.map((p) => (
+          <div class="card pillar">
+            <span class="icon-tile"><Icon name={p.icon} /></span>
+            <h3>{p.title}</h3>
+            <p class="muted">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>A familiar desktop, built to keep working</h2>
+        <p class="lead">On the outside, {site.name} is a familiar desktop. Underneath, the system is one image that changes only as a whole, so there is always a way back. <a href="/guides/how-it-works/">How it works</a>, in a few minutes, and <a href="/compare/">how it compares</a> with other systems.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead><tr><th scope="col"></th><th scope="col">With {site.name}</th></tr></thead>
+          <tbody>
+            {compare.map(([what, ours]) => <tr><th scope="row">{what}</th><td class="ours">{ours}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Two editions</p>
+        <h2>Choose your desktop. The rest is the same.</h2>
+        <p class="lead">Both editions share the same safe updates, protection and apps. They differ in the desktop and in how fast they change.</p>
+      </div>
+      <div class="grid grid-2">
+        <a class="card card-link edition-card" href="/editions/#asimaos">
+          <span class={`pill pill-dot ${main.public ? 'pill-ok' : 'pill-info'}`}>{main.public ? main.current.name : 'In testing'}</span>
+          <h3>{site.name}</h3>
+          <p class="muted"><strong>KDE Plasma</strong> and the newest Linux kernel. Full-featured, and you can change nearly everything. New features and drivers arrive here first.</p>
+          <span class="more-link">Compare the editions <Icon name="arrow" size={16} class="inline-icon" /></span>
+        </a>
+        <a class="card card-link edition-card" href="/editions/#asimaos-lts">
+          <span class={`pill pill-dot ${lts.public ? 'pill-ok' : 'pill-info'}`}>{lts.public ? lts.current.name : 'In testing'}</span>
+          <h3>{names.cosmiclts}</h3>
+          <p class="muted"><strong>COSMIC</strong> and Linux&rsquo;s long-term kernel. Calm and simple, with fewer, slower changes: its base moves every six months, to one {site.name} has already run.</p>
+          <span class="more-link">Compare the editions <Icon name="arrow" size={16} class="inline-icon" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What you get</p>
+        <h2>Everything a computer needs, nothing it doesn&rsquo;t</h2>
+        <p class="lead">Standard parts, put together carefully, with a few apps that each look after one area.</p>
+      </div>
+      <div class="grid grid-4">
+        {features.map((f) => (
+          <div class="feature">
+            <span class="icon-tile"><Icon name={f.icon} /></span>
+            <h3>{f.title}</h3>
+            <p class="muted">{f.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="more"><a class="btn btn-secondary" href="/features/">Every feature in detail <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Updates</p>
+        <h2>Updating is safe, so you can just do it</h2>
+        <ol class="steps">
+          <li>
+            <h3>Get the update file</h3>
+            <p class="muted">{names.hub} tells you when a new version is out and downloads it. You can also bring the file on a USB stick, or from another {site.name} computer on your network.</p>
+          </li>
+          <li>
+            <h3>{names.updater} checks it</h3>
+            <p class="muted">The signature, the edition, that it&rsquo;s newer, that there is room. Then it installs in the background while you keep working.</p>
+          </li>
+          <li>
+            <h3>Restart</h3>
+            <p class="muted">The new version starts, and the old one stays in the start menu as the backup. Your files, apps and settings are untouched.</p>
+          </li>
+        </ol>
+        <a href="/guides/updates/">How updates work <Icon name="arrow" size={18} class="inline-icon" /></a>
+      </div>
+      <Screenshot name="updater-updates-ready" alt={`${names.updater} with an update file checked and ready to install`} />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">The apps</p>
+        <h2>Simple apps for the things that matter</h2>
+        <p class="lead">Each one looks after one area, in plain words, and asks for your password only when it changes something. The same on both editions.</p>
+      </div>
+      <div class="app-rows">
+        {apps.map((app, i) => (
+          <div class:list={['split', 'app-row', { reverse: i % 2 === 1 }]}>
+            <div>
+              <img class="app-icon" src={app.icon} alt="" width="56" height="56" loading="lazy" />
+              <h3 class="app-name">{app.name}</h3>
+              <p class="lead">{app.text}</p>
+              <a href={`/apps/#${app.id}`}>More about {app.name} <Icon name="arrow" size={18} class="inline-icon" /></a>
+            </div>
+            <Screenshot name={app.shot} alt={`${app.name}`} />
+          </div>
+        ))}
+      </div>
+      <p class="more center"><a class="btn btn-secondary" href="/apps/">See all the apps <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Get started</p>
+        <h2>From download to desktop in four steps</h2>
+        <p class="lead">Each step has a guide in the <a href="/guides/">documentation</a>, written for people who have never installed a system before.</p>
+      </div>
+      <ol class="grid grid-4 step-cards">
+        {start.map(([title, text, href], i) => (
+          <li class="card">
+            <span class="step-no">{i + 1}</span>
+            <h3>{title}</h3>
+            <p class="muted">{text}</p>
+            <a href={href}>Read the guide <Icon name="arrow" size={16} class="inline-icon" /></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Under the hood</p>
+        <h2>Standard parts, put together carefully</h2>
+        <p class="lead">Nothing exotic: well-known open-source pieces, pinned, tested together and signed. <a href={links.architecture}>How it is built</a> is written down in full.</p>
+      </div>
+      <dl class="facts">
+        {facts.map(([term, detail]) => (
+          <div class="fact"><dt>{term}</dt><dd>{detail}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="hero-band cta">
+    <div class="container cta-inner">
+      <h2>Ready when you are</h2>
+      <p class="lead">Read how to install it, follow the news, or look at the code. It&rsquo;s all open.</p>
+      <div class="btn-row">
+        <a class="btn btn-light" href="/download/"><Icon name="download" />Download</a>
+        <a class="btn btn-outline-light" href="/guides/">Read the documentation</a>
+        <a class="btn btn-outline-light" href={links.code}><Icon name="github" />Source code</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(48px, 3rem + 4vw, 104px) clamp(56px, 3rem + 4vw, 112px); }
+  .hero-grid { display: grid; gap: clamp(36px, 2rem + 3vw, 64px); align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  .hero h1 { margin: 20px 0 20px; color: #fff; font-size: clamp(2.5rem, 1.6rem + 3vw, 3.5rem); }
+  .hero h1 .soft { color: rgb(255 255 255 / 0.78); }
+  .hero .lead { max-width: 34rem; margin-bottom: 28px; }
+  .hero-meta { margin: 24px 0 0; color: rgb(255 255 255 / 0.78); font-size: 0.9375rem; }
+  .hero-shot :global(.shot) { border-color: rgb(255 255 255 / 0.22); box-shadow: 0 40px 80px -24px rgb(8 20 60 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.06); }
+  @media (min-width: 960px) { .hero-shot { margin-right: calc(-1 * clamp(0px, 4vw, 64px)); } }
+
+  .pillar .icon-tile { width: 56px; height: 56px; border-radius: 14px; }
+  .feature h3 { font-size: 1.125rem; }
+  .feature p { font-size: 0.98rem; margin: 0; }
+  .more { margin: 40px 0 0; }
+
+  .compare-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-l); background: var(--surface); }
+  .compare { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+  .compare th, .compare td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+  .compare tbody th { font-weight: 700; width: 22%; }
+  .compare td { color: var(--text-muted); }
+  .compare td.ours { color: var(--text); }
+
+  .edition-card { display: grid; gap: 10px; justify-items: start; }
+  .edition-card h3 { margin: 4px 0 0; font-size: 1.5rem; }
+  .edition-card p { margin: 0; }
+  .more-link { color: var(--accent-text); font-weight: 600; }
+
+  .steps { margin: 28px 0 24px; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 20px; }
+  .steps li { position: relative; padding-left: 56px; counter-increment: step; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: -2px;
+    display: grid; place-items: center;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 700;
+  }
+  .steps h3 { font-size: 1.125rem; margin-bottom: 4px; }
+  .steps p { margin: 0; }
+  :global(.inline-icon) { display: inline-block; vertical-align: -3px; }
+
+  .step-cards { margin: 0; padding: 0; list-style: none; }
+  .step-no { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 14px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; }
+
+  .app-rows { display: grid; gap: clamp(56px, 3rem + 3vw, 104px); }
+  .app-icon { width: 56px; height: 56px; margin-bottom: 16px; }
+  .app-name { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+
+  .facts { margin: 0; display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-l); overflow: hidden; }
+  .fact { padding: 22px 24px; background: var(--surface); }
+  .fact dt { font-weight: 700; margin-bottom: 4px; }
+  .fact dd { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+
+  .cta { padding-block: clamp(56px, 3rem + 3vw, 96px); text-align: center; }
+  .cta h2 { color: #fff; }
+  .cta .lead { max-width: 36rem; margin-inline: auto; margin-bottom: 28px; }
+  .cta .btn-row { justify-content: center; }
+</style>

@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { site, links } from '../../../site.config.mjs';
+
+// Each guide, with the guides before and after it in the documentation's order.
+export async function getStaticPaths() {
+  const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+  return guides.map((guide, i) => ({ params: { id: guide.id }, props: { guide, prev: guides[i - 1], next: guides[i + 1] } }));
+}
+
+const { guide, prev, next } = Astro.props;
+const { Content, headings } = await render(guide);
+const url = new URL(`/guides/${guide.id}/`, site.url).href;
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'TechArticle', headline: guide.data.title,
+    description: guide.data.description, url, inLanguage: site.language,
+    publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Documentation', item: new URL('/guides/', site.url).href },
+      { '@type': 'ListItem', position: 2, name: guide.data.title, item: url },
+    ],
+  },
+];
+---
+<Article title={guide.data.title} description={guide.data.description} eyebrow={guide.data.section}
+  back={['Documentation', '/guides/']} headings={headings} jsonld={jsonld} edit={`${links.code}/blob/main/${guide.data.source}`}>
+  <Content />
+  {(prev || next) && (
+    <nav class="pager" aria-label="More guides">
+      {prev ? <a class="pager-link" href={`/guides/${prev.id}/`}><span class="pager-dir">Previous</span><span>{prev.data.title}</span></a> : <span />}
+      {next && <a class="pager-link next" href={`/guides/${next.id}/`}><span class="pager-dir">Next</span><span>{next.data.title}</span></a>}
+    </nav>
+  )}
+</Article>
+
+<style>
+  .pager { display: grid; gap: 12px; margin-top: 3em; }
+  @media (min-width: 640px) { .pager { grid-template-columns: 1fr 1fr; } }
+  .pager-link { display: grid; gap: 2px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-m);
+    color: var(--text); text-decoration: none; background: var(--surface); }
+  .pager-link:hover { border-color: var(--accent-text); }
+  .pager-link.next { text-align: right; }
+  .pager-dir { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+</style>
