@@ -12,7 +12,7 @@ differ in the desktop and in how fast they change.
 | | %os% | %cosmiclts% |
 | --- | --- | --- |
 | Desktop | KDE Plasma: full-featured, and you can change nearly everything | COSMIC: calm and simple, designed as one whole |
-| Linux kernel | The newest stable kernel | Linux's long-term kernel |
+| Linux kernel | Arch's `linux` with `nvidia-open` | The same kernel as Main (`linux`, `nvidia-open`) |
 | Changes | New features and drivers arrive here first | Fewer changes: its base moves every six months, to one %os% has already run |
 | Good for | People who want the newest features and hardware support, gamers with new hardware | People who want a computer that changes little: home, school, work |
 | Where to get it | The website's Download page, with its current version, or %hub% | The same |

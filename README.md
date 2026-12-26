@@ -46,7 +46,7 @@ given):
 
 ```bash
 scripts/import-guides.py [OS]         # docs/guides → src/content/guides
-scripts/import-screenshots.sh [OS [HUB]]   # asimaos/asimaos-shared/apps/screenshots, asimaos-hub/screenshots → src/assets/screens
+scripts/import-screenshots.sh [OS [HUB]]   # asimaos/asimaos-main/apps/screenshots, asimaos-hub/screenshots → src/assets/screens
 scripts/import-credits.py [OS [HUB]]       # the three CREDITS.md → src/credits/credits.md
 ```
 

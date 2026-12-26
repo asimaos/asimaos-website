@@ -67,7 +67,7 @@ it, and no app can break the system. See [Installing apps](/guides/apps/).
 ## Two editions
 
 **%os%** has KDE Plasma and the newest Linux kernel. **%cosmiclts%** has the COSMIC
-desktop and Linux's long-term kernel, with fewer, slower changes. Both are the same system
+desktop, built Rust-first, with the same kernel and base. Both are the same system
 underneath, with the same apps and the same protection. See [Choose an edition](/guides/editions/).
 
 ## The %os% apps
