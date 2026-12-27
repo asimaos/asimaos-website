@@ -6,7 +6,19 @@
 // Each entry: version, productId (asimaos or asimaos-lts), channel (stable or beta), date, an
 // optional name ("Stable 1.12"), notes, base (snapshot, kernel, systemd, plasma, gear, cosmic),
 // keyFingerprint, and the update file and the ISO ({ url, size, sha256, mirrors }).
-import entries from '../../feed/releases.json';
+import allEntries from '../../feed/releases.json';
+
+// The site shows regular releases from the flat senior-folder layout. Older entries whose files
+// were kept in the previous per-edition/channel folders are no longer valid download addresses and
+// are ignored until the release feed is updated for the next regular release.
+const FLAT_RELEASE_PATH = /\/(?:os\/(?:latest|testing)\/(?:kde|cosmic))\/[^/]+$/;
+const entries = allEntries.filter((entry) => {
+  const urls = [
+    entry.iso?.url, entry.update?.url,
+    ...(entry.iso?.mirrors ?? []), ...(entry.update?.mirrors ?? []),
+  ];
+  return urls.some((url) => typeof url === 'string' && FLAT_RELEASE_PATH.test(url));
+});
 
 const SOURCEFORGE = 'https://sourceforge.net/projects/asima-os/files';
 const SF_DIRECT = /^https:\/\/downloads\.sourceforge\.net\/project\/asima-os\/(.+)\/([^/]+)$/;
@@ -79,7 +91,7 @@ function edition(productId) {
     beta: beta && (!stable || newer({ version: beta.version }, { version: stable.version }) < 0) ? beta : null,
     current,
     public: Boolean(current),
-    status: stable ? stable.title : beta ? beta.title : 'In testing',
+    status: stable ? stable.title : beta ? beta.title : 'Upcoming',
     base: current?.base ?? {},
   };
 }

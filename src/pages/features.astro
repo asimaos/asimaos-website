@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Screenshot from '../components/Screenshot.astro';
-import { site, names } from '../../site.config.mjs';
+import { site, names, links } from '../../site.config.mjs';
 import { main, lts, named, snapshotDate } from '../lib/releases.mjs';
 
 const sections = [
@@ -157,10 +157,27 @@ const sections = [
     </section>
   ))}
 
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Open source</p>
+        <h2>Free software, built in the open</h2>
+        <p class="lead">{site.name} is licensed under the GPL-3.0-or-later. Its source code, architecture, decisions, roadmap and test records are public, so anyone can check how it works, build it and contribute.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card"><span class="icon-tile"><Icon name="code" /></span><h3>Open source</h3><p class="muted">The operating system and its apps are free software under GPL-3.0-or-later; the code is on GitHub.</p></div>
+        <div class="card"><span class="icon-tile"><Icon name="book" /></span><h3>Open decisions</h3><p class="muted">Every major design choice is recorded with its reasons, alongside the roadmap and contributor guides.</p></div>
+        <div class="card"><span class="icon-tile"><Icon name="shield" /></span><h3>Open testing</h3><p class="muted">Status pages and the test ledger separate what passed in virtual machines from what still needs hardware checks.</p></div>
+        <div class="card"><span class="icon-tile"><Icon name="key" /></span><h3>Your own keys</h3><p class="muted">Build your own flavour from source with your own signing key; Asima Rescue can install it once you confirm the key.</p></div>
+      </div>
+      <p class="more center"><a class="btn btn-secondary" href={links.code}><Icon name="github" />Source code</a> <a class="btn btn-secondary" href={links.contributing}>Contributing</a> <a class="btn btn-secondary" href="/community/">Community</a></p>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container center">
       <h2>See it for yourself</h2>
-      <p class="lead">Built on Arch Linux packages{snapshotDate(main.base) && ` from ${snapshotDate(main.base)}`} and {named('systemd', main.base.systemd)}: {named('Linux', main.base.kernel)} and {named('KDE Plasma', main.base.plasma)} for {site.name}, the long-term {named('Linux', lts.base.kernel)} and {named('COSMIC', lts.base.cosmic)} for {names.cosmiclts}.</p>
+      <p class="lead">Built on Arch Linux packages{snapshotDate(main.base) && ` from ${snapshotDate(main.base)}`} and {named('systemd', main.base.systemd)}: {named('Linux', main.base.kernel)} with {named('KDE Plasma', main.base.plasma)} for {site.name}, and COSMIC on the same kernel and base for {names.cosmiclts}.</p>
       <div class="btn-row center-row">
         <a class="btn btn-primary" href="/download/"><Icon name="download" />Download</a>
         <a class="btn btn-secondary" href="/editions/">Compare the editions</a>
@@ -175,4 +192,5 @@ const sections = [
   .jump a { text-decoration: none; }
   .jump a:hover { filter: brightness(0.96); }
   .center-row { justify-content: center; }
+.more { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 32px 0 0; }
 </style>

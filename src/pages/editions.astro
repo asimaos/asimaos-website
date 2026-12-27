@@ -21,11 +21,11 @@ const editions = [
   {
     id: 'asimaos-lts', name: names.cosmiclts, desktop: 'COSMIC', icon: 'layers',
     status: lts.status, ready: lts.public,
-    pitch: 'Calm and simple, designed as one whole. Linux’s long-term kernel, and a base that moves every six months, to one Asima OS has already run.',
+    pitch: 'Calm and consistent, designed as one whole. COSMIC on the same kernel and base as Asima OS, built Rust-first as its own product tree.',
     facts: [
       ['Desktop', `${named('COSMIC', lts.base.cosmic)}, with COSMIC’s own apps`],
-      ['Linux kernel', lts.base.kernel ? `${lts.base.kernel}, a long-term kernel` : 'A long-term kernel'],
-      ['Changes', 'Fewer and slower: tested on Asima OS first'],
+      ['Linux kernel', lts.base.kernel ? `${lts.base.kernel} on the same base as Asima OS` : 'The same kernel and base as Asima OS'],
+      ['Code', 'Rust-first, with its own product tree and release key'],
       ['The look', 'COSMIC’s own design, set in COSMIC Settings'],
     ],
     for: ['You want a computer that changes little', 'Home, school or work computers that others rely on', 'You like a simple desktop that stays out of the way'],
@@ -41,15 +41,15 @@ const same = [
 
 const differs = [
   ['The desktop', 'KDE Plasma', 'COSMIC'],
-  ['Linux kernel', 'The newest stable kernel', 'The long-term kernel'],
-  ['How fast it changes', 'New features first', 'A base that moves every six months'],
+  ['Linux kernel', 'The newest stable kernel', 'The same kernel and base as Asima OS'],
+  ['Code and product tree', 'KDE Plasma stack; own tree, apps and services', 'Rust-first; own tree, apps, services and release key'],
   ['Looks in Asima Setup', 'Asima UI General, Pro and Gamer', 'None: COSMIC’s look is designed as a whole'],
   ['Unlocking with face or finger', 'Face and Fingerprint buttons on the lock screen', 'Press Enter at the lock screen’s password question'],
   ['Approving admin tasks', 'The Asima OS dialog, with Face and Fingerprint buttons', 'COSMIC’s dialog, with the password'],
   ['The desktop’s own store', 'KDE Discover', 'COSMIC Store'],
 ];
 ---
-<Base title="Editions" description={`${site.name} comes in two editions: ${site.name} with KDE Plasma and the newest kernel, and ${names.cosmiclts} with COSMIC and the long-term kernel. The same system underneath.`}>
+<Base title="Editions" description={`${site.name} comes in two editions: ${site.name} with KDE Plasma and the newest kernel, and ${names.cosmiclts} with COSMIC on the same kernel and base, built Rust-first as its own product tree. The same system underneath.`}>
   <section class="container page-head">
     <p class="eyebrow">Editions</p>
     <h1>Two editions, one system</h1>
@@ -80,7 +80,7 @@ const differs = [
           <div class="btn-row">
             {e.ready
               ? <a class="btn btn-primary" href="/download/"><Icon name="download" />Download</a>
-              : <a class="btn btn-secondary" href="/news/"><Icon name="rss" />Follow the news</a>}
+              : <a class="btn btn-secondary" href="/download/#upcoming"><Icon name="arrow" />See what&rsquo;s coming</a>}
           </div>
         </article>
       ))}

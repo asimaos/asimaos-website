@@ -39,6 +39,23 @@ const ways = [
       <p><a href={links.codeOfConduct}>The code of conduct</a> says the rest, and how to report behaviour that breaks it.</p>
     </div>
   </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Sources and contact</p>
+        <h2>Go to the source</h2>
+        <p class="lead">The code, release files, project documents and public discussion are all open to read.</p>
+      </div>
+      <div class="grid grid-3 source-grid">
+        <a class="card card-link source-card" href={links.code}><span class="icon-tile"><Icon name="github" /></span><h3>Asima OS source</h3><p class="muted">The operating system, its apps, builder and documentation on GitHub.</p></a>
+        <a class="card card-link source-card" href={links.hubCode}><span class="icon-tile"><Icon name="box" /></span><h3>Asima Hub source</h3><p class="muted">The optional companion app’s source code on GitHub.</p></a>
+        <a class="card card-link source-card" href={links.websiteCode}><span class="icon-tile"><Icon name="globe" /></span><h3>Website source</h3><p class="muted">The source of this website on GitHub.</p></a>
+        <a class="card card-link source-card" href={links.sourceforge}><span class="icon-tile"><Icon name="sourceforge" /></span><h3>SourceForge</h3><p class="muted">Release files, checksums and signatures on the SourceForge project.</p></a>
+        <a class="card card-link source-card" href={links.archive}><span class="icon-tile"><Icon name="archive" /></span><h3>Internet Archive</h3><p class="muted">Release mirror and file history in the Internet Archive item.</p></a>
+        <a class="card card-link source-card" href={links.governance}><span class="icon-tile"><Icon name="book" /></span><h3>Project documents</h3><p class="muted">Governance, contributing guide, decisions, roadmap and test records.</p></a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>

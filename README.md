@@ -20,9 +20,10 @@ third-party scripts.
 | Security headers | `src/lib/headers.mjs` writes `dist/_headers` (Content-Security-Policy and the rest) |
 | Preview picture and PNG icons | `public/og.png`, `public/*.png`, made by `scripts/make-images.mjs` |
 | A notice over every page | `notice` in `site.config.mjs` (`null` for none): shown once, until the visitor closes it; a new `id` shows it again |
+| Temporary seasonal greeting | `holiday` in `site.config.mjs`: a lighting banner above the header and a celebratory popup on every home-page load (refresh); set `enabled: false` or remove after the season, and it also hides after `ends` |
 
 In Markdown, write names as tokens: `%os%` (Asima OS), `%oslinux%` (Asima OS Linux), `%cosmiclts%`
-(Asima OS Cosmic LTS), `%osmanager%`, `%setup%`, `%appcenter%`, `%updater%`, `%gaming%`, `%rescue%`,
+(Asima OS Cosmic), `%osmanager%`, `%setup%`, `%appcenter%`, `%updater%`, `%gaming%`, `%rescue%`,
 `%hub%`, `%shield%` (and the apps before December 2026's re-cut, for old news: `%maintenance%`,
 `%manager%`, `%dev%`). They are filled in from `site.config.mjs` when the site is built; tokens are
 lower case only.
@@ -61,11 +62,14 @@ signature. Set `FEED_KEY` to the key's base path (without `.key` or `.pub`) when
 standard project checkout. Commit the feed and its signature. The feed key never goes into a
 repository; its public half is built into Asima Hub.
 
-The website's Download page prefers the Internet Archive copy for the ISO and links the Hub's four
-formats to the latest GitHub release. The feed keeps SourceForge as the primary address and the
-Internet Archive as its mirror; Asima Hub accepts either, so releases work while the SourceForge
-mirror is pending. When SourceForge's File Release System returns, upload the release files with the
-release uploader; the feed's SourceForge addresses and the website need no edits.
+The website's Download page has an **Important Updates** section for the current migration updates
+(`2027.01.02`): both update files and their public verification keys, with direct download links
+from SourceForge and the Internet Archive (`os/outdated/`), no third-party pages in the release
+links. It also has an **Upcoming** section for both editions and Asima Hub while the next regular
+release is being prepared. Regular release facts still come from `feed/releases.json`; the site
+ignores entries for the earlier per-edition/channel layout until the feed carries the flat
+`os/latest/<kde|cosmic>/` or `os/testing/<kde|cosmic>/` addresses. The footer and community page
+link the source repositories and both release sources with icons.
 
 ## Publishing on Cloudflare Pages
 
@@ -85,10 +89,12 @@ Tools; the sitemap is `/sitemap-index.xml`.
 
 No page is edited for a release. The pages take every release fact from `feed/releases.json`
 (through `src/lib/releases.mjs`): for each edition the newest stable release, and a beta while it is
-newer; an edition with neither shows as "In testing". The release's files have fixed names and
-fixed places: SourceForge has `main/stable/latest`, `main/beta/latest`, `lts/stable/latest` and
-`lts/beta/latest`, and the Internet Archive has one item for each edition and channel. Each upload
-replaces the files there; the Internet Archive keeps their earlier versions in its file history.
+newer; an edition with neither shows as "Upcoming". The release files live in the flat
+senior-folder layout on SourceForge and in the single Internet Archive item `asimaos`:
+`os/latest/kde/`, `os/latest/cosmic/`, `os/testing/kde/`, `os/testing/cosmic/`, plus flat
+`os/outdated/` with versioned names for older releases. Each upload replaces the fixed files in
+the latest/testing flavour folder; the Internet Archive keeps their earlier versions in its file
+history.
 
 1. The project's release tools upload the chosen edition and channel to SourceForge and the
    Internet Archive. Each writes the release into `feed/releases.json`, in place of the edition's

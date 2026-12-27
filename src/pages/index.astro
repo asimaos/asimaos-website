@@ -55,9 +55,9 @@ const apps = [
 ];
 
 const facts = [
-  ['Arch Linux packages', snapshotDate(main.base) ? `From a fixed snapshot (${snapshotDate(main.base)}), tested together` : 'From a fixed snapshot, tested together'],
-  [named('systemd', main.base.systemd), `${named('Linux', main.base.kernel)}, or the long-term ${named('Linux', lts.base.kernel)} on Cosmic LTS`],
-  [`${named('KDE Plasma', main.base.plasma)} or ${named('COSMIC', lts.base.cosmic)}`, 'Each edition’s desktop as its makers designed it'],
+  ['Arch Linux packages', snapshotDate(main.base) ? `From a fixed snapshot (${snapshotDate(main.base)}), tested together` : 'From a fixed Arch Linux snapshot, tested together'],
+  [named('systemd', main.base.systemd), `${named('Linux', main.base.kernel)}, with the same kernel and base on both editions`],
+  [`${named('KDE Plasma', main.base.plasma)} or COSMIC`, 'Each edition’s desktop as its makers designed it'],
   ['Read-only system', 'EROFS image verified by dm-verity'],
   ['Encrypted Btrfs', 'LUKS2, snapshots, room to grow'],
   ['Signed start-up', 'Secure Boot, signed boot images, TPM 2.0'],
@@ -89,7 +89,7 @@ const jsonld = [
       <div class="hero-text">
         {main.public
           ? <a class="pill pill-glass" href="/download/">{main.status} is out <Icon name="arrow" size={16} /></a>
-          : <span class="pill pill-glass pill-dot">In testing: the first public release is on its way</span>}
+          : <a class="pill pill-glass pill-dot" href="/download/#upcoming">Upcoming: the next public release is on its way <Icon name="arrow" size={16} /></a>}
         <h1>Install once.<br /><span class="soft">It keeps working.</span></h1>
         <p class="lead">
           {site.longName} is a free operating system for everyday use, gaming and development. Every update is a
@@ -156,15 +156,15 @@ const jsonld = [
       </div>
       <div class="grid grid-2">
         <a class="card card-link edition-card" href="/editions/#asimaos">
-          <span class={`pill pill-dot ${main.public ? 'pill-ok' : 'pill-info'}`}>{main.public ? main.current.name : 'In testing'}</span>
+          <span class={`pill pill-dot ${main.public ? 'pill-ok' : 'pill-info'}`}>{main.public ? main.current.name : 'Upcoming'}</span>
           <h3>{site.name}</h3>
           <p class="muted"><strong>KDE Plasma</strong> and the newest Linux kernel. Full-featured, and you can change nearly everything. New features and drivers arrive here first.</p>
           <span class="more-link">Compare the editions <Icon name="arrow" size={16} class="inline-icon" /></span>
         </a>
         <a class="card card-link edition-card" href="/editions/#asimaos-lts">
-          <span class={`pill pill-dot ${lts.public ? 'pill-ok' : 'pill-info'}`}>{lts.public ? lts.current.name : 'In testing'}</span>
+          <span class={`pill pill-dot ${lts.public ? 'pill-ok' : 'pill-info'}`}>{lts.public ? lts.current.name : 'Upcoming'}</span>
           <h3>{names.cosmiclts}</h3>
-          <p class="muted"><strong>COSMIC</strong> and Linux&rsquo;s long-term kernel. Calm and simple, with fewer, slower changes: its base moves every six months, to one {site.name} has already run.</p>
+          <p class="muted"><strong>COSMIC</strong> on the same kernel and base as {site.name}, built Rust-first as its own product tree. Calm and consistent, with the same apps, updates and protection.</p>
           <span class="more-link">Compare the editions <Icon name="arrow" size={16} class="inline-icon" /></span>
         </a>
       </div>
@@ -272,6 +272,38 @@ const jsonld = [
           <div class="fact"><dt>{term}</dt><dd>{detail}</dd></div>
         ))}
       </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Open source, built in the open</p>
+        <h2>A community project, from the code to the decisions</h2>
+        <p class="lead">{site.name} is free software under the GPL-3.0-or-later. The source code, architecture, design decisions, roadmap and test records are public, so anyone can inspect how it works, build it, test it on their hardware or help improve it.</p>
+      </div>
+      <div class="grid grid-4">
+        <a class="card card-link open-card" href={links.code}>
+          <span class="icon-tile"><Icon name="code" /></span>
+          <h3>Source code</h3>
+          <p class="muted">The operating system, Asima Hub and this website are developed in the open on GitHub.</p>
+        </a>
+        <a class="card card-link open-card" href={links.decisions}>
+          <span class="icon-tile"><Icon name="book" /></span>
+          <h3>Decisions &amp; roadmap</h3>
+          <p class="muted">Every design decision, goal and change is written down with its reasons, alongside the roadmap.</p>
+        </a>
+        <a class="card card-link open-card" href={links.status}>
+          <span class="icon-tile"><Icon name="shield" /></span>
+          <h3>Public test evidence</h3>
+          <p class="muted">What works today, what was tested in virtual machines and what remains open for real hardware.</p>
+        </a>
+        <a class="card card-link open-card" href="/community/">
+          <span class="icon-tile"><Icon name="message" /></span>
+          <h3>Get involved</h3>
+          <p class="muted">Ask questions, report problems, test on your hardware, improve a guide or contribute a change.</p>
+        </a>
+      </div>
     </div>
   </section>
 

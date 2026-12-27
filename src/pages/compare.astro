@@ -9,7 +9,7 @@ const systems = [site.name, 'Fedora Atomic desktops', 'SteamOS', 'Ubuntu Desktop
 const rows = [
   ['Made by', ['An independent open-source project', 'The Fedora Project (Silverblue, Kinoite and others)', 'Valve', 'Canonical', 'Microsoft']],
   ['Built from', ['Arch Linux packages, one fixed snapshot per release', 'Fedora', 'Arch Linux, through Valve’s own repositories', 'Debian, through Ubuntu’s own packages', 'Windows']],
-  ['Desktop', ['KDE Plasma, or COSMIC in Cosmic LTS', 'GNOME (Silverblue), KDE Plasma (Kinoite) and others', 'Steam’s game mode, and KDE Plasma as the desktop', 'GNOME, with Ubuntu’s own look', 'The Windows desktop']],
+  ['Desktop', [`KDE Plasma, or COSMIC in ${names.cosmiclts}`, 'GNOME (Silverblue), KDE Plasma (Kinoite) and others', 'Steam’s game mode, and KDE Plasma as the desktop', 'GNOME, with Ubuntu’s own look', 'The Windows desktop']],
   ['The system while it runs', ['A read-only image, checked as it is read', 'A read-only image', 'A read-only image', 'Changeable, package by package', 'Changeable by administrators']],
   ['How the system updates', ['One signed file with the whole system, from anywhere: online, a USB stick or the local network', 'A whole new image, downloaded by the system', 'A whole new image, downloaded from Valve', 'Package by package (APT), and Snaps', 'Windows Update']],
   ['Going back after an update', ['The previous version in the start menu, and on its own after five failed starts', 'The previous version in the boot menu', 'The other image, on its own when the new one fails', 'Not built in; tools such as Timeshift can add it', 'Uninstalling an update, or System Restore']],

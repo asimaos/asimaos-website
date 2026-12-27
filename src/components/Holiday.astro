@@ -1,0 +1,187 @@
+---
+// Temporary seasonal greeting: a lighting banner above the header and a one-time celebratory popup.
+import { holiday, site } from '../../site.config.mjs';
+
+const active = Boolean(holiday?.enabled) && (!holiday.ends || new Date() < new Date(holiday.ends));
+const showHomePopup = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+---
+{active && (
+  <>
+    <div class="holiday-banner" data-holiday-banner={holiday.id} data-holiday-ends={holiday.ends} role="region" aria-label="Holiday greeting">
+      <span class="holiday-banner-lights" aria-hidden="true"></span>
+      <div class="container holiday-banner-inner">
+        <p class="holiday-banner-text">
+          <span class="holiday-spark" aria-hidden="true">✦</span>
+          {holiday.banner}
+          <span class="holiday-spark" aria-hidden="true">✦</span>
+        </p>
+        <div class="holiday-banner-actions">
+          <button type="button" class="holiday-banner-close" aria-label="Dismiss holiday greeting" title="Dismiss" data-holiday-banner-close>×</button>
+        </div>
+      </div>
+    </div>
+
+    {showHomePopup && (
+      <dialog class="holiday-dialog" data-holiday-dialog={holiday.id} data-holiday-ends={holiday.ends} aria-labelledby="holiday-title">
+        <div class="holiday-lights" aria-hidden="true"></div>
+        <form method="dialog" class="holiday-body">
+          <span class="holiday-ornament" aria-hidden="true">✦</span>
+          <p class="holiday-kicker">Season’s greetings</p>
+          <h2 id="holiday-title">{holiday.title}</h2>
+          <p class="holiday-message">{holiday.text}</p>
+          <div class="holiday-actions">
+            <button class="btn btn-light" value="close" data-holiday-dialog-close>Continue to {site.name}</button>
+          </div>
+        </form>
+      </dialog>
+    )}
+  </>
+)}
+
+<script>
+  const now = Date.now();
+  const expired = (el: HTMLElement | null) => {
+    const ends = el?.dataset.holidayEnds;
+    return Boolean(ends) && now >= Date.parse(ends);
+  };
+  const getSeen = (key: string) => {
+    try { return localStorage.getItem(key) === '1'; } catch { return false; }
+  };
+  const setSeen = (key: string) => {
+    try { localStorage.setItem(key, '1'); } catch { /* private window: shown again next visit */ }
+  };
+
+  const banner = document.querySelector<HTMLElement>('[data-holiday-banner]');
+  if (banner) {
+    const key = `holiday-banner:${banner.dataset.holidayBanner}`;
+    if (expired(banner) || getSeen(key)) {
+      banner.remove();
+    } else {
+      banner.querySelector('[data-holiday-banner-close]')?.addEventListener('click', () => {
+        setSeen(key);
+        banner.remove();
+      });
+    }
+  }
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-holiday-dialog]');
+  if (dialog) {
+    if (expired(dialog)) {
+      dialog.remove();
+    } else if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    }
+  }
+</script>
+
+<style>
+  .holiday-banner {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background:
+      radial-gradient(24rem 5rem at 18% 50%, rgb(255 255 255 / 0.22), transparent 72%),
+      radial-gradient(26rem 6rem at 82% 50%, rgb(56 189 248 / 0.36), transparent 72%),
+      linear-gradient(105deg, var(--hero-to), var(--brand-pressed) 48%, var(--hero-from));
+    background-size: 180% 180%;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+    animation: holiday-aurora 12s ease-in-out infinite alternate;
+  }
+  .holiday-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.2) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: holiday-shimmer 8s ease-in-out infinite;
+  }
+  .holiday-banner-lights {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.65;
+    background-image:
+      radial-gradient(circle at 12% 30%, #fff 0 1.5px, transparent 2px),
+      radial-gradient(circle at 28% 70%, #fff 0 1px, transparent 1.6px),
+      radial-gradient(circle at 46% 24%, #fff 0 1.5px, transparent 2px),
+      radial-gradient(circle at 64% 68%, #fff 0 1px, transparent 1.6px),
+      radial-gradient(circle at 80% 32%, #fff 0 1.5px, transparent 2px),
+      radial-gradient(circle at 92% 72%, #fff 0 1px, transparent 1.6px);
+    animation: holiday-twinkle 4s ease-in-out infinite alternate;
+  }
+  .holiday-banner-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 18px;
+    min-height: 40px;
+    padding-block: 7px;
+    font-size: 0.9rem;
+  }
+  .holiday-banner-text { margin: 0; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; color: #fff; font-weight: 600; }
+  .holiday-spark { color: #fff; text-shadow: 0 0 12px #fff, 0 0 22px var(--brand-from); animation: holiday-pulse 2.8s ease-in-out infinite; }
+  .holiday-banner-actions { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+  .holiday-banner-close { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+  .holiday-banner-close:hover { background: rgb(255 255 255 / 0.18); }
+
+  .holiday-dialog {
+    width: min(34rem, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 0.28);
+    border-radius: var(--radius-xl);
+    color: #fff;
+    overflow: hidden;
+    background:
+      radial-gradient(26rem 15rem at 50% -15%, rgb(255 255 255 / 0.2), transparent 65%),
+      radial-gradient(20rem 16rem at 100% 110%, rgb(56 189 248 / 0.3), transparent 68%),
+      linear-gradient(150deg, var(--hero-to), var(--brand-pressed) 55%, var(--hero-from));
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 90px rgb(2 10 35 / 0.65), 0 0 70px rgb(56 189 248 / 0.22);
+  }
+  .holiday-dialog::backdrop { background: rgb(5 8 14 / 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .holiday-lights {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.75;
+    background-image:
+      radial-gradient(circle at 15% 20%, #fff 0 2px, transparent 2.6px),
+      radial-gradient(circle at 30% 72%, #fff 0 1.4px, transparent 2px),
+      radial-gradient(circle at 52% 12%, #fff 0 2px, transparent 2.6px),
+      radial-gradient(circle at 70% 68%, #fff 0 1.5px, transparent 2.2px),
+      radial-gradient(circle at 86% 24%, #fff 0 2px, transparent 2.6px),
+      radial-gradient(circle at 94% 80%, #fff 0 1.4px, transparent 2px);
+    animation: holiday-twinkle 3.6s ease-in-out infinite alternate;
+  }
+  .holiday-body { position: relative; display: grid; gap: 14px; justify-items: center; text-align: center; padding: clamp(28px, 2rem + 2vw, 44px); }
+  .holiday-ornament { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; font-size: 1.7rem; color: #fff; background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.36); text-shadow: 0 0 16px #fff, 0 0 28px var(--brand-from); box-shadow: 0 0 28px rgb(56 189 248 / 0.45), inset 0 0 18px rgb(255 255 255 / 0.18); animation: holiday-pulse 3s ease-in-out infinite; }
+  .holiday-kicker { margin: 0; color: rgb(255 255 255 / 0.8); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .holiday-dialog h2 { margin: 0; color: #fff; font-size: clamp(1.7rem, 1.3rem + 1.3vw, 2.25rem); }
+  .holiday-message { margin: 0; color: rgb(255 255 255 / 0.88); max-width: 27rem; }
+  .holiday-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+  .holiday-actions .btn-light { color: var(--brand-pressed); }
+  .holiday-actions .btn-outline-light { border-color: rgb(255 255 255 / 0.6); }
+
+  @keyframes holiday-aurora {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+  @keyframes holiday-shimmer {
+    0%, 65% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  @keyframes holiday-twinkle {
+    from { opacity: 0.4; }
+    to { opacity: 0.95; }
+  }
+  @keyframes holiday-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.92; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-banner, .holiday-banner::after, .holiday-banner-lights, .holiday-spark, .holiday-lights, .holiday-ornament { animation: none; }
+  }
+</style>

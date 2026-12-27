@@ -1,96 +1,97 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Screenshot from '../components/Screenshot.astro';
-import { site, names, links, requirements, hubDownloads, cosmicLts } from '../../site.config.mjs';
-import { main, lts } from '../lib/releases.mjs';
+import { site, names, requirements, importantUpdates, upcomingProducts } from '../../site.config.mjs';
 
-// Both editions, drawn from feed/releases.json (src/lib/releases.mjs): an edition with a release
-// gets its download buttons, one without says it is in testing. Nothing here changes per release.
-const editions = [
-  { id: 'asimaos', ed: main, title: `Download ${site.name}`, name: site.name, shot: true,
-    pitch: 'KDE Plasma and the newest Linux kernel.' },
-  { id: 'asimaos-lts', ed: lts, title: `Download ${names.cosmiclts}`, name: names.cosmiclts, shot: false,
-    pitch: cosmicLts.text },
-];
-const keys = editions.map(({ name, ed }) => [name, ed.current?.keyFingerprint]).filter(([, k]) => k);
 const steps = [
-  ['Check the download', 'Make sure the file is genuine and complete.', '/guides/check-a-download/'],
+  ['Check the download', 'Make sure the file is genuine and complete with the release key and SHA-256 checksums.', '/guides/check-a-download/'],
   ['Write the USB stick', 'With ' + names.hub + ', Fedora Media Writer, balenaEtcher, Rufus or dd.', '/guides/usb-stick/'],
   ['Install', 'Start from the stick, try the live system, then install.', '/guides/install/'],
   ['Set it up', 'Your account, then apps, a look and more in ' + names.setup + '.', '/guides/first-start/'],
 ];
+const keys = importantUpdates.editions.map(({ name, keyFingerprint }) => [name, keyFingerprint]);
 ---
-<Base title="Download" description={`Download ${site.longName}: the editions, what you need, how to check the download and how to install it.`}>
+<Base title="Download" description={`Download ${site.longName}: important updates for existing builds, upcoming releases, what you need, how to check the download and how to install it.`}>
   <section class="hero-band">
     <div class="container page-head dl-head">
       <p class="eyebrow">Download</p>
       <h1>Get {site.name}</h1>
-      <p class="lead">Free to download and use, now and always. One ISO installs it, or lets you try it first; after that, updates are one file each. Not sure which edition? <a href="/editions/">Compare them</a>.</p>
+      <p class="lead">The next regular releases of both editions and {names.hub} are upcoming. If you already run any earlier build, install the Important Update for your flavour first, then later updates will work normally. Not sure which edition? <a href="/editions/">Compare them</a>.</p>
+      <div class="btn-row">
+        <a class="btn btn-light" href="#important-updates"><Icon name="download" />Important updates</a>
+        <a class="btn btn-outline-light" href="#upcoming">See what&rsquo;s coming <Icon name="arrow" /></a>
+      </div>
     </div>
   </section>
 
-  <section class="container dl-cards">
-    <div class="card dl-hub" id="hub">
-      <div class="dl-hub-head">
-        <img src="/apps/hub.svg" alt="" width="44" height="44" />
-        <div>
-          <h2>Get {names.hub}</h2>
-          <p class="muted">The easy way, on any computer: it checks what {site.name} will do there, downloads either edition, writes the USB stick and checks it, and downloads updates. Optional, and the same everywhere.</p>
-        </div>
+  <section class="container dl-cards" id="important-updates">
+    <div class="card update-panel">
+      <div class="section-head">
+        <p class="eyebrow">Important Updates</p>
+        <h2>Users on any previous build must update to {importantUpdates.version}</h2>
+        <p class="lead">{importantUpdates.notice}</p>
       </div>
-      <ul class="hub-formats">
-        {hubDownloads.map(({ format, for: target, sources }) => (
-          <li>
-            <span><strong>{format}</strong> <span class="muted small">{target}</span></span>
-            {sources.length ? (
-              <span class="hub-links">
-                {sources.map(([label, href]) => <a class="btn btn-secondary btn-compact" href={href}>{label}</a>)}
-              </span>
-            ) : <span class="pill pill-info">Later</span>}
-          </li>
+      <div class="grid grid-2 update-grid">
+        {importantUpdates.editions.map((ed) => (
+          <article class="card update-card" id={`update-${ed.id}`} data-source-block>
+            <div class="update-head">
+              <span class="icon-tile"><Icon name={ed.icon} /></span>
+              <div>
+                <h3>{ed.name}</h3>
+                <p class="muted small">{ed.desktop} &middot; {importantUpdates.version} migration update</p>
+              </div>
+            </div>
+            <div class="source-picker">
+              <label for={`source-${ed.id}`}>Download source</label>
+              <select id={`source-${ed.id}`} data-source-select>
+                {ed.mirrors.map((mirror, index) => (
+                  <option value={mirror.base}>Source {index + 1}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <h4>Update file</h4>
+              <code class="file-name">{ed.updateFile}</code>
+              <div class="btn-row update-sources">
+                <a class="btn btn-primary" href={`${ed.mirrors[0].base}/${ed.updateFile}`} data-release-file={ed.updateFile}><Icon name="download" size={20} />Download update</a>
+              </div>
+            </div>
+            <div class="key-block">
+              <h4>Verification keys</h4>
+              <p class="muted small">Download the public release key and compare its SHA-256 fingerprint before installing. Both files are the same authentic key in text and PEM form.</p>
+              <div class="btn-row key-buttons">
+                <a class="btn btn-secondary btn-compact" href={`${ed.mirrors[0].base}/${ed.keyBase}.txt`} data-release-file={`${ed.keyBase}.txt`}><Icon name="key" size={18} />Key (.txt)</a>
+                <a class="btn btn-secondary btn-compact" href={`${ed.mirrors[0].base}/${ed.keyBase}.pem`} data-release-file={`${ed.keyBase}.pem`}><Icon name="key" size={18} />Key (.pem)</a>
+              </div>
+              <code class="fingerprint">{ed.keyFingerprint}</code>
+            </div>
+          </article>
         ))}
-      </ul>
+      </div>
+      <p class="muted small update-note">{importantUpdates.note} The notice is also available as <a href={`${importantUpdates.editions[0].mirrors[0].base}/README.md`}>os/outdated/README.md</a>.</p>
     </div>
+  </section>
 
-    {editions.map(({ id, ed, title, name, shot, pitch }) => ed.current ? (
-      <div class:list={['card', 'dl-banner', { 'dl-lts': !shot }]} id={id}>
-        <div class="dl-banner-text">
-          <span class:list={['pill', 'pill-dot', ed.stable ? 'pill-ok' : 'pill-info']}>{ed.current.title}</span>
-          <h2>{title}</h2>
-          <p class="muted">
-            {pitch} Released {ed.current.date}. The ISO installs it on a computer, or tries it without installing.
-            {!ed.stable && ' This is a test version: try it, and tell us what you find.'}
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href={ed.current.iso}><Icon name="download" />Download the ISO{ed.current.isoSize && ` (${ed.current.isoSize})`}</a>
-            {ed.current.isoMirror && <a class="btn btn-secondary" href={ed.current.isoMirror}>From the Internet Archive</a>}
-          </div>
-          <p class="muted small">{ed.current.fromArchive ? 'From the Internet Archive.' : `From SourceForge${ed.current.isoMirror && ', with a copy on the Internet Archive'}.`} Next to the ISO: <a href={ed.current.folder}>the checksums, the signature and the update file</a>{ed.current.updateSize && ` (${ed.current.updateSize})`}, for PCs that already run {name}.</p>
-          {ed.beta && (
-            <p class="muted small dl-beta"><strong>Want to help test?</strong> {ed.beta.title} is out: <a href={ed.beta.iso}>its ISO</a>{ed.beta.isoSize && ` (${ed.beta.isoSize})`}, or <a href={ed.beta.folder}>all its files</a>. <a href="/guides/test-updates/">About test versions</a>.</p>
-          )}
-        </div>
-        {shot && <Screenshot name="installer-welcome" alt={`${site.name}'s installer: the welcome page`} class="dl-shot" eager
-          sizes="(min-width: 960px) 560px, 100vw" />}
+  <section class="section" id="upcoming">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Upcoming</p>
+        <h2>What&rsquo;s coming next</h2>
+        <p class="lead">Every mainstream {site.name} product is being prepared for the next regular release: both editions and {names.hub}. Regular ISO and update downloads will appear here as soon as they are released.</p>
       </div>
-    ) : (
-      <div class:list={['card', 'dl-banner', { 'dl-lts': !shot }]} id={id}>
-        <div class="dl-banner-text">
-          <span class="pill pill-info pill-dot">In testing</span>
-          <h2>{name}</h2>
-          <p class="muted">
-            {pitch} It is being tested on real PCs before anyone is asked to trust it with their files. The download
-            will appear here as soon as it&rsquo;s ready, with its checksums and signature.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-secondary" href="/editions/">Compare the editions</a>
-            <a class="btn btn-secondary" href="/news/"><Icon name="rss" />Follow the news</a>
-            {shot && <a class="btn btn-secondary" href={links.status}>What works today <Icon name="external" /></a>}
-          </div>
-        </div>
+      <div class="grid grid-3">
+        {upcomingProducts.map((product) => (
+          <a class="card card-link upcoming-card" id={product.id === 'hub' ? 'hub' : `upcoming-${product.id}`} href={product.href}>
+            <span class="pill pill-info pill-dot">Upcoming</span>
+            <span class="icon-tile"><Icon name={product.icon} /></span>
+            <h3>{product.name}</h3>
+            <p class="upcoming-label">{product.label}</p>
+            <p class="muted">{product.text}</p>
+            <span class="more-link">Read more <Icon name="arrow" size={16} class="inline-icon" /></span>
+          </a>
+        ))}
       </div>
-    ))}
+    </div>
   </section>
 
   <section class="section">
@@ -131,14 +132,8 @@ const steps = [
       </div>
       <div class="card">
         <h3>The release keys&rsquo; fingerprints (SHA-256)</h3>
-        {keys.length ? (
-          <>
-          {keys.map(([edition, key]) => <><p class="key-name">{edition}</p><code class="fingerprint">{key}</code></>)}
-          <p class="muted small">Compare it with the <code>release-key.txt</code> file next to the download. It is also published in the source code&rsquo;s repository, so you never have to trust a single place.</p>
-          </>
-        ) : (
-          <p class="muted small">It is published here, in the release notes and in the source code&rsquo;s repository with the first release, so you never have to trust a single place.</p>
-        )}
+        {keys.map(([edition, key]) => <><p class="key-name">{edition}</p><code class="fingerprint">{key}</code></>)}
+        <p class="muted small">Compare it with the <code>release-key.txt</code> file next to the download. It is also published in the source code&rsquo;s repository, so you never have to trust a single place.</p>
       </div>
     </div>
   </section>
@@ -152,26 +147,42 @@ const steps = [
     margin-top: calc(-1 * clamp(64px, 4rem + 3vw, 120px));
     position: relative;
   }
-  .dl-hub { box-shadow: var(--shadow-l); display: grid; gap: 16px; }
-  .dl-hub-head { display: flex; gap: 16px; align-items: flex-start; }
-  .dl-hub-head img { width: 44px; height: 44px; flex: none; }
-  .dl-hub h2 { margin: 0 0 4px; font-size: 1.25rem; }
-  .dl-hub p { margin: 0; }
-  .hub-formats { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 24px; }
-  @media (min-width: 720px) { .hub-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .hub-formats li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-m); }
-  .hub-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .update-panel { display: grid; gap: 24px; padding: clamp(24px, 1.5rem + 1vw, 40px); box-shadow: var(--shadow-l); }
+  .update-panel .section-head { margin-bottom: 0; }
+  .update-grid { align-items: stretch; }
+  .update-card { display: grid; gap: 16px; align-content: start; box-shadow: var(--shadow-s); }
+  .update-head { display: flex; gap: 14px; align-items: center; }
+  .update-head .icon-tile { flex: none; margin: 0; }
+  .update-head h3 { margin: 0 0 2px; }
+  .update-head p { margin: 0; }
+  .update-card h4 { margin: 0 0 8px; font-size: 1rem; }
+  .source-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .source-picker label { font-weight: 650; font-size: 0.9375rem; }
+  .source-picker select {
+    min-height: 40px; padding: 6px 34px 6px 12px; border: 1px solid var(--border-strong);
+    border-radius: var(--radius-m); background: var(--surface); color: var(--text);
+    font: inherit; font-weight: 600;
+  }
+  .file-name { display: block; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--code-bg); overflow-wrap: anywhere; }
+  .update-sources { margin-top: 12px; }
+  .source-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+  .source-link svg { flex: none; }
+  .source-link:hover { text-decoration: underline; }
+  .key-block { padding-top: 16px; border-top: 1px solid var(--border); }
+  .key-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 9px 0; }
+  .key-row code { overflow-wrap: anywhere; }
+  .key-links { display: inline-flex; flex-wrap: wrap; gap: 12px; }
+  .key-block .fingerprint { margin-top: 12px; font-size: 0.85rem; }
+  .update-note { margin: 0; }
+  .upcoming-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .upcoming-card .pill { align-self: flex-start; }
+  .upcoming-card .icon-tile { margin: 4px 0 0; }
+  .upcoming-card h3 { margin: 0; font-size: 1.5rem; }
+  .upcoming-label { margin: -6px 0 0; color: var(--accent-text); font-weight: 600; font-size: 0.9375rem; }
+  .upcoming-card p { margin: 0; }
+  .more-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--accent-text); font-weight: 600; }
   .btn-compact { padding: 6px 12px; font-size: 0.875rem; }
-  .dl-banner { display: grid; gap: 24px; align-items: center; padding: clamp(24px, 1.5rem + 1vw, 40px); box-shadow: var(--shadow-l); }
-  @media (min-width: 960px) { .dl-banner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
-  .dl-banner-text { display: grid; gap: 16px; justify-items: start; }
-  .dl-banner h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
-  .dl-banner p { margin: 0; }
-  .dl-shot { margin: 0; }
-  .dl-lts { box-shadow: var(--shadow-m); }
-  .dl-beta { padding-top: 12px; border-top: 1px solid var(--border); }
-  .key-name { margin: 12px 0 4px; font-weight: 700; }
+  .key-name { margin: 16px 0 4px; font-weight: 700; }
   .small { font-size: 0.9375rem; }
   .reqs { margin: 0; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-l); overflow: hidden; }
   .reqs div { display: grid; gap: 4px 24px; padding: 18px 22px; background: var(--surface); }
@@ -179,6 +190,22 @@ const steps = [
   .reqs dt { font-weight: 700; }
   .reqs dd { margin: 0; color: var(--text-muted); }
   .step-cards { margin: 0; padding: 0; list-style: none; }
-  .step-no { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 14px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; }
+  .step-no { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 14px; border-radius: 50%; background: var(--brand); color: var(--text-on-accent, #fff); font-weight: 700; }
   :global(.inline-icon) { display: inline-block; vertical-align: -3px; }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-source-block]').forEach((block) => {
+    const select = block.querySelector<HTMLSelectElement>('[data-source-select]');
+    if (!select) return;
+    const apply = () => {
+      const base = select.value.replace(/\/$/, '');
+      block.querySelectorAll<HTMLAnchorElement>('[data-release-file]').forEach((link) => {
+        const file = link.dataset.releaseFile;
+        if (file) link.href = `${base}/${file}`;
+      });
+    };
+    select.addEventListener('change', apply);
+    apply();
+  });
+</script>

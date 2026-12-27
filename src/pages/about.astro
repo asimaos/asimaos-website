@@ -5,7 +5,7 @@ import JsonLd from '../components/JsonLd.astro';
 import { site, names, links } from '../../site.config.mjs';
 import { main, lts, named, snapshotDate } from '../lib/releases.mjs';
 
-const ready = (edition) => edition.stable ? 'released' : edition.public ? 'in beta' : 'in testing';
+const ready = (edition) => edition.stable ? 'released' : edition.public ? 'in beta' : 'upcoming';
 
 const principles = [
   ['layers', 'Standard parts, put together carefully', `Arch Linux packages from a fixed snapshot, Arch’s standard kernels, and each edition’s desktop as its makers designed it: KDE Plasma or COSMIC. ${site.name} adds the glue and the safety net, not another flavour to learn.`],
@@ -16,8 +16,8 @@ const principles = [
 
 const faq = [
   ['Is it free?', `Yes. ${site.name} is free to download and use, and its code is open under the GPL-3.0-or-later.`],
-  ['Is it ready to use?', `${site.name} (KDE Plasma) is ${ready(main)}, and ${names.cosmiclts} is ${ready(lts)}. <a href="/download/">The Download page</a> has the current versions, and <a href="/news/">the news</a> says what each brings.`],
-  ['Which edition should I choose?', `${site.name} has KDE Plasma and the newest kernel; ${names.cosmiclts} has COSMIC and the long-term kernel, with fewer changes. Underneath they are the same. <a href="/editions/">Compare them</a>.`],
+  ['Is it ready to use?', `${site.name} (KDE Plasma) is ${ready(main)}, and ${names.cosmiclts} is ${ready(lts)}. <a href="/download/">The Download page</a> has the important updates for existing builds and what is coming next; <a href="/news/">the news</a> says what each change brings.`],
+  ['Which edition should I choose?', `${site.name} has KDE Plasma and the newest kernel; ${names.cosmiclts} has COSMIC on the same kernel and base, built Rust-first as its own product tree. Underneath they have the same system, apps and protection. <a href="/editions/">Compare them</a>.`],
   ['Is it Arch Linux?', `It is built from Arch Linux packages, pinned to one snapshot and tested together, but it works differently: the system is one read-only image updated as a whole, and there is no package manager to install into it. Apps are added next to it, with ${names.appcenter}.`],
   ['Can I install it next to Windows?', `On another disk, yes. ${site.name} uses the whole disk you choose and never shares a disk with Windows, so neither can break the other. The computer’s start menu picks between them, and its firmware settings choose which starts by itself.`],
   ['Do I need Secure Boot or a TPM chip?', 'No. Both make it safer, and are used when the computer has them. Without a TPM chip, you type the disk’s passphrase at every start.'],
@@ -75,12 +75,33 @@ const faqJson = {
         <li><a href={links.status}><strong>What works today</strong><span>Each capability and test, with its result</span></a></li>
         <li><a href={links.roadmap}><strong>Roadmap</strong><span>What comes next</span></a></li>
         <li><a href={links.code}><strong>Source code</strong><span>GPL-3.0-or-later, on GitHub</span></a></li>
+        <li><a href={links.contributing}><strong>Contributing</strong><span>How to build, test and send a change</span></a></li>
+        <li><a href={links.governance}><strong>Governance</strong><span>How the project is run and how changes get in</span></a></li>
+        <li><a href={links.codeOfConduct}><strong>Code of conduct</strong><span>How people treat one another here</span></a></li>
+        <li><a href={links.sourceforge}><strong>SourceForge</strong><span>Release files, checksums and signatures</span></a></li>
+        <li><a href={links.archive}><strong>Internet Archive</strong><span>Release mirror and item history</span></a></li>
         <li><a href="/credits/"><strong>Credits</strong><span>The projects it is built from, and the help it had</span></a></li>
       </ul>
     </div>
   </section>
 
-  <section id="questions" class="section section-alt">
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Project at a glance</p>
+        <h2>An independent, community-built Linux project</h2>
+        <p class="lead">{site.name} is built in the open by contributors and maintained as a community project. It is not tied to one vendor, has no accounts or telemetry, and relies on free services so it stays independent.</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card"><span class="icon-tile"><Icon name="layers" /></span><h3>Built from Arch Linux packages</h3><p class="muted">A fixed Arch Linux snapshot, tested together, with KDE Plasma or COSMIC on the same kernel and base.</p></div>
+        <div class="card"><span class="icon-tile"><Icon name="code" /></span><h3>GPL-3.0-or-later</h3><p class="muted">Free software for everyone: use it, inspect it, build it, share it, and improve it.</p></div>
+        <div class="card"><span class="icon-tile"><Icon name="globe" /></span><h3>Public development</h3><p class="muted">Code, decisions, roadmap, status and test records are public on GitHub and this website.</p></div>
+        <div class="card"><span class="icon-tile"><Icon name="shield" /></span><h3>No accounts, no telemetry</h3><p class="muted">The system does not phone home; apps go online only for the jobs you choose, such as updates or catalogues.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="section">
     <div class="container faq-wrap">
       <div class="section-head"><h2>Questions</h2></div>
       <div class="faq">

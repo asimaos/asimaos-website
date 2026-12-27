@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { site, names, links } from '../../site.config.mjs';
-import { main, lts } from '../lib/releases.mjs';
+import { site, names, links, importantUpdates } from '../../site.config.mjs';
 
-// Each edition signs with a release key of its own; the fingerprints come with its releases.
-const keys = [[site.name, main.current?.keyFingerprint], [names.cosmiclts, lts.current?.keyFingerprint]].filter(([, k]) => k);
+// Each edition signs with its own release key. The fingerprints also travel with the important updates.
+const keys = importantUpdates.editions.map(({ name, keyFingerprint }) => [name, keyFingerprint]);
 
 const layers = [
   ['key', 'Signed releases', 'Each release’s checksums are signed with the release key. Updates are signed too, and an installed system accepts only updates signed by the build it came from.'],

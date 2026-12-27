@@ -16,7 +16,7 @@ Next to every release's ISO and update file are:
 | --- | --- |
 | `SHA256SUMS` | The checksum of each file of the release |
 | `SHA256SUMS.sig` | A signature over `SHA256SUMS`, made with the release key |
-| `asimaos-release-key.txt` and `.pem` | The release key, with its fingerprint (Cosmic LTS: `asimaos-lts-release-key.…`, its own key) |
+| `asimaos-release-key.txt` and `.pem` | The release key, with its fingerprint (Asima OS Cosmic: `asimaos-lts-release-key.…`, its own key) |
 
 ## 1. Check that the key is the project's
 
