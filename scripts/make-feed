@@ -51,7 +51,7 @@ else:
         ROOT.parent / "asimaos" / "build" / "keys" / "feed",
     ]
 SHA_RX = re.compile(r"^[0-9a-f]{64}$")
-# New YYYY.MM.N (2027.01.02) and the earlier YYYY.MM.DD.N (including transition 2027.01.01.1).
+# New YYYY.MM.N (2027.01.02) and the earlier YYYY.MM.DD.N (including the migration 2027.01.02.1 in a manifest).
 VERSION_RX = re.compile(r"^\d{4}\.\d{2}\.(?:\d{2}\.\d+|\d+)$")
 # DER prefixes of an Ed25519 private key (PKCS#8) and public key (SubjectPublicKeyInfo).
 PKCS8 = bytes.fromhex("302e020100300506032b657004220420")

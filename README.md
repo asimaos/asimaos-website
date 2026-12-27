@@ -94,7 +94,7 @@ replaces the files there; the Internet Archive keeps their earlier versions in i
    Internet Archive. Each writes the release into `feed/releases.json`, in place of the edition's
    previous one in that channel: the version, sizes and checksums, the base's versions (from the
    build's package list) and the release key's fingerprint. The addresses do not change.
-2. Its release `name` is its version (2027.01.01.1; the same number on the OS and every app, D81); write its `notes` (a short line each).
+2. Its release `name` is its public version (`YYYY.MM.N`, e.g. `2027.01.02`, the same number on every app, D81); write its `notes` (a short line each).
    The signed feed carries both.
 3. A news post, if the release deserves one; `scripts/make-feed`; commit; publish the website.
 
