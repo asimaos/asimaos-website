@@ -7,7 +7,7 @@
     "name": "Stable 1.12",
     "notes": [
       "Asima OS Manager: health, versions, security, sign-in, snapshots, power, display, hardware, disk use, ports and reset in one app",
-      "Setup Asima: apps by kind, developer tools, containers, virtual machines, Windows and Android apps, and three desktop looks",
+      "Asima Setup: apps by kind, developer tools, containers, virtual machines, Windows and Android apps, and three desktop looks",
       "The disk guard: the running system never changes its own disk, its start-up or its sign-in",
       "Face and fingerprint never right after a restart, and shown only when set up",
       "Asima Rescue restores settings and accounts; reset and erase ask for proof first",
@@ -47,7 +47,7 @@
     "name": "Stable 1.12.1",
     "notes": [
       "Stable 1.12.1: COSMIC and Linux's long-term kernel on Arch, built by the same shared builder",
-      "Asima OS Manager, Setup Asima, App Center, Gaming, Updater and Rescue in their 1.12 forms",
+      "Asima OS Manager, Asima Setup, App Center, Gaming, Updater and Rescue in their 1.12 forms",
       "The disk guard, the lock-screen biometric rules and the Rescue fixes",
       "Security: this update locks root again on computers installed with earlier builds"
     ],

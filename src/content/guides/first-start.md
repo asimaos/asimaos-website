@@ -8,7 +8,7 @@ source: "asimaos-main/docs/guides/first-start.md"
 
 ## The set-up
 
-The first start after installing (or after a factory reset) opens the set-up. It asks for:
+The first start after installing (or after a factory reset) opens **Initial Setup**. It asks for:
 
 1. **Your language**, for the whole system.
 2. **The keyboard layout.**

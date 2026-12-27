@@ -29,7 +29,7 @@ export const names = {
   oslinux: osLinux,
   cosmiclts: `${os} Cosmic LTS`,
   osmanager: `${os} Manager`,
-  setup: 'Setup Asima',
+  setup: 'Asima Setup',
   appcenter: 'Asima App Center',
   updater: 'Asima Updater',
   gaming: 'Asima Gaming',

@@ -30,7 +30,7 @@ NAMES = [
     ("Asima OS Manager", "%osmanager%"),
     ("Asima OS Linux", "%oslinux%"),
     ("Asima App Center", "%appcenter%"),
-    ("Setup Asima", "%setup%"),
+    ("Asima Setup", "%setup%"),
     ("Asima OS", "%os%"),
     ("Asima Maintenance", "%maintenance%"),
     ("Asima Updater", "%updater%"),

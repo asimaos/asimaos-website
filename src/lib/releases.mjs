@@ -50,11 +50,12 @@ function shape(entry) {
   const archive = internetArchive([iso.url, ...(iso.mirrors ?? [])].find((url) => ARCHIVE_DIRECT.test(url ?? '')));
   const primary = archive ?? sf;
   const label = entry.channel === 'beta' ? 'Beta' : 'Stable';
+  const name = entry.name && entry.name !== entry.version ? entry.name : '';
   return {
     version: entry.version,
     channel: entry.channel,
-    name: entry.name || label,
-    title: `${entry.name || label} · ${entry.version}`,
+    name: name || label,
+    title: name ? `${name} · ${entry.version}` : entry.version,
     date: entry.date ? longDate(entry.date) : '',
     iso: primary.download,
     isoMirror: archive ? '' : (iso.mirrors?.[0] ?? ''),
