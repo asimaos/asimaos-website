@@ -15,12 +15,14 @@ Apps update separately, in %appcenter% ([apps](/guides/apps/)).
 ## Getting a new version
 
 1. **Get the update file.** %hub% tells you when a new version is out and downloads it (get
-   it once from %osmanager% → Home → Get %hub%). You can also download the file from the
+   it once from %setup% → Start → Get %hub%). You can also download the file from the
    website, bring it on a USB stick, or get it from another %os% computer on your network
    ([without internet](/guides/offline-updates/)).
 2. **Open it.** Double-click the file, or open %updater% and choose it. **%updater%**
-   checks that the file is a signed update for your edition, that it is newer, and that there is
-   room, then installs it in the background while you keep working.
+   checks the file's structure and every part (and its key, when it has one), shows what it is,
+   and asks you to confirm before installing; a downgrade or a switch to the other flavour is
+   allowed. It checks that there is room, then installs it in the background while you keep
+   working.
 3. **Restart.** The new version starts; the one before it is now the backup.
 
 Before writing anything, %updater% takes a **snapshot** of your files and settings (the last

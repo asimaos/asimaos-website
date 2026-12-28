@@ -32,7 +32,7 @@ confirm, the computer restarts:
   virtual machines;
 - your desktop's and its apps' settings are moved aside to
   `~/.local/share/asimaos/old-settings/` (nothing is deleted), so the desktop starts as new;
-  on %cosmiclts%, COSMIC's settings, keeping your keyboard layout.
+  on %os% Cosmic, COSMIC's settings, keeping your keyboard layout.
 
 Your files and your Flatpak apps with their data are never touched. A copy of the system's old
 settings is kept too: the newest three resets' are kept.

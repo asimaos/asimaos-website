@@ -47,7 +47,7 @@ Each look is a theme from the KDE Store with Asima UI's own panel and window set
 | Asima UI Pro | Nordic | A slim bar with window titles, four desktops and the date |
 | Asima UI Gamer | Sweet | A centred dock |
 
-**Undo** puts back the look you had before the first one, panels included. %cosmiclts% has
+**Undo** puts back the look you had before the first one, panels included. %os% Cosmic has
 no Design area: COSMIC's look is designed as a whole, and COSMIC Settings changes it.
 
 ## A few things to do first
@@ -58,5 +58,5 @@ no Design area: COSMIC's look is designed as a whole, and COSMIC Settings change
   passphrase at every start ([how](/guides/encryption/)).
 - **Set up your face or a finger** (%osmanager% → Sign-in & Biometrics), if the computer has
   a fingerprint reader or an infrared camera.
-- **Get %hub%** (%osmanager% → Home → Get %hub%) if you want to hear about new
+- **Get %hub%** (%setup% → Start → Get %hub%) if you want to hear about new
   versions of %os% as they come out ([updates](/guides/updates/)).

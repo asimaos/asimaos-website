@@ -7,7 +7,7 @@ source: "asimaos-main/docs/guides/requirements.md"
 ---
 
 Most 64-bit PCs from the last ten years run %os%: laptops, desktops and handhelds. Both
-editions need the same.
+flavours need the same.
 
 | | Needed | Better |
 | --- | --- | --- |

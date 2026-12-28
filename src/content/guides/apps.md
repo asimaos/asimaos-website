@@ -51,15 +51,15 @@ Kids), and its Maintenance area apps that keep the computer in shape. See
 
 ## The desktop's own store
 
-KDE Discover (%os%) and COSMIC Store (%cosmiclts%) are there too. They install Flatpak
+KDE Discover (%os%) and COSMIC Store (%os% Cosmic) are there too. They install Flatpak
 apps from Flathub, as %appcenter% does, so use whichever you like; Discover also brings the
 computer's firmware updates.
 
 ## Already there
 
-Each edition comes with its desktop's everyday apps: on %os%, KDE's file manager (Dolphin),
+Each flavour comes with its desktop's everyday apps: on %os%, KDE's file manager (Dolphin),
 terminal (Konsole), text editor (Kate), document viewer (Okular), image viewer (Gwenview) and
-screenshot tool (Spectacle); on %cosmiclts%, COSMIC's file manager, terminal, text editor,
+screenshot tool (Spectacle); on %os% Cosmic, COSMIC's file manager, terminal, text editor,
 media player and image viewer.
 
 **%os% doesn't come with a web browser**, so you choose your own: search for it in Asima App

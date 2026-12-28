@@ -47,9 +47,11 @@ gamescope as on SteamOS. It needs Steam.
 ## Controllers
 
 Xbox, PlayStation, Nintendo Switch and most other controllers work by cable, Bluetooth or their
-receivers, XInput and DirectInput alike. The **Xbox Wireless Adapter** needs a firmware file from
-Microsoft: %gaming% → Controllers offers to download it. A controller no driver takes is listed
-with its ID, so you can ask for help with it.
+receivers, XInput and DirectInput alike. **Racing wheels** from Logitech, Thrustmaster and Fanatec
+have force-feedback drivers in the system; Sony's **DualSense** settings (LEDs, rumble, adaptive
+triggers) can be changed with `dualsensectl`. The **Xbox Wireless Adapter** needs a firmware file
+from Microsoft: %gaming% → Controllers offers to download it. A controller no driver takes is
+listed with its ID, so you can ask for help with it.
 
 **The controller as a mouse** works on the desktop: the right stick moves the pointer, the triggers
 click, the left stick scrolls, A is Enter and B is Esc. It pauses by itself while Steam or a game

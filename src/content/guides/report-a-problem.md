@@ -17,14 +17,14 @@ source: "asimaos-main/docs/guides/report-a-problem.md"
 ## Asking for help
 
 Ask in **GitHub Discussions** (the website's Community page links to it): other people may have
-had the same problem. Say which edition and version you have (%osmanager% → Status), what you
+had the same problem. Say which flavour and version you have (%osmanager% → Status), what you
 did and what happened.
 
 ## Reporting a problem
 
 When something doesn't work as it should, open an **issue** on GitHub. A good report has:
 
-1. The edition and version (%osmanager% → Status, or `asimaos version`).
+1. The flavour and version (%osmanager% → Status, or `asimaos version`).
 2. What you did, step by step.
 3. What you expected, and what happened instead.
 4. **The problem report**, below.

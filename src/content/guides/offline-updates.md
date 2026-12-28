@@ -15,7 +15,7 @@ file has been.
 On any computer with internet, %os% or not:
 
 1. Open **%hub%** → **Updates** and choose the flavour of the computer you want to update
-   (%os% or Asima OS Cosmic).
+   (%os% or Cosmic).
 2. **Download**, then **Show the file**. (Or download the `.aosupd` file from the website.)
 3. Copy the file to a USB stick (any file system; it needs about 3 GB free).
 
@@ -43,5 +43,5 @@ Sharing works on networks in Asima Shield's Home or Developer zone, not on Publi
 ## Which file?
 
 An update installs only on its own flavour: %os% (KDE)'s files are named `asimaos-…aosupd`,
-Asima OS Cosmic's `asimaos-lts-…aosupd`. Any version normally updates straight to the newest, so
+%os% Cosmic's `asimaos-lts-…aosupd`. Any version normally updates straight to the newest, so
 take the newest; users on builds before `2027.01.02` must update to `2027.01.02` first.

@@ -1,25 +1,26 @@
 ---
-title: "Choose an edition"
-description: "Deciding between %os% and %cosmiclts%."
+title: "Choose a flavour"
+description: "Deciding between %os% and %os% Cosmic."
 order: 2
 section: "Getting started"
 source: "asimaos-main/docs/guides/editions.md"
 ---
 
-%os% comes in two editions. They share everything that keeps a computer safe and working, and
-differ in the desktop and in how fast they change.
+%os% comes in two flavours. Each is its own product tree, with its own apps, services and
+system files; they share the same base, the same builder and the same tester, and differ in the
+desktop and in what each is tuned for (D77).
 
-| | %os% | %cosmiclts% |
+| | %os% (Main) | %os% Cosmic |
 | --- | --- | --- |
 | Desktop | KDE Plasma: full-featured, and you can change nearly everything | COSMIC: calm and simple, designed as one whole |
 | Linux kernel | Arch's `linux` with `nvidia-open` | The same kernel as Main (`linux`, `nvidia-open`) |
-| Changes | New features and drivers arrive here first | Fewer changes: its base moves every six months, to one %os% has already run |
-| Good for | People who want the newest features and hardware support, gamers with new hardware | People who want a computer that changes little: home, school, work |
+| Code | Main's own Qt/QML apps and Rust services | Its own tree, built Rust-first: Rust services and engine; the Qt/QML apps are a temporary copy while they move to Rust |
+| Good for | People who want the newest features and hardware support, gamers with new hardware | People who want COSMIC and a Rust-first system |
 | Where to get it | The website's Download page, with its current version, or %hub% | The same |
 
 ## What is the same
 
-Both editions are the same system underneath:
+Both flavours are the same system underneath:
 
 - the read-only system image, updates as whole versions, two versions in the start menu and the
   automatic fallback ([how %os% works](/guides/how-it-works/));
@@ -27,11 +28,12 @@ Both editions are the same system underneath:
 - the %os% apps: %osmanager%, %setup%, %appcenter%, %updater%, %gaming%,
   %rescue% and the installer;
 - every kind of app: Flatpak, Snap, AppImage, Android, Windows programs and developer tools;
-- gaming with game mode, controllers and handhelds; containers and virtual machines.
+- gaming with game mode, controllers and handhelds; containers and virtual machines;
+- the shared Secure Boot, TPM and feed keys; each flavour signs its updates with its own release key.
 
 ## What differs
 
-| | %os% | %cosmiclts% |
+| | %os% (Main) | %os% Cosmic |
 | --- | --- | --- |
 | The look | Plasma's standard look; %setup%'s Design area offers three Asima UI looks | COSMIC's own design, set in COSMIC Settings |
 | Unlocking the screen with your face or a finger | Face and Fingerprint buttons on the lock screen | Press Enter at the password question |
@@ -40,7 +42,7 @@ Both editions are the same system underneath:
 
 ## Can I switch later?
 
-An update installs only on its own edition, so switching means installing the other edition.
+An update installs only on its own flavour, so switching means installing the other flavour.
 Keep your files on another drive (or in a backup) first: installing erases the disk you choose.
 Your apps' settings and data are in your home folder (Flatpak apps keep theirs in `~/.var/app`), so
 with the home folder copied over, the apps you install again find their settings.

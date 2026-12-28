@@ -64,11 +64,11 @@ it, and no app can break the system. See [Installing apps](/guides/apps/).
 | %os% won't start at all | %rescue%, a repair system in the start menu |
 | Even the start menu is gone | The USB stick repairs the start-up |
 
-## Two editions
+## Two flavours
 
-**%os%** has KDE Plasma and the newest Linux kernel. **%cosmiclts%** has the COSMIC
-desktop, built Rust-first, with the same kernel and base. Both are the same system
-underneath, with the same apps and the same protection. See [Choose an edition](/guides/editions/).
+**%os%** has KDE Plasma. **%os% Cosmic** has the COSMIC desktop, built Rust-first, with the
+same kernel and base. Both are the same system underneath, with the same apps and the same
+protection. See [Choose a flavour](/guides/editions/).
 
 ## The %os% apps
 

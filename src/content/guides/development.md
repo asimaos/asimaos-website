@@ -14,7 +14,16 @@ it.
 
 git, OpenSSH, Python, gdb, strace and perf; **Podman** (with the `docker` command), **Distrobox**
 and **Toolbx** for containers; **Nix** for command-line tools; QEMU and libvirt for virtual
-machines.
+machines, with `virt-install` and QEMU's user-mode emulators (`qemu-user-static` with binfmt_misc)
+for other architectures.
+
+The tools that must run on the computer itself are there too: the running kernel's headers
+(`linux-headers`), DKMS with gcc and make for drivers and modules built against it, `bpftrace` for
+eBPF, `openocd`, `flashrom`, `dfu-util` and `picocom` for hardware and firmware work, and network,
+storage, hardware and graphics diagnostics (`tcpdump`, `nmap`, `socat`, `ethtool`, `wireguard-tools`,
+`dig`, `mtr`, `iperf3`, `dmidecode`, `sensors`, `smartctl`, `nvme`, `parted`, `mdadm`, `xfs_*`,
+`f2fs_*`, `hdparm`, `ddrescue`, `vulkaninfo`, `glxinfo`, `vainfo`, `clinfo`). Other compilers, IDEs
+and languages are one set-up or container away (below).
 
 ## %setup% → Development set-ups
 
@@ -53,8 +62,9 @@ Nix keeps every tool in your own profile; `nix profile remove` takes it away aga
 
 ## Virtual machines
 
-Virtual Machine Manager (%setup%) runs virtual machines with QEMU and KVM. A computer with two
-graphics cards can give one to virtual machines: %osmanager% → Hardware.
+Virtual Machine Manager (%setup%) runs virtual machines with QEMU and KVM; from a terminal,
+`virt-install` creates one and `virsh` manages it. A computer with two graphics cards can give one
+to virtual machines: %osmanager% → Hardware.
 
 ## Disk use and limits
 

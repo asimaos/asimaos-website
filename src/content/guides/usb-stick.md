@@ -15,7 +15,7 @@ The ISO is a whole-disk image: it is written to the stick as it is, not copied o
 
 %hub% downloads the ISO, writes it and checks the stick afterwards, so you know it is good.
 
-1. **Download**: choose the edition, see what %os% will do on this computer, then
+1. **Download**: choose the flavour, see what %os% will do on this computer, then
    **Download the ISO**. Already have an ISO? Skip to the next step.
 2. **USB stick**: choose the ISO. One from the website or a mirror can be chosen with **Choose an
    ISO file…**; %hub% checks it against the release list first and writes only a genuine one.
