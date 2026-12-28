@@ -13,7 +13,7 @@ export const site = {
   // is attached in Cloudflare; canonical links, the sitemap and the RSS feed follow.
   url: 'https://asimaos.pages.dev',
   language: 'en-GB',
-  tagline: 'Install once. It keeps working.',
+  tagline: 'Walk together to the Penguin Era..',
   description:
     `${os} is a free Linux operating system for everyday use, gaming and development. Every update ` +
     'is a complete, verified system, and a version that doesn’t start goes back to the one before ' +

@@ -18,7 +18,10 @@ for (const [file, size] of [['favicon-32.png', 32], ['apple-touch-icon.png', 180
 // The preview picture: the hero's gradient, the mark, the name and tagline, and a corner of an app.
 const W = 1200;
 const H = 630;
-const [first, second] = site.tagline.split(/(?<=\.)\s+/);
+const words = site.tagline.split(' ');
+const splitAt = Math.ceil(words.length / 2);
+const first = words.slice(0, splitAt).join(' ');
+const second = words.slice(splitAt).join(' ');
 const background = Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
@@ -45,7 +48,7 @@ const left = 640;
 const top = 170;
 const shotW = W - left;
 const shotH = H - top;
-const shot = await sharp('src/assets/screens/updater-versions-dark.png')
+const shot = await sharp('src/assets/screens/updater-updates-ready-dark.png')
   .resize(820)
   .extract({ left: 0, top: 0, width: shotW, height: shotH })
   .composite([{
