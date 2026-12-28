@@ -12,9 +12,9 @@ as the ISO, so a PC installed from that ISO accepts them.
 
 | File | What it is |
 | --- | --- |
-| `asimaos-V1-x86_64.iso` | The version to install, for example `2027.01.02` |
-| `asimaos-V2-x86_64.aosupd` | The same system as a newer version (`2027.01.03`): a good update |
-| `asimaos-V3-x86_64.aosupd` | A newer version again (`2027.01.04`) whose login screen never starts, made broken on purpose |
+| `asimaos-V1-x86_64.iso` | The version to install, for example `2027.01.03` |
+| `asimaos-V2-x86_64.aosupd` | The same system as a newer version (`2027.01.04`): a good update |
+| `asimaos-V3-x86_64.aosupd` | A newer version again (`2027.01.05`) whose login screen never starts, made broken on purpose |
 
 The automated test does the same in a virtual machine. From the repository root:
 `python3 asimaos/asimaos-testbed/main/boot-test.py --iso --update V2 V3`.

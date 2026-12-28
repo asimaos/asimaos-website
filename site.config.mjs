@@ -102,7 +102,8 @@ export const hubDownloads = [
 ];
 
 // The second edition (D77): its description on the Download and Editions pages. Whether it is out,
-// and which version, comes from feed/releases.json (productId asimaos-lts).
+// and which version, comes from feed/releases.json (productId asimaos-cosmic; the earlier
+// asimaos-lts entries remain readable as the same flavour).
 export const cosmicLts = {
   text: `The COSMIC desktop on the same kernel and base as ${os}, built Rust-first as its own product tree. The same system underneath, with the same apps and protection.`,
 };
@@ -118,8 +119,8 @@ export const importantUpdates = {
   version: updateVersion,
   notice:
     `Users on any previous build must update to ${updateVersion} before installing any future update. ` +
-    `Future updates use the YYYY.MM.N version format and are supported only by the updater included in ` +
-    `${updateVersion}. Older builds cannot install them directly.`,
+    `Updates from 2027.01.03 onward use the three-part YYYY.MM.N version format everywhere and are supported ` +
+    `only by the updater included in ${updateVersion} or later. Older builds cannot install them directly.`,
   note:
     'Each update and its public verification keys are available from two official mirrors. Choose ' +
     'Source 1 or Source 2, then download the file or key; compare the fingerprint and check the ' +
@@ -139,10 +140,12 @@ export const importantUpdates = {
       ],
     },
     {
-      id: 'asimaos-lts',
+      id: 'asimaos-cosmic',
       name: names.cosmiclts,
       desktop: 'COSMIC',
       icon: 'layers',
+      // The 2027.01.02 migration files were published under the earlier Cosmic id; keep their
+      // exact names so the existing download links stay valid.
       updateFile: `asimaos-lts-${updateVersion}-x86_64.aosupd`,
       keyBase: 'asimaos-lts-release-key',
       keyFingerprint: 'd862 b15c c644 14d2 729a 6a10 2969 f698 192d 2122 c820 ba6e 2dc5 b2f8 b0da e994',
@@ -165,12 +168,12 @@ export const upcomingProducts = [
     href: '/editions/#asimaos',
   },
   {
-    id: 'asimaos-lts',
+    id: 'asimaos-cosmic',
     name: names.cosmiclts,
     label: 'COSMIC',
     icon: 'layers',
     text: 'The COSMIC edition on the same kernel and base as Asima OS, built Rust-first as its own product tree. Calm, consistent and designed as one whole, with the same apps and protection.',
-    href: '/editions/#asimaos-lts',
+    href: '/editions/#asimaos-cosmic',
   },
   {
     id: 'hub',

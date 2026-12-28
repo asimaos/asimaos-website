@@ -43,5 +43,5 @@ Sharing works on networks in Asima Shield's Home or Developer zone, not on Publi
 ## Which file?
 
 An update installs only on its own flavour: %os% (KDE)'s files are named `asimaos-…aosupd`,
-%os% Cosmic's `asimaos-lts-…aosupd`. Any version normally updates straight to the newest, so
-take the newest; users on builds before `2027.01.02` must update to `2027.01.02` first.
+%cosmiclts%'s `asimaos-cosmic-…aosupd`. Any version normally updates straight to the newest, so
+take the newest; users on builds before `2027.01.02` must update to `2027.01.02` first; `2027.01.03` supports `2027.01.02` and later.

@@ -11,7 +11,7 @@ Sources:
     src/content/news/*.md   the website's news posts: their title, date and description become the
                             feed's news, each linking to its page on the website
     feed/releases.json      the published versions: version, channel (stable or beta), date, notes,
-                            productId (`asimaos` or `asimaos-lts`; absent means Main), and the update
+                            productId (`asimaos`, `asimaos-cosmic`, or the earlier `asimaos-lts`; absent means Main), and the update
                             file and the ISO, each { url (https), size, sha256,
                             mirrors (other https addresses of the same file, tried in turn) }
     feed/groups.json        the app groups on Asima Hub's Apps page: { id, title, summary, apps: [{ kind,
@@ -51,7 +51,7 @@ else:
         ROOT.parent / "asimaos" / "build" / "keys" / "feed",
     ]
 SHA_RX = re.compile(r"^[0-9a-f]{64}$")
-# New YYYY.MM.N (2027.01.02) and the earlier YYYY.MM.DD.N (including the migration 2027.01.02.1 in a manifest).
+# YYYY.MM.N (2027.01.03 on) and the earlier YYYY.MM.DD.N (2027.01.02's manifest used the four-part 2027.01.02.1).
 VERSION_RX = re.compile(r"^\d{4}\.\d{2}\.(?:\d{2}\.\d+|\d+)$")
 # DER prefixes of an Ed25519 private key (PKCS#8) and public key (SubjectPublicKeyInfo).
 PKCS8 = bytes.fromhex("302e020100300506032b657004220420")
@@ -214,8 +214,8 @@ def release(entry):
     if channel not in ("stable", "beta"):
         die(f"releases.json: {v}: the channel is stable or beta ({channel!r})")
     product = entry.get("productId", "asimaos")
-    if product not in ("asimaos", "asimaos-lts"):
-        die(f"releases.json: {v}: productId is asimaos or asimaos-lts ({product!r})")
+    if product not in ("asimaos", "asimaos-cosmic", "asimaos-lts"):
+        die(f"releases.json: {v}: productId is asimaos, asimaos-cosmic or asimaos-lts ({product!r})")
     out = {"version": v, "productId": product, "channel": channel, "date": entry["date"],
            "notes": entry.get("notes", [])}
     if entry.get("name"):

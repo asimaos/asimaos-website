@@ -47,7 +47,7 @@ Each look is a theme from the KDE Store with Asima UI's own panel and window set
 | Asima UI Pro | Nordic | A slim bar with window titles, four desktops and the date |
 | Asima UI Gamer | Sweet | A centred dock |
 
-**Undo** puts back the look you had before the first one, panels included. %os% Cosmic has
+**Undo** puts back the look you had before the first one, panels included. %cosmiclts% has
 no Design area: COSMIC's look is designed as a whole, and COSMIC Settings changes it.
 
 ## A few things to do first

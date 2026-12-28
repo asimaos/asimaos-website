@@ -1,6 +1,6 @@
 ---
 title: "Choose a flavour"
-description: "Deciding between %os% and %os% Cosmic."
+description: "Deciding between %os% and %cosmiclts%."
 order: 2
 section: "Getting started"
 source: "asimaos-main/docs/guides/editions.md"
@@ -10,7 +10,7 @@ source: "asimaos-main/docs/guides/editions.md"
 system files; they share the same base, the same builder and the same tester, and differ in the
 desktop and in what each is tuned for (D77).
 
-| | %os% (Main) | %os% Cosmic |
+| | %os% (Main) | %cosmiclts% |
 | --- | --- | --- |
 | Desktop | KDE Plasma: full-featured, and you can change nearly everything | COSMIC: calm and simple, designed as one whole |
 | Linux kernel | Arch's `linux` with `nvidia-open` | The same kernel as Main (`linux`, `nvidia-open`) |
@@ -33,7 +33,7 @@ Both flavours are the same system underneath:
 
 ## What differs
 
-| | %os% (Main) | %os% Cosmic |
+| | %os% (Main) | %cosmiclts% |
 | --- | --- | --- |
 | The look | Plasma's standard look; %setup%'s Design area offers three Asima UI looks | COSMIC's own design, set in COSMIC Settings |
 | Unlocking the screen with your face or a finger | Face and Fingerprint buttons on the lock screen | Press Enter at the password question |

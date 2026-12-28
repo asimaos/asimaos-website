@@ -66,7 +66,7 @@ it, and no app can break the system. See [Installing apps](/guides/apps/).
 
 ## Two flavours
 
-**%os%** has KDE Plasma. **%os% Cosmic** has the COSMIC desktop, built Rust-first, with the
+**%os%** has KDE Plasma. **%cosmiclts%** has the COSMIC desktop, built Rust-first, with the
 same kernel and base. Both are the same system underneath, with the same apps and the same
 protection. See [Choose a flavour](/guides/editions/).
 

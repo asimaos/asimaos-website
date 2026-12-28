@@ -3,7 +3,7 @@
 // so a release never needs a page edited: the website only has to be built and deployed again,
 // which publishing the new feed does anyway.
 //
-// Each entry: version, productId (asimaos or asimaos-lts), channel (stable or beta), date, an
+// Each entry: version, productId (asimaos or asimaos-cosmic; earlier asimaos-lts is accepted), channel (stable or beta), date, an
 // optional name ("Stable 1.12"), notes, base (snapshot, kernel, systemd, plasma, gear, cosmic),
 // keyFingerprint, and the update file and the ISO ({ url, size, sha256, mirrors }).
 import allEntries from '../../feed/releases.json';
@@ -80,8 +80,9 @@ function shape(entry) {
   };
 }
 
-function edition(productId) {
-  const mine = entries.filter((e) => (e.productId ?? 'asimaos') === productId).sort(newer);
+function edition(productIds) {
+  const ids = Array.isArray(productIds) ? productIds : [productIds];
+  const mine = entries.filter((e) => ids.includes(e.productId ?? 'asimaos')).sort(newer);
   const stable = shape(mine.find((e) => e.channel === 'stable'));
   const beta = shape(mine.find((e) => e.channel === 'beta'));
   const current = stable ?? beta;
@@ -97,7 +98,7 @@ function edition(productId) {
 }
 
 export const main = edition('asimaos');
-export const lts = edition('asimaos-lts');
+export const lts = edition(['asimaos-cosmic', 'asimaos-lts']);
 
 // "KDE Plasma 6.8", or "KDE Plasma" when no release says which: a page never shows a stale number.
 export const named = (what, version) => (version ? `${what} ${version}` : what);

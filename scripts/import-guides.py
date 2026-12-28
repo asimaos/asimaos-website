@@ -29,6 +29,7 @@ CODE = "https://github.com/asimaos/asimaos/blob/main/asimaos-main/docs/"
 # Longest first, so "Asima OS Manager" is replaced before "Asima OS" could match inside it.
 NAMES = [
     ("Asima OS Cosmic LTS", "%cosmiclts%"),
+    ("Asima OS Cosmic", "%cosmiclts%"),
     ("Asima OS Manager", "%osmanager%"),
     ("Asima OS Linux", "%oslinux%"),
     ("Asima App Center", "%appcenter%"),

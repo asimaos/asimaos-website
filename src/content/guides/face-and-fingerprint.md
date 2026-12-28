@@ -38,14 +38,14 @@ You choose where they are used in %osmanager% → Sign-in & Biometrics.
 
 - **%os% (KDE Plasma)**: the lock screen shows a **Face** and a **Fingerprint** button for what
   you set up.
-- **%os% Cosmic**: the lock screen asks "Password, or press Enter for your face or
+- **%cosmiclts%**: the lock screen asks "Password, or press Enter for your face or
   fingerprint". Type your password as usual, or press Enter and look at the camera or touch the
   reader.
 
 ## Approving administrator tasks
 
 On %os%, the password dialog that approves administrator tasks has a **Fingerprint** and a
-**Face** button next to the password. On %os% Cosmic this dialog is COSMIC's own and takes
+**Face** button next to the password. On %cosmiclts% this dialog is COSMIC's own and takes
 the password only.
 
 ## When it doesn't recognise you

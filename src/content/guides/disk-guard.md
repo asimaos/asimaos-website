@@ -46,6 +46,11 @@ stops it, and nothing changes.
 %os%'s own updates and apps: %updater%, %osmanager%, %appcenter% and the rest do
 their work through the system's own services, which the guard leaves alone.
 
+The kernel also applies a device policy to every person's session (desktop apps, terminals and
+their administrator commands): the system disk can be read, never opened for writing. This holds
+even when a program calls `/usr/bin` directly instead of the guard's front, and for %os%'s own
+services and the live installer the policy is deliberately lifted only where they need to write.
+
 ## Doing disk work anyway
 
 - **Encryption keys, the TPM, the passphrase, the recovery key**: %osmanager% → Security; the
@@ -56,4 +61,7 @@ their work through the system's own services, which the guard leaves alone.
   disk, because %os% isn't running from it there.
 
 There is no switch to turn the guard off: a protection that a program can switch off protects
-nothing. Every refusal is written to the system's journal.
+nothing. Every refusal is written to the system's journal. The limits are documented in the
+architecture: %os%'s own system services and a deliberately started system service stay inside
+the trusted root/system boundary, and privileged character-device pass-through nodes are not
+restricted by the user-session policy.

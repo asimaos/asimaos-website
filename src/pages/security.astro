@@ -57,7 +57,7 @@ const layers = [
   <section class="section section-alt" id="release-key">
     <div class="container narrow">
       <h2>The release keys</h2>
-      <p class="lead">Check every download against its edition&rsquo;s key. The same fingerprint is next to the download, in <code>asimaos-release-key.txt</code> or <code>asimaos-lts-release-key.txt</code>.</p>
+      <p class="lead">Check every download against its edition&rsquo;s key. The same fingerprint is next to the download, in <code>asimaos-release-key.txt</code> or <code>asimaos-cosmic-release-key.txt</code>.</p>
       {keys.length
         ? keys.map(([edition, key]) => <><h3 class="key-name">{edition}</h3><code class="fingerprint">{key}</code></>)
         : <p class="fingerprint">Published here with the first release.</p>}
