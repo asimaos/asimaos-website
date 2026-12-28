@@ -1,6 +1,7 @@
 # Contributing to the website
 
-Thank you for helping. [README.md](README.md) says where everything is and how to build it; in
+Thank you for helping. [README.md](README.md) describes the site and [DEVELOPING.md](DEVELOPING.md)
+says where everything is and how to build and publish it; in
 short, `scripts/run.sh npm ci` and `scripts/run.sh npm run build` in a rootless Podman container.
 
 - **Names and facts** live in `site.config.mjs` only; Markdown writes names as tokens (`%os%`).

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { site, names } from '../../../site.config.mjs';
 
-// The guides by section, in the order of the OS repository's docs/guides/README.md.
+// The guides by section, in the order of the OS repository's docs/guides/guides.json.
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 const sections: { title: string; guides: typeof guides }[] = [];
 for (const g of guides) {

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Copies the guides from the OS tree (asimaos-main/docs/guides, their one home) into src/content/guides.
 
-The guides' sections, order and one-line descriptions come from asimaos-main/docs/guides/README.md (a "## Section"
-heading, then a table of its guides). Product names become %tokens% (filled in from site.config.mjs
-at build time), links between guides become website links, and links to the other documents point
-at the code on GitHub. Run it after the guides change:
+The guides' sections, order and one-line descriptions come from asimaos-main/docs/guides/guides.json
+(a JSON manifest: sections with their titles, and each guide's file and one-line description).
+Product names become %tokens% (filled in from site.config.mjs at build time), links between guides
+become website links, and links to the other documents point at the code on GitHub. Run it after
+the guides change:
 
     scripts/import-guides.py [path/to/asimaos]
 
 The OS source is either the published repository (asimaos-main/docs/guides inside it) or the
 private workspace's asimaos/ folder next to this website.
 """
+import json
 import os
 import re
 import sys
@@ -67,23 +69,19 @@ def yaml(value: str) -> str:
 
 
 def main() -> None:
-    index = (GUIDES / "README.md").read_text()
-    # Each guide with the section heading above its row ("Guides" before any heading).
-    rows, section = [], "Guides"
-    for line in index.splitlines():
-        heading = re.match(r"^## (.+)$", line)
-        if heading:
-            section = heading.group(1).strip()
-            continue
-        row = re.match(r"^\| \[([^\]]+)\]\(([^)]+\.md)\) \| (.+?) \|$", line)
-        if row:
-            rows.append((section, *row.groups()))
+    manifest_path = GUIDES / "guides.json"
+    manifest = json.loads(manifest_path.read_text())
+    rows = []
+    for block in manifest.get("sections", []):
+        section = block["title"].strip()
+        for guide in block.get("guides", []):
+            rows.append((section, guide["file"], guide["description"]))
     if not rows:
-        sys.exit(f"no guides listed in {GUIDES / 'README.md'}")
+        sys.exit(f"no guides listed in {manifest_path}")
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.md"):
         old.unlink()
-    for order, (section, _, file, when) in enumerate(rows, start=1):
+    for order, (section, file, when) in enumerate(rows, start=1):
         body = (GUIDES / file).read_text()
         title, _, rest = body.partition("\n")
         title = title.lstrip("# ").strip()

@@ -5,6 +5,6 @@ applied there with you as its author, and appears here with the next publish. --
 
 ## Checked
 
-- [ ] It builds, and the tests in README.md pass
+- [ ] It builds, and the tests pass
 - [ ] A changed screen or page looks right, light and dark
 - [ ] No keys, passwords or other secrets in it
