@@ -51,6 +51,7 @@ const hubCode = 'https://github.com/asimaos/asimaos-hub';
 const websiteCode = 'https://github.com/asimaos/asimaos-website';
 const sourceforge = 'https://sourceforge.net/projects/asima-os/files/';
 const archive = 'https://archive.org/details/asimaos';
+const discord = 'https://discord.gg/6h3XG43PDH';
 
 // Where things are. The release pages and download links take their facts from feed/releases.json.
 export const links = {
@@ -58,6 +59,7 @@ export const links = {
   issues: `${code}/issues`,
   newIssue: `${code}/issues/new`,
   discussions: `${code}/discussions`,
+  discord,
   securityPolicy: `${code}/blob/main/SECURITY.md`,
   contributing: `${code}/blob/main/CONTRIBUTING.md`,
   governance: `${code}/blob/main/GOVERNANCE.md`,

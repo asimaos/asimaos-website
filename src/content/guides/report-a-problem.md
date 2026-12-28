@@ -16,7 +16,8 @@ source: "asimaos-main/docs/guides/report-a-problem.md"
 
 ## Asking for help
 
-Ask in **GitHub Discussions** (the website's Community page links to it): other people may have
+Ask in **GitHub Discussions** or on the **%os% Discord server**
+(https://discord.gg/6h3XG43PDH; the website's Community page links to both): other people may have
 had the same problem. Say which flavour and version you have (%osmanager% → Status), what you
 did and what happened.
 

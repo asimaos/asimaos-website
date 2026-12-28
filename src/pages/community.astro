@@ -8,6 +8,7 @@ const ways = [
   links.discussions
     ? { icon: 'message', title: 'Ask a question', text: 'Ask, share ideas and help others in the discussions.', href: links.discussions, cta: 'Join the discussions' }
     : { icon: 'message', title: 'Ask a question', text: 'Questions are welcome as issues on GitHub until the discussions open.', href: links.issues, cta: 'Ask on GitHub' },
+  { icon: 'message', title: 'Chat on Discord', text: 'Ask quick questions, share tips and talk with other users and contributors on the Asima OS Discord server.', href: links.discord, cta: 'Join the Discord server' },
   { icon: 'bug', title: 'Report a problem', text: `Say what you did, what happened and which edition and version you run. ${names.osmanager} → Health makes a problem report you can attach.`, href: links.newIssue, cta: 'Report it on GitHub' },
   { icon: 'shield', title: 'Report a security problem', text: 'Privately, please, never in a public issue.', href: '/security/', cta: 'How to report it' },
   { icon: 'code', title: 'Contribute', text: 'Build it, test it on your hardware, improve a guide or send a change.', href: links.contributing, cta: 'How to contribute' },
@@ -50,6 +51,7 @@ const ways = [
         <a class="card card-link source-card" href={links.code}><span class="icon-tile"><Icon name="github" /></span><h3>Asima OS source</h3><p class="muted">The operating system, its apps, builder and documentation on GitHub.</p></a>
         <a class="card card-link source-card" href={links.hubCode}><span class="icon-tile"><Icon name="box" /></span><h3>Asima Hub source</h3><p class="muted">The optional companion app’s source code on GitHub.</p></a>
         <a class="card card-link source-card" href={links.websiteCode}><span class="icon-tile"><Icon name="globe" /></span><h3>Website source</h3><p class="muted">The source of this website on GitHub.</p></a>
+        <a class="card card-link source-card" href={links.discord}><span class="icon-tile"><Icon name="message" /></span><h3>Discord community</h3><p class="muted">Chat with other users and contributors on the Asima OS Discord server.</p></a>
         <a class="card card-link source-card" href={links.sourceforge}><span class="icon-tile"><Icon name="sourceforge" /></span><h3>SourceForge</h3><p class="muted">Release files, checksums and signatures on the SourceForge project.</p></a>
         <a class="card card-link source-card" href={links.archive}><span class="icon-tile"><Icon name="archive" /></span><h3>Internet Archive</h3><p class="muted">Release mirror and file history in the Internet Archive item.</p></a>
         <a class="card card-link source-card" href={links.governance}><span class="icon-tile"><Icon name="book" /></span><h3>Project documents</h3><p class="muted">Governance, contributing guide, decisions, roadmap and test records.</p></a>
