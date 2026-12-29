@@ -22,6 +22,9 @@ Sources:
                             files: [{ name, url (https), sha256 }], parts: [{ kind, id, file, path,
                             name }], settings: [{ file, group, key, value }] }
     feed/settings.json      the links (guides, website) and the address for problem reports
+    feed/hub.json           Asima Hub's own newest version (optional): { version, channel (stable or beta),
+                            linux and windows: { url (https), size, sha256, mirrors } }; the Hub
+                            updates itself from it (D89)
 
 The feed key never goes into a repository. Set FEED_KEY to its base path (without .key or .pub);
 the standard project checkout finds the preserved Main key automatically, while a standalone
@@ -206,6 +209,23 @@ def file_entry(entry, what):
     return out
 
 
+def hub(entry):
+    """Asima Hub's own newest version (D89): the file the Hub downloads to update itself."""
+    v = entry.get("version", "")
+    if not VERSION_RX.match(v):
+        die(f"hub.json: {v!r} is not a version (YYYY.MM.N or YYYY.MM.DD.N)")
+    channel = entry.get("channel", "stable")
+    if channel not in ("stable", "beta"):
+        die(f"hub.json: the channel is stable or beta ({channel!r})")
+    out = {"version": v, "channel": channel}
+    for kind in ("linux", "windows"):
+        if kind in entry:
+            out[kind] = file_entry(entry[kind], f"hub {kind}")
+    if "linux" not in out and "windows" not in out:
+        die("hub.json: needs a linux and/or windows file")
+    return out
+
+
 def release(entry):
     v = entry.get("version", "")
     if not VERSION_RX.match(v):
@@ -326,6 +346,8 @@ def main():
             "links": {k: https(v, f"settings.json {k}") for k, v in settings.get("links", {}).items() if v}}
     if (FEED / "look.json").exists():
         feed["look"] = look(json.loads((FEED / "look.json").read_text(encoding="utf-8")))
+    if (FEED / "hub.json").exists():
+        feed["hub"] = hub(json.loads((FEED / "hub.json").read_text(encoding="utf-8")))
     if settings.get("reports", {}).get("email"):
         feed["reports"] = {"email": settings["reports"]["email"]}
     OUT.parent.mkdir(parents=True, exist_ok=True)

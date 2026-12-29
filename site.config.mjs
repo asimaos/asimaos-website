@@ -86,9 +86,6 @@ export const links = {
 // SourceForge mirror is added once SourceForge's File Release System is back.
 const hubLatest = `${hubCode}/releases/latest/download`;
 export const hubDownloads = [
-  { format: 'Flatpak', for: 'Linux, Asima OS included', sources: [
-    ['GitHub', `${hubLatest}/AsimaHub-x86_64.flatpak`],
-  ] },
   { format: 'AppImage', for: 'Any Linux from 2022 on', sources: [
     ['GitHub', `${hubLatest}/AsimaHub-x86_64.AppImage`],
   ] },
@@ -98,7 +95,6 @@ export const hubDownloads = [
   { format: 'Windows (.zip)', for: 'Windows 10 and 11, portable', sources: [
     ['GitHub', `${hubLatest}/AsimaHub-windows-x86_64.zip`],
   ] },
-  { format: 'Snap', for: 'Linux with the Snap Store', sources: [] },
 ];
 
 // The second edition (D77): its description on the Download and Editions pages. Whether it is out,
