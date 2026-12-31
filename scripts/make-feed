@@ -50,8 +50,8 @@ if os.environ.get("FEED_KEY"):
     KEY_CANDIDATES = [Path(os.environ["FEED_KEY"]).expanduser()]
 else:
     KEY_CANDIDATES = [
-        ROOT.parent / "asimaos" / "asimaos-main" / "build" / "keys" / "feed",
-        ROOT.parent / "asimaos" / "build" / "keys" / "feed",
+        ROOT.parent / "asimaos-kde" / "build" / "keys" / "feed",
+        ROOT.parent / "asimaos-cosmic" / "build" / "keys" / "feed",
     ]
 SHA_RX = re.compile(r"^[0-9a-f]{64}$")
 # YYYY.MM.N (2027.01.03 on) and the earlier YYYY.MM.DD.N (2027.01.02's manifest used the four-part 2027.01.02.1).
