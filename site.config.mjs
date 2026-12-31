@@ -45,8 +45,9 @@ export const names = {
   dev: 'Asima Dev',
 };
 
-// The repositories on GitHub (organisation asimaos): the OS, Asima Hub and this website.
-const code = 'https://github.com/asimaos/asimaos';
+// The repositories on GitHub (organisation asimaos): the two OS products, Asima Hub and this website.
+const code = 'https://github.com/asimaos/asimaos-kde';
+const cosmicCode = 'https://github.com/asimaos/asimaos-cosmic';
 const hubCode = 'https://github.com/asimaos/asimaos-hub';
 const websiteCode = 'https://github.com/asimaos/asimaos-website';
 const sourceforge = 'https://sourceforge.net/projects/asima-os/files/';
@@ -56,6 +57,12 @@ const discord = 'https://discord.gg/CC78snXd7w';
 // Where things are. The release pages and download links take their facts from feed/releases.json.
 export const links = {
   code,
+  cosmicCode,
+  cosmicIssues: `${cosmicCode}/issues`,
+  cosmicNewIssue: `${cosmicCode}/issues/new`,
+  cosmicStatus: `${cosmicCode}/blob/main/docs/status.md`,
+  cosmicArchitecture: `${cosmicCode}/blob/main/docs/architecture.md`,
+  cosmicBuilding: `${cosmicCode}/blob/main/docs/building.md`,
   issues: `${code}/issues`,
   newIssue: `${code}/issues/new`,
   discussions: `${code}/discussions`,

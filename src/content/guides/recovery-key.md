@@ -3,7 +3,7 @@ title: "The recovery key"
 description: "Keeping it, and using it when the passphrase doesn't work."
 order: 17
 section: "Security and privacy"
-source: "asimaos-main/docs/guides/recovery-key.md"
+source: "docs/guides/recovery-key.md"
 ---
 
 When the disk is encrypted, the installer makes a **recovery key**: eight groups of eight letters.

@@ -3,7 +3,7 @@ title: "What your computer needs"
 description: "Before you download."
 order: 3
 section: "Getting started"
-source: "asimaos-main/docs/guides/requirements.md"
+source: "docs/guides/requirements.md"
 ---
 
 Most 64-bit PCs from the last ten years run %os%: laptops, desktops and handhelds. Both

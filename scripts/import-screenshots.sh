@@ -1,12 +1,12 @@
 #!/usr/bin/bash
 # Copies the app screenshots the website shows, light and dark, into src/assets/screens: the OS's
-# apps from their renders in asimaos/asimaos-main (asimaos-builder/apps-build.sh screenshots → apps/screenshots), Asima
-# Hub's from the asimaos-hub repository's (./build.sh screenshots → screenshots). Astro turns them
-# into small AVIF and WebP files at build time. Run it again after the apps are rendered again.
-#   scripts/import-screenshots.sh [path/to/asimaos (the folder holding asimaos-main) [path/to/asimaos-hub]]
+# apps from their renders in asimaos-kde (builder/apps-build.sh screenshots → apps/screenshots),
+# Asima Hub's from the asimaos-hub repository's (./build.sh screenshots → screenshots). Astro turns
+# them into small AVIF and WebP files at build time. Run it again after the apps are rendered again.
+#   scripts/import-screenshots.sh [path/to/asimaos-kde [path/to/asimaos-hub]]
 set -euo pipefail
 SITE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.."
-OS_REPO="${1:-${OS_REPO:-${SITE}/../asimaos}}"
+OS_REPO="${1:-${OS_REPO:-${SITE}/../asimaos-kde}}"
 HUB_REPO="${2:-${HUB_REPO:-${SITE}/../asimaos-hub}}"
 TO="${SITE}/src/assets/screens"
 
@@ -31,7 +31,7 @@ for shot in "${SHOTS[@]}"; do
     if [[ ${shot} == asimaos-hub-* ]]; then
         from="${HUB_REPO}/screenshots" how="asimaos-hub: ./build.sh screenshots"
     else
-        from="${OS_REPO}/asimaos-main/apps/screenshots" how="asimaos-builder/apps-build.sh main screenshots"
+        from="${OS_REPO}/apps/screenshots" how="builder/apps-build.sh screenshots"
     fi
     for theme in light dark; do
         src="${from}/${shot}-${theme}.png"

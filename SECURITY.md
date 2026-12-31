@@ -6,4 +6,4 @@ Please report it privately, never in a public issue: on
 [github.com/asimaos/asimaos-website](https://github.com/asimaos/asimaos-website), open the
 **Security** tab and choose **Report a vulnerability**.
 
-The rest of the policy is Asima OS's: [SECURITY.md](https://github.com/asimaos/asimaos/blob/main/SECURITY.md).
+The rest of the policy is Asima OS's: [SECURITY.md](https://github.com/asimaos/asimaos-kde/blob/main/SECURITY.md).

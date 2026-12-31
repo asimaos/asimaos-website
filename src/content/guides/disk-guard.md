@@ -3,7 +3,7 @@ title: "The disk guard"
 description: "When a command is refused, and how to do disk work safely."
 order: 19
 section: "Security and privacy"
-source: "asimaos-main/docs/guides/disk-guard.md"
+source: "docs/guides/disk-guard.md"
 ---
 
 **The running %os% never changes its own disk.** Your files, settings and apps change freely;

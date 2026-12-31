@@ -6,7 +6,7 @@ third-party scripts.
 
 - **Live site:** [asimaos.pages.dev](https://asimaos.pages.dev/)
 - **Website source:** [asimaos/asimaos-website](https://github.com/asimaos/asimaos-website)
-- **Guides source:** `../asimaos/asimaos-main/docs/guides/` (imported into the site)
+- **Guides source:** `../asimaos-kde/docs/guides/` (imported into the site)
 
 ## Building
 

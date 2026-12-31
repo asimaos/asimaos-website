@@ -94,7 +94,7 @@ Asima App Center installs them; the stores and registries are run by these proje
   [anyhow](https://github.com/dtolnay/anyhow), [RustCrypto](https://github.com/RustCrypto)'s
   hashes, [ed25519-dalek](https://github.com/dalek-cryptography/curve25519-dalek),
   [image](https://github.com/image-rs/image) and [zstd](https://github.com/gyscos/zstd-rs);
-  `asimaos-main/services/Cargo.lock (and the same in asimaos-cosmic)` lists them all.
+  `services/Cargo.lock` lists them all.
 - [tract](https://github.com/sonos/tract), by Sonos, and the YuNet (MIT) and SFace (Apache-2.0)
   models from [OpenCV Zoo](https://github.com/opencv/opencv_zoo): face sign-in, on the PC itself.
 - [OpenSSL](https://www.openssl.org/): checking signatures and boot files.
@@ -111,9 +111,7 @@ Asima Hub is built on the work of these free-software projects and the people be
 you.
 
 - [Qt](https://www.qt.io/): the toolkit the Hub is written with.
-- [KDE](https://kde.org/): the Flatpak runtime the Hub runs on (org.kde.Platform), and the Breeze
-  icons.
-- [Flatpak](https://flatpak.org/): how the Hub is packaged and installed.
+- [KDE](https://kde.org/): the Breeze icons.
 - [OpenSSL](https://www.openssl.org/): checking the signature of the news and downloads feed.
 - [Claude](https://www.anthropic.com/claude), Anthropic's AI assistant: helps write and review the
   code and documentation; the design and the decisions are the Asima OS team's.
@@ -150,7 +148,7 @@ website is [GPL-3.0-or-later](https://github.com/asimaos/asimaos-website/blob/ma
 Each project keeps its own licence. Every Asima OS version lists each of its packages with its
 version, licences and where its source is, in `/usr/share/asimaos/licences` and next to each
 release; the licence texts are in `/usr/share/licenses`. The Asima OS parts are
-[GPL-3.0-or-later](https://github.com/asimaos/asimaos/blob/main/LICENSE).
+[GPL-3.0-or-later](https://github.com/asimaos/asimaos-kde/blob/main/LICENSE).
 
 Something missing or wrong here? Please say so in an
-[issue](https://github.com/asimaos/asimaos/issues).
+[issue](https://github.com/asimaos/asimaos-kde/issues).

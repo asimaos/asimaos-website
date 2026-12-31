@@ -5,7 +5,7 @@ Each repository's CREDITS.md is the one home of its credits; this copies them in
 src/credits/credits.md (don't edit that file): Asima OS's sections first, then Asima Hub's and this
 website's as sections of their own, and Asima OS's "Licences and sources" last. Links to files in a
 repository become links to it on GitHub. Run it again after a CREDITS.md changes.
-    scripts/import-credits.py [path/to/asimaos [path/to/asimaos-hub]]
+    scripts/import-credits.py [path/to/asimaos-kde [path/to/asimaos-hub]]
 """
 import os
 import re
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-OS_REPO = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OS_REPO", SITE.parent / "asimaos"))
+OS_REPO = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OS_REPO", SITE.parent / "asimaos-kde"))
 HUB_REPO = Path(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("HUB_REPO", SITE.parent / "asimaos-hub"))
 OUT = SITE / "src" / "credits" / "credits.md"
 GITHUB = "https://github.com/asimaos"
@@ -34,7 +34,7 @@ def body(path: Path, repo: str) -> str:
         return f"]({GITHUB}/{repo}/blob/main/{target})"
 
     # On the website, Asima OS's credits are this same page.
-    text = text.replace(f"]({GITHUB}/asimaos/blob/main/CREDITS.md)", "](/credits/)")
+    text = text.replace(f"]({GITHUB}/asimaos-kde/blob/main/CREDITS.md)", "](/credits/)")
     return re.sub(r"\]\(([^)\s]+)\)", fix, text)
 
 
@@ -44,7 +44,7 @@ def section(title: str, text: str) -> str:
 
 
 def main() -> None:
-    os_text = body(OS_REPO / "CREDITS.md", "asimaos")
+    os_text = body(OS_REPO / "CREDITS.md", "asimaos-kde")
     if LAST not in os_text:
         sys.exit(f"{OS_REPO / 'CREDITS.md'}: no '{LAST}' section")
     main_part, _, last = os_text.partition(LAST)

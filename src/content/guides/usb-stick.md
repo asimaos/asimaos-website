@@ -3,7 +3,7 @@ title: "Make a USB stick"
 description: "Writing the ISO, on Windows, macOS or Linux."
 order: 5
 section: "Getting started"
-source: "asimaos-main/docs/guides/usb-stick.md"
+source: "docs/guides/usb-stick.md"
 ---
 
 The ISO becomes a USB stick that starts the live system: try %os% there, then install it. Any

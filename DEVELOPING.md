@@ -10,7 +10,7 @@ describes the site itself.
 | **Every name and address** | `site.config.mjs`: the only place to change them |
 | **Every release fact** (versions, dates, sizes, download links, the base's versions, the release keys) | `feed/releases.json`, read by `src/lib/releases.mjs`; written by the uploaders, never by hand |
 | Pages | `src/pages/` (start page, features, editions, apps, download, about, credits, community, security, privacy, search, 404) |
-| Documentation | `src/content/guides/`, **imported** from the OS's `asimaos-main/docs/guides` (their one home, with their sections and order in its `guides.json`): `scripts/import-guides.py`; shown under Docs (`/guides/`) |
+| Documentation | `src/content/guides/`, **imported** from `asimaos-kde/docs/guides` (their one home, with their sections and order in its `guides.json`): `scripts/import-guides.py`; shown under Docs (`/guides/`) |
 | Credits | `src/credits/credits.md`, **imported** from the `CREDITS.md` of the OS, of Asima Hub and of this website (each its own list's home): `scripts/import-credits.py` |
 | News | `src/content/news/` (Markdown; the RSS feed and Asima Hub's news are made from it) |
 | Asima Hub's feed | `public/feed/feed.json` and its signature, made by `scripts/make-feed` from the news and `feed/` (releases, app groups, links) |
@@ -41,12 +41,12 @@ scripts/run.sh npm run dev            # live editing at http://localhost:4321
 Packages are pinned exactly, and were installed with `npm install --before=<date two weeks back>`,
 so nothing brand-new (and possibly compromised) gets in. Update them the same way.
 
-After the guides or the apps change in the OS (the OS's folder, `../asimaos` by default, or the path
-given):
+After the guides or the apps change in Asima OS (KDE) (its folder `../asimaos-kde` by default, or
+the path given):
 
 ```bash
-scripts/import-guides.py [OS]         # docs/guides → src/content/guides
-scripts/import-screenshots.sh [OS [HUB]]   # asimaos/asimaos-main/apps/screenshots, asimaos-hub/screenshots → src/assets/screens
+scripts/import-guides.py [OS]         # asimaos-kde/docs/guides → src/content/guides
+scripts/import-screenshots.sh [OS [HUB]]   # asimaos-kde/apps/screenshots, asimaos-hub/screenshots → src/assets/screens
 scripts/import-credits.py [OS [HUB]]       # the three CREDITS.md → src/credits/credits.md
 ```
 
