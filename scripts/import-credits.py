@@ -5,7 +5,7 @@ Each repository's CREDITS.md is the one home of its credits; this copies them in
 src/credits/credits.md (don't edit that file): Asima OS's sections first, then Asima Hub's and this
 website's as sections of their own, and Asima OS's "Licences and sources" last. Links to files in a
 repository become links to it on GitHub. Run it again after a CREDITS.md changes.
-    scripts/import-credits.py [path/to/asimaos-kde [path/to/asimaos-hub]]
+    scripts/import-credits.py [path/to/asimaos-files/asimaos-kde [path/to/asimaos-hub]]
 """
 import os
 import re
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-OS_REPO = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OS_REPO", SITE.parent / "asimaos-kde"))
+OS_REPO = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OS_REPO", SITE.parent / "asimaos-files" / "asimaos-kde"))
 HUB_REPO = Path(sys.argv[2] if len(sys.argv) > 2 else os.environ.get("HUB_REPO", SITE.parent / "asimaos-hub"))
 OUT = SITE / "src" / "credits" / "credits.md"
 GITHUB = "https://github.com/asimaos"

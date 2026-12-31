@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Copies the guides from the OS tree (asimaos-kde/docs/guides, their one home) into src/content/guides.
+"""Copies the guides from the OS tree (asimaos-files/asimaos-kde/docs/guides, their one home) into src/content/guides.
 
-The guides' sections, order and one-line descriptions come from asimaos-kde/docs/guides/guides.json
+The guides' sections, order and one-line descriptions come from asimaos-files/asimaos-kde/docs/guides/guides.json
 (a JSON manifest: sections with their titles, and each guide's file and one-line description).
 Product names become %tokens% (filled in from site.config.mjs at build time), links between guides
 become website links, and links to the other documents point at the code on GitHub. Run it after
 the guides change:
 
-    scripts/import-guides.py [path/to/asimaos-kde]
+    scripts/import-guides.py [path/to/asimaos-files/asimaos-kde]
 
-The OS source is either the published repository or the private workspace's asimaos-kde/ folder
-next to this website.
+The OS source is either the published repository or the private workspace's asimaos-files/asimaos-kde/
+folder next to this website.
 """
 import json
 import os
@@ -19,10 +19,10 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-OS_REPO = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OS_REPO", SITE.parent / "asimaos-kde"))
+OS_REPO = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OS_REPO", SITE.parent / "asimaos-files" / "asimaos-kde"))
 GUIDES = OS_REPO / "docs" / "guides"
-if not GUIDES.is_dir() and (OS_REPO / "asimaos-kde" / "docs" / "guides").is_dir():
-    GUIDES = OS_REPO / "asimaos-kde" / "docs" / "guides"
+if not GUIDES.is_dir() and (OS_REPO / "asimaos-files" / "asimaos-kde" / "docs" / "guides").is_dir():
+    GUIDES = OS_REPO / "asimaos-files" / "asimaos-kde" / "docs" / "guides"
 OUT = SITE / "src" / "content" / "guides"
 CODE = "https://github.com/asimaos/asimaos-kde/blob/main/docs/"
 

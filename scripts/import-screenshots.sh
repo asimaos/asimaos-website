@@ -1,12 +1,12 @@
 #!/usr/bin/bash
 # Copies the app screenshots the website shows, light and dark, into src/assets/screens: the OS's
-# apps from their renders in asimaos-kde (builder/apps-build.sh screenshots → apps/screenshots),
+# apps from their renders in asimaos-files/asimaos-kde (builder/apps-build.sh screenshots → apps/screenshots),
 # Asima Hub's from the asimaos-hub repository's (./build.sh screenshots → screenshots). Astro turns
 # them into small AVIF and WebP files at build time. Run it again after the apps are rendered again.
-#   scripts/import-screenshots.sh [path/to/asimaos-kde [path/to/asimaos-hub]]
+#   scripts/import-screenshots.sh [path/to/asimaos-files/asimaos-kde [path/to/asimaos-hub]]
 set -euo pipefail
 SITE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.."
-OS_REPO="${1:-${OS_REPO:-${SITE}/../asimaos-kde}}"
+OS_REPO="${1:-${OS_REPO:-${SITE}/../asimaos-files/asimaos-kde}}"
 HUB_REPO="${2:-${HUB_REPO:-${SITE}/../asimaos-hub}}"
 TO="${SITE}/src/assets/screens"
 
