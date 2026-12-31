@@ -1,12 +1,24 @@
 #!/usr/bin/bash
 # Copies the app screenshots the website shows, light and dark, into src/assets/screens: the OS's
-# apps from their renders in asimaos-files/asimaos-kde (builder/apps-build.sh screenshots → apps/screenshots),
-# Asima Hub's from the asimaos-hub repository's (./build.sh screenshots → screenshots). Astro turns
-# them into small AVIF and WebP files at build time. Run it again after the apps are rendered again.
-#   scripts/import-screenshots.sh [path/to/asimaos-files/asimaos-kde [path/to/asimaos-hub]]
+# apps from their renders in the Asima OS (KDE) repository (builder/apps-build.sh screenshots →
+# apps/screenshots), Asima Hub's from the asimaos-hub repository's (./build.sh screenshots →
+# screenshots). Astro turns them into small AVIF and WebP files at build time. Run it again after
+# the apps are rendered again.
+#   scripts/import-screenshots.sh [path/to/asimaos-kde [path/to/asimaos-hub]]
 set -euo pipefail
 SITE="$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/.."
-OS_REPO="${1:-${OS_REPO:-${SITE}/../asimaos-files/asimaos-kde}}"
+if [[ -n ${1:-} ]]; then
+    OS_REPO=$1
+    if [[ ! -d ${OS_REPO}/apps/screenshots && -d ${OS_REPO}/asimaos-files/asimaos-kde ]]; then
+        OS_REPO=${OS_REPO}/asimaos-files/asimaos-kde
+    fi
+elif [[ -n ${OS_REPO:-} ]]; then
+    :
+elif [[ -d ${SITE}/../asimaos-files/asimaos-kde ]]; then
+    OS_REPO=${SITE}/../asimaos-files/asimaos-kde
+else
+    OS_REPO=${SITE}/../asimaos-kde
+fi
 HUB_REPO="${2:-${HUB_REPO:-${SITE}/../asimaos-hub}}"
 TO="${SITE}/src/assets/screens"
 

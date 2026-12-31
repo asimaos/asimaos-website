@@ -11,7 +11,7 @@ Sources:
     src/content/news/*.md   the website's news posts: their title, date and description become the
                             feed's news, each linking to its page on the website
     feed/releases.json      the published versions: version, channel (stable or beta), date, notes,
-                            productId (`asimaos`, `asimaos-cosmic`, or the earlier `asimaos-lts`; absent means Main), and the update
+                            productId (`asimaos`, `asimaos-cosmic`, or the earlier `asimaos-lts`; absent means Asima OS (KDE)), and the update
                             file and the ISO, each { url (https), size, sha256,
                             mirrors (other https addresses of the same file, tried in turn) }
     feed/groups.json        the app groups on Asima Hub's Apps page: { id, title, summary, apps: [{ kind,
@@ -27,7 +27,7 @@ Sources:
                             updates itself from it (D89)
 
 The feed key never goes into a repository. Set FEED_KEY to its base path (without .key or .pub);
-the standard project checkout finds the preserved Main key automatically, while a standalone
+the standard project checkout finds the preserved Asima OS (KDE) feed key automatically, while a standalone
 checkout needs an explicit path. The key uses the same format as the OS's update keys. Signing uses
 OpenSSL (Ed25519); the secret is handed to it on stdin, never on a command line.
 """

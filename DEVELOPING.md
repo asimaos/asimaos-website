@@ -41,12 +41,12 @@ scripts/run.sh npm run dev            # live editing at http://localhost:4321
 Packages are pinned exactly, and were installed with `npm install --before=<date two weeks back>`,
 so nothing brand-new (and possibly compromised) gets in. Update them the same way.
 
-After the guides or the apps change in Asima OS (KDE) (its folder `../asimaos-files/asimaos-kde` by default, or
-the path given):
+After the guides or the apps change in Asima OS (KDE) (its folder `../asimaos-files/asimaos-kde` by
+default in the private workspace, or the sibling `../asimaos-kde` clone, or the path given):
 
 ```bash
-scripts/import-guides.py [OS]         # asimaos-files/asimaos-kde/docs/guides → src/content/guides
-scripts/import-screenshots.sh [OS [HUB]]   # asimaos-files/asimaos-kde/apps/screenshots, asimaos-hub/screenshots → src/assets/screens
+scripts/import-guides.py [OS]         # the Asima OS (KDE) repository's docs/guides → src/content/guides
+scripts/import-screenshots.sh [OS [HUB]]   # its apps/screenshots and asimaos-hub/screenshots → src/assets/screens
 scripts/import-credits.py [OS [HUB]]       # the three CREDITS.md → src/credits/credits.md
 ```
 
@@ -55,7 +55,8 @@ scripts/import-credits.py [OS [HUB]]       # the three CREDITS.md → src/credit
 Asima Hub reads one signed feed from this site (`https://asimaos.pages.dev/feed/feed.json`). After a
 news post or a release, run `scripts/make-feed`: it writes `public/feed/feed.json` from the news
 posts and `feed/` (a published version is in `feed/releases.json`: version, channel, date, release
-name, notes, productId (`asimaos` or `asimaos-lts`; absent means Main), and the update file and the
+name, notes, productId (`asimaos` or `asimaos-cosmic`; the earlier `asimaos-lts` stays accepted;
+absent means Asima OS (KDE)), and the update file and the
 ISO, each with its https address, size and SHA-256), signs it with the feed key and checks the
 signature. Set `FEED_KEY` to the key's base path (without `.key` or `.pub`) when it is outside the
 standard project checkout. Commit the feed and its signature. The feed key never goes into a
@@ -92,7 +93,7 @@ newer; an edition with neither shows as "Upcoming". The release files live in th
 senior-folder layout on SourceForge and in the single Internet Archive item `asimaos`:
 `os/latest/kde/`, `os/latest/cosmic/`, `os/testing/kde/`, `os/testing/cosmic/`, plus flat
 `os/outdated/` with versioned names for older releases. The release READMEs are root `README.md`
-(the project README), `os/README.md` (the combined OS product README) and
+(the project README), `os/kde/README.md` and `os/cosmic/README.md` (the two OS product READMEs) and
 `applications/asimaoshub/README.md` (the Hub product README). Each upload replaces the fixed files
 in the latest/testing flavour folder; the Internet Archive keeps their earlier versions in its file
 history.

@@ -6,7 +6,7 @@ third-party scripts.
 
 - **Live site:** [asimaos.pages.dev](https://asimaos.pages.dev/)
 - **Website source:** [asimaos/asimaos-website](https://github.com/asimaos/asimaos-website)
-- **Guides source:** `../asimaos-files/asimaos-kde/docs/guides/` (imported into the site)
+- **Guides source:** the Asima OS (KDE) repository's `docs/guides/` (imported into the site)
 
 ## Building
 

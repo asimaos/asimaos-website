@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Copies the guides from the OS tree (asimaos-files/asimaos-kde/docs/guides, their one home) into src/content/guides.
+"""Copies the guides from the OS tree (docs/guides, their one home) into src/content/guides.
 
-The guides' sections, order and one-line descriptions come from asimaos-files/asimaos-kde/docs/guides/guides.json
+The guides' sections, order and one-line descriptions come from docs/guides/guides.json
 (a JSON manifest: sections with their titles, and each guide's file and one-line description).
 Product names become %tokens% (filled in from site.config.mjs at build time), links between guides
 become website links, and links to the other documents point at the code on GitHub. Run it after
 the guides change:
 
-    scripts/import-guides.py [path/to/asimaos-files/asimaos-kde]
+    scripts/import-guides.py [path/to/asimaos-kde]
 
-The OS source is either the published repository or the private workspace's asimaos-files/asimaos-kde/
-folder next to this website.
+The OS source is either the published Asima OS (KDE) repository (the sibling `../asimaos-kde`) or
+the private workspace's `asimaos-files/asimaos-kde/` folder next to this website.
 """
 import json
 import os
@@ -19,7 +19,17 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-OS_REPO = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("OS_REPO", SITE.parent / "asimaos-files" / "asimaos-kde"))
+def default_os_repo() -> Path:
+    env = os.environ.get("OS_REPO")
+    if env:
+        return Path(env)
+    candidates = [
+        SITE.parent / "asimaos-files" / "asimaos-kde",
+        SITE.parent / "asimaos-kde",
+    ]
+    return next((c for c in candidates if (c / "docs" / "guides").is_dir()), candidates[0])
+
+OS_REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else default_os_repo()
 GUIDES = OS_REPO / "docs" / "guides"
 if not GUIDES.is_dir() and (OS_REPO / "asimaos-files" / "asimaos-kde" / "docs" / "guides").is_dir():
     GUIDES = OS_REPO / "asimaos-files" / "asimaos-kde" / "docs" / "guides"
